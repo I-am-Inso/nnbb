@@ -54,3 +54,5 @@
 - [RECHECK_10.md](RECHECK_10.md) — Idle Farm, задания и достижения, League combat telemetry, биомные угрозы, тренировочная зона и следующие направления расширения анализа.
 
 - [RECHECK_11.md](RECHECK_11.md) — инвентарь, оценка предметов, вероятностный crafting planner, auto-orb, auto-salvage и внутренние agent/turbo hooks.
+
+- [RECHECK_12.md](RECHECK_12.md) — локальные и облачные сохранения, перенос персонажа, ежедневные награды, progression economy и runtime-статусы талантов.
