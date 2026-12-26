@@ -119,3 +119,16 @@
 ### Важное для бота
 
 Неизвестные пиксели не являются допустимой целью. Sketched floor — отдельный класс с пониженной уверенностью; игра позволяет его выбрать, но это не равно фактически исследованному полу. Бот должен хранить как минимум четыре состояния: unknown, sketched_floor, known_floor, known_wall, а текущую видимость и двери/сундуки вести отдельными признаками.
+
+## Управляющий слой и маршрут героя
+
+| Материал | Статус | Вывод |
+|---|---|---|
+| Main.gdc / Main.gd | DONE | Подключает DungeonViewport.tile_clicked к _on_dungeon_tile_clicked и вызывает запрос движения. |
+| RunLifecycleService.gdc / .gd | DONE | Промежуточный сервис вызова request_move_to_tile. |
+| RunController.gdc / .gd | DONE | Полный путь, BFS/AStar, автоматическое открытие дверей, блокировка locked door, сбор сундуков. |
+| Door opening | DONE | Normal door auto-opens on stepping onto its tile; locked door needs key. |
+| Chest collection | DONE | Chest is consumed and reward applied on hero tile overlap. |
+| Auto explore | DONE | Встроенная логика есть, но флаг по умолчанию выключен. |
+| Реальное поведение на locked door | TODO | Проверить на игровом видео/логах; затем добавить recovery в бота. |
+| Визуальная классификация RGBA/shader | PARTIAL | Дискретная схема подтверждена; нужны реальные скриншоты для цветовых порогов. |
