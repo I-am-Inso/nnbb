@@ -496,3 +496,24 @@ Preview is recomputed at commit; exact instance IDs, locked-item confirmation, s
 - 203 enemy ability IDs полностью разрешаются, но только 67 имеют authored telegraph; нельзя считать все атаки заранее предупреждаемыми.
 - 22 dungeon boss profiles не равны всем 26 boss-tagged enemy records.
 - BossEncounterRules stage cycle и generic boss HP phase ladder — две взаимодействующие, но разные системы.
+
+
+---
+
+## RECHECK_20 — summon system (2026-12-27)
+
+| Приоритет | Материал | Статус | Следующий шаг |
+|---|---|---|---|
+| P0 | Summon skills / 11 summon rows / retinue lifecycle | DONE | Полный справочник `research/SUMMON_SYSTEM_REFERENCE.md`; цепочки вызовов в `RECHECK_20.md`. |
+| P0 | Summon affixes and pools | DONE | 49 affixes merged into 9 normal affix pools; audit generation consumers later with item pass. |
+| P0 | Summon talent nodes | DONE | 15 nodes merged into 744 base global tree → 759 runtime nodes when enabled. |
+| P0 | Summon combat tick and commands | DONE | Ally tick, targeting/intercept, aura, sacrifice/consume/dance/beast command traced. |
+| P1 | Combined 759-node talent graph | TODO | Full graph legality, unlock/refund, stat projection, consumers and summon-specific synergies. |
+| P1 | Summon PI contribution | PARTIAL | Verify how `get_summon_stat_preview` / `_retinue_pi_dps` feed actual hero Power Index and what support utility is excluded. |
+| P2 | 705 items + 5,389 affixes | TODO | Schemas, generation, equipment/stat calculation, rarity/rank, crafting/salvage and affix pool consumer graph. |
+
+### New corrections
+- 744 is base tree size; runtime becomes 759 when summon feature enabled.
+- 49 summon affixes are merged into ordinary affix pools; not a separate disconnected loot system.
+- Retinue slots are shared and allocation is order-dependent.
+- Allies do not intercept basic enemy attacks during boss pressure stage.
