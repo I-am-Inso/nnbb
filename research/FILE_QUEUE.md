@@ -72,3 +72,21 @@
 | P0 | Весь каталог `assets/` из репозитория | PARTIAL | Попробовать GDRETools Recover project на этой директории; проверить, распознаёт ли её как extracted project. |
 | P0 | Исходный APK или PCK | MISSING FROM REPO | В GitHub-дереве не найден. Если recovery из каталога assets не сработает, нужен исходный APK/PCK. |
 | P0 | `project.godot` | MISSING FROM REPO | В дереве не найден; должен быть восстановлен GDRETools при успешном full recovery. |
+
+## Результаты текущей сессии (2026-12-26)
+
+| Материал | Статус | Вывод / действие |
+|---|---|---|
+| assets/.godot/exported/133200997/export-d3fb65d1e958d3fc2ccd329a3eabfa9d-ChestPresentation.scn | PARTIAL | Бинарная PackedScene; извлечены строки и имена UI-нод. Это экранная презентация сундука, не сундук в мире. Полный разбор — после resource conversion. |
+| assets/scenes/ChestPresentation.tscn.remap | DONE | Подтверждает связь исходной сцены с экспортированным SCN. |
+| assets/scenes/DungeonFloorView.gd.remap | DONE | Подтверждён путь к DungeonFloorView.gdc. |
+| assets/scenes/DungeonMinimap.gd.remap | DONE | Подтверждён путь к DungeonMinimap.gdc. |
+| assets/scenes/DungeonFloorGenerator.gd.remap | DONE | Подтверждён путь к DungeonFloorGenerator.gdc. |
+| assets/scenes/DungeonFloorGenerator/Visibility.gd.remap | DONE | Подтверждён путь к Visibility.gdc. |
+| assets/scenes/TreasureDoorPresentation.gdc | TODO | Пока только бинарный скрипт; отдельная сцена TreasureDoorPresentation в дереве не найдена. Проверить, создаётся ли presentation программно/из общей сцены. |
+| assets/scenes/DungeonViewport.gdc | TODO | Изучить как возможную точку связи между этажом, камерой, UI и вводом. |
+| assets/scenes/DungeonDepthPass.gdc | TODO | Крупный сценарий перехода/прохождения глубины; исследовать после карты, если потребуется понять цикл этажа. |
+
+### Важное ограничение
+
+Строки, извлечённые из бинарной .scn, дают имена ресурсов и нод, но не являются полной декомпиляцией сцены. Не делать выводы о порядке сигналов, координатах, условиях видимости и логике кнопок только по этим строкам.
