@@ -212,3 +212,21 @@ RECHECK_03 отсутствует в текущем индексе; не при�
 Следующий этап: полный проход по 15 summon-system skills и 11 summon definitions: summon rules, retinue slots, lifetime, command skills, auto-cast rules, summon affixes/talents, save/UI/runtime paths. Затем 744 talent node graph cross-check и 705 items + 5,389 affixes.
 
 Все прежние ограничения остаются: read-only исследование; не собирать APK, не менять Android-бота, не проводить телефонные тесты, не сливать PR #2.
+
+
+## 9. Новое продолжение — RECHECK_20: summon/retinue (2026-12-27)
+
+Отчёты: `RECHECK_20.md`, полный справочник `SUMMON_SYSTEM_REFERENCE.md`.
+
+Подтверждено по восстановленным скриптам и runtime snapshot:
+- 15 summon_system skills = 10 summon + 3 command + 2 passive; 11 summon definitions; 49 summon affixes; 15 summon talent nodes.
+- Важная коррекция дерева талантов: 744 — базовый JSON `global_talent_tree`; при `SUMMONS_ENABLED=true` ContentService добавляет 15 summon nodes, так что live tree = **759** (дубликатов ID нет). Обновлять будущий talent graph именно до 759 узлов при включённой функции.
+- ContentService также добавляет 49 summon affixes к общему affix catalog и включает их IDs в 9 стандартных item pools. Это часть обычной генерации предметов.
+- Retinue capacity = 2 общих места; allocation зависит от порядка equipped skill loadout. Первая проходка выдаёт по одному месту, вторая распределяет дополнительные места по count_by_rank.
+- Permanent summons создаются при открытии боя; temporary summons используют delayed opener (default 3s). Captive Spirit может переносить допустимых духов между боями только в том же dungeon.
+- Summon stats выводятся из hero damage breakdown/crit/HP+ES/armor/resists + minion affixes/talents/covenant; Necromantic Aegis меняет defense factor и life.
+- Ally targeting/intercept ограничен 60% weighting cap; **во время boss encounter stage=pressure союзники не перехватывают базовые удары врагов**.
+- Команды sacrifice/consume/dance/beast_command имеют разные фактические эффекты и проверяются на наличие нужного союзника/цели.
+- UI отображает retinue place pips, standing ally count и блокирует summon/command при отсутствии места/цели.
+
+Следующий этап скорректирован: полный аудит объединённого 759-node talent graph (prerequisites, unlock/refund, effect consumers, summon synergies), затем 705 items + 5,389 affixes. Сохранить read-only ограничения: не собирать APK, не менять Android-бота, не проводить телефонные тесты, не сливать PR #2.
