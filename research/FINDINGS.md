@@ -256,3 +256,17 @@ Import metadata для дверей задаёт тип CompressedTexture2D и �
 - Штатный auto-explore в RunController существует, но _auto_pathfind_enabled по умолчанию false.
 
 Подробная цепочка и рекомендации для внешнего бота записаны в research/NAVIGATION.md.
+
+## 20. Анализ генератора этажей
+
+По DungeonFloorGenerator.gd и его модулям подтверждено:
+- генерация детерминирована seed = floor_seed XOR hash(dungeon_id) XOR layer_index * 104729;
+- используется конвейер из 10 этапов: профиль → mission graph → space graph → room template bindings → corridor pass → secrets/branches → solvability → density audit → decoration scatter → emit;
+- физическая карта формируется в tiles как wall по умолчанию и carved_tiles как floor;
+- mission_graph (логические связи/типы комнат) и space_graph (координаты/геометрия клеток) — разные структуры;
+- генератор определяет двери в коридорных компонентах, выбирая проём с двумя противоположными открытыми соседями;
+- базовая дверь normal/closed; часть дверей становится locked и связывается с key_id;
+- секретные входы реализованы через cracked_walls и secret_entrances; генератор удаляет клетки у branch mouth только если основные комнаты остаются связными;
+- pass_7_solvability выполняет BFS от spawn до stairs.
+
+Подробности: research/GENERATION.md.
