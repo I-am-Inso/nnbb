@@ -260,3 +260,17 @@ RECHECK_03 отсутствует в текущем индексе; не при�
 - ItemMath суммирует фактические `stat_bonuses`; отдельное `roll` поле не является дополнительным множителем статов.
 
 Следующий этап: полный stat consumer graph для 5,480 affix definitions, затем 53 unique item tuning mechanics и drop → inventory/auto-salvage path; после — craft/reforge/enhance/quality, Atlas scaling и item sets.
+
+
+## 12. RECHECK_23 — affix stat consumer first pass (2026-12-27)
+
+Отчёт: `RECHECK_23.md`.
+
+Новые подтверждения:
+- ItemMath canonical aliases: mana_flat→max_mana; es_flat→energy_shield_flat; cast_speed_local/cast_speed_pct→skill_cooldown_recovery_pct.
+- Weapon outgoing physical conversion cap = 35%; types processed in CombatSimulator.DAMAGE_TYPES order (fire, frost, poison, holy, dark, magic, lightning). Excess conversion clipped by that order; applied to weapon-local physical base damage.
+- Incoming physical taken-as cap = 75%; over-cap shares proportionally scaled. phys_taken_as_elemental splits evenly across fire/frost/lightning/dark/holy; magic direct. Destination resistance/penetration then applies.
+- Equipment skill-level bonuses require learned skill + matching hero class + active subclass; bonus capped 0..1; ultimate excluded. Minion skill levels separate and capped 0..1.
+- Four minion stats are gated by SUMMONS_ENABLED and flow to retinue, not ordinary hero DPS.
+
+Следующий этап: 53 unique item tuning mechanics and their per-ID consumers; then close full 82-key stat consumer map and craft/reforge/quality.
