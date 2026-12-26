@@ -347,3 +347,20 @@ ItemScorer не подтверждает наличие автоматическ
 
 ### Важное для архитектуры будущего наблюдателя
 Не смешивать run/profile/account/calendar/cloud/transfer/progression/combat-runtime state. Они имеют разные источники истины и разные жизненные циклы.
+
+
+## Event, trap, fountain and lore activities (2026-12-27)
+
+Подробности: [RECHECK_13.md](RECHECK_13.md).
+
+| Подсистема | Статус | Вывод / следующий шаг |
+|---|---|---|
+| Event rooms | PARTIAL | Requirements + probability/threshold checks + success/failure effects + chained events + pending outcome/finalize gate. Сверить content event definitions. |
+| Trap Lab | PARTIAL | Отдельная real-time puzzle simulation, temporal hazards, gates/levers/refuges, chest + exit settlement. Проверить layout pack and save/resume. |
+| Fountain | DONE (core flow) | 2x2 prop, approach, delayed presentation, scope-bound commit, autosave and node clear. |
+| Lore tablet / secret lore | PARTIAL | Visibility/adjacency/interactable guards, separate approach scope, LoreService paired/random/narrative progression. |
+| Treasure / shrine / merchant props | PARTIAL | Each prop has separate trigger/effect/presentation flow; shop stock seed is node payload. |
+| Merchant purchase flow | TODO | Разобрать shop overlay inventory, currency spend, item ownership and League server path. |
+
+### Важная архитектурная поправка
+Trap Lab — отдельная реальная puzzle activity с непрерывным движением и time-dependent hazards. Обычный minimap BFS и обычный dungeon route logic для неё недостаточны.
