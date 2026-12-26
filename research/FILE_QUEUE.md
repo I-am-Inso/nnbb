@@ -312,3 +312,21 @@
 - Локальный idle session commit явно сохраняет death_prob_per_min=0.0; не переносить это на online League/server flow.
 - Отсутствие найденного caller у ChallengeService пока не доказывает, что challenges не используются.
 - Ни одна из этих находок не означает, что бот сейчас нужно расширять или собирать. Текущий этап — исследование.
+
+
+## Инвентарь, экипировка и crafting (2026-12-27)
+
+Подробности: [RECHECK_11.md](RECHECK_11.md).
+
+| Подсистема | Статус | Вывод / следующий шаг |
+|---|---|---|
+| ItemScorer | PARTIAL | score_fast найден в achievement gear evidence, не в общем auto-equip; score_full ring helpers не имеют внешних callers в GDScript tree. |
+| ItemMath | PARTIAL | Канонизация stat aliases, damage maps, affix/quality totals, enhancement и Atlas item math; сверить с JSON/PI. |
+| AutoCraftPlanner | PARTIAL | Вероятностный state-graph/policy planner для affix crafting; local/League execution различается. |
+| AutoOrbEnhancer | PARTIAL | Transmute/augment/alter/regal flow с valuable affix groups; вызывающий agent pass не найден. |
+| Auto Salvage | DONE (core guards) | Premium-gated queue, preview, confirmation, immutable ID check, protected/locked/equipped/preset/consumable exclusions; League seeded drops separate. |
+| Agent/turbo hooks | PARTIAL | Setters и fast-paths существуют; только skip-combat-review имеет найденный QA caller. Turbo/force-descend и auto-orb/salvage pass callers не найдены. |
+| ItemFactory / LeagueItems | TODO | Разобрать source provenance, instance IDs, server-seeded drops, codec and item migration. |
+
+### Важная коррекция
+ItemScorer не подтверждает наличие автоматического экипирования по score: единственный найденный внешний вызов score_fast — проверка higher gear для achievement evidence. Не строить auto-equip выводы на этом файле без отдельного caller trace.
