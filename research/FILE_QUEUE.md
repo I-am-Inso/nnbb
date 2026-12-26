@@ -364,3 +364,21 @@ ItemScorer не подтверждает наличие автоматическ
 
 ### Важная архитектурная поправка
 Trap Lab — отдельная реальная puzzle activity с непрерывным движением и time-dependent hazards. Обычный minimap BFS и обычный dungeon route logic для неё недостаточны.
+
+
+## Market, pets, retinue and possession (2026-12-27)
+
+Подробности: [RECHECK_14.md](RECHECK_14.md).
+
+| Подсистема | Статус | Вывод / следующий шаг |
+|---|---|---|
+| Account / League Market | PARTIAL | Shared UI, separate backends, operation IDs, owner/session guards, confirmation, attestation, rate limits, pending settlement and delivery. Backend contracts still TODO. |
+| Pets | PARTIAL | All unlocked pets contribute passive bonuses locally; equipped pet is visual identity. League run receives server-supplied pet_rewards. Audit catalog bonuses/unlocks. |
+| Retinue summons | PARTIAL | Active summon skills allocate places, scale from hero stats, capture eligible non-boss spirits and carry survivors to next encounter in same dungeon. Map all content definitions. |
+| Enemy possession | PARTIAL | Stable-seed possession type affects combat/reward context; verify exact multipliers and effects in config. |
+| SeasonalEventService | PARTIAL / caller not found | Monthly day-window event + XP/drop multipliers, but no GDScript caller found. Check scene/native/content wiring before treating as active. |
+| Stash / cosmetics / Seal Shop | TODO | Separate account custody, provider entitlement, hideout, appearance and seal currency paths. |
+| Atlas leaderboard | TODO | Trace request/response freshness and ranking semantics. |
+
+### Важная поправка
+Пассивные pet bonuses агрегируются по всем unlocked pets, а не только по выбранному внешнему виду. В online League run источник бонусов другой — server-supplied pet_rewards.
