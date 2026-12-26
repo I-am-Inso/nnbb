@@ -17,8 +17,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - name: Checkout extracted game files
+      - name: Checkout only research inputs
         uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            assets/scenes
+            research
+          sparse-checkout-cone-mode: true
 
       - name: Download GDRETools
         shell: bash
