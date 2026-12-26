@@ -132,3 +132,13 @@
 | Auto explore | DONE | Встроенная логика есть, но флаг по умолчанию выключен. |
 | Реальное поведение на locked door | TODO | Проверить на игровом видео/логах; затем добавить recovery в бота. |
 | Визуальная классификация RGBA/shader | PARTIAL | Дискретная схема подтверждена; нужны реальные скриншоты для цветовых порогов. |
+
+## Генерация этажей
+
+| Материал | Статус | Вывод |
+|---|---|---|
+| DungeonFloorGenerator.gd | DONE | Конвейер из 10 этапов и итоговая структура floor metadata разобраны. |
+| AlgorithmRoomsAndMazes.gd | PARTIAL | Изучена роль в генерации rooms/corridors/branches; углублённый разбор отдельных топологий не нужен для первого этапа бота. |
+| RoomBlueprints.gd | PARTIAL | Наборы blueprint и методы floor/wall/validation обнаружены; полный каталог можно исследовать при необходимости. |
+| PostProcess.gd | PARTIAL | Найдены операции narrowing, dead-end pruning, orphan cleanup и pocket repair; пока достаточно для понимания назначения. |
+| research/GENERATION.md | CREATED | Зафиксированы pipeline, логика дверей, ключей и секретных ветвей. |
