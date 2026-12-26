@@ -278,3 +278,14 @@
 - В legacy fallback враги и сундуки выбирают клетки из независимых списков; chest selection исключает героя, но не врагов. Все 22 dungeon definitions имеют положительный chest_rate.
 - Следовательно, совпадение enemy/chest tile возможно в legacy fallback. Это подтверждённый code-level риск, но не доказательство проблемы при стандартном v2 режиме.
 - Отмечен отдельный непроверенный риск пересечения stairs с enemy/chest в legacy path.
+
+
+### Enemy roaming — patrol, chase, pursuit memory and door exceptions (2026-12-27)
+
+Подробности: [RECHECK_09.md](RECHECK_09.md).
+
+- JSON parameters: patrol radius 3, chase/leash 6, pursuit memory 6 beats, idle chance 35%, idle 1–3 beats.
+- Только три enemy+dungeon пары могут открывать обычные закрытые двери: cultist_priest/Forsaken Halls, fallen_paladin/Shadow Lair, shadow_priest/Cursed Depths.
+- Boss enemies получают stationary flag; обычные враги используют home tile, patrol bounds, chase/leash, last-known hero tile и возврат домой.
+- Locked doors блокируют врагов даже из allowlist.
+- Полная модель агро/видимости ещё требует проверки.
