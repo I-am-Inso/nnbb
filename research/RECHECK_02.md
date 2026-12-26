@@ -121,3 +121,22 @@ The descent warning only sees chests whose tile is not fogged. It should not be 
 5. Inspect JSON data, shader inputs and resource remaps against actual runtime consumers.
 
 Do not mark the whole APK analysis complete until these cross-reference checks and the scene/data/resource passes are finished.
+
+
+## 8. Path-planning details — additional cross-check
+
+The active pathfinder is selected by `FeatureFlags.dungeon_floor_procgen_v2()`:
+- legacy pathfinder: breadth-first search in `_find_path_to_tile`;
+- procgen v2: `AStarGrid2D` in `_find_path_to_tile_v2`, Manhattan heuristic and `DIAGONAL_MODE_NEVER`.
+
+Both variants build paths from tile walkability. The v2 implementation marks non-walkable grid cells solid; neither pathfinder consults the door metadata array when building the route. The legacy function accepts an optional `blocked` dictionary, but the normal active-pathfinder call does not pass one.
+
+Consequences confirmed from source:
+- A route can be accepted even if it crosses a closed or locked door, because door tiles are still floor/walkable in the tile grid.
+- Door state is resolved only when the hero reaches that next path cell in `_advance_active_step`.
+- A locked door without a key then cancels the queued route; having a key unlocks the door and movement resumes on a later step.
+- This is why a successful `request_move_to_tile()` return value means “a route was queued”, not “the destination is guaranteed to be reached”.
+
+One additional nuance: `_walkable_goal_near()` only searches for a substitute target when the requested tile is a furniture obstacle or a solid-prop cell. It does not generally snap arbitrary walls/unknown cells to nearby floor. Its fallback search walks through floor cells and requires a valid path to the candidate.
+
+Confidence: CONFIRMED from the two pathfinder implementations, the active-pathfinder selector, `request_move_to_tile`, and the movement-step door checks.
