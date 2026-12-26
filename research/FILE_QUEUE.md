@@ -267,3 +267,14 @@
 - Враги двигаются по собственной логике, обычно не проходят закрытые двери; открывать обычные двери могут только allowlisted enemy+dungeon пары.
 - Fountain, treasure chest, event shrine, merchant и lore tablet имеют разные trigger paths.
 - Возможное пересечение enemy/chest на одной клетке не подтверждено; требуется проверить spawn placement.
+
+
+### Spawn placement — enemy/chest overlap and procgen feature flag (2026-12-27)
+
+Подробности: [RECHECK_08.md](RECHECK_08.md).
+
+- Procgen v2 включён по умолчанию, управляется env `DUNGEON_PROCGEN_V2`.
+- В v2 враги размещаются в combat/elite/boss rooms, сундуки — в treasure/secret/locked/chest rooms; категории взаимно исключаются.
+- В legacy fallback враги и сундуки выбирают клетки из независимых списков; chest selection исключает героя, но не врагов. Все 22 dungeon definitions имеют положительный chest_rate.
+- Следовательно, совпадение enemy/chest tile возможно в legacy fallback. Это подтверждённый code-level риск, но не доказательство проблемы при стандартном v2 режиме.
+- Отмечен отдельный непроверенный риск пересечения stairs с enemy/chest в legacy path.
