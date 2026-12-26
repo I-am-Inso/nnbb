@@ -90,3 +90,16 @@
 ### Важное ограничение
 
 Строки, извлечённые из бинарной .scn, дают имена ресурсов и нод, но не являются полной декомпиляцией сцены. Не делать выводы о порядке сигналов, координатах, условиях видимости и логике кнопок только по этим строкам.
+
+## Новый этап: GDSC v101 и автоматизированная декомпиляция
+
+| Материал | Статус | Следующий шаг |
+|---|---|---|
+| GDSC header пяти приоритетных скриптов | DONE | Все проверенные скрипты version 101, Zstd payload; для GDRETools выбран --bytecode=4.5.0. |
+| .github/workflows/research-decompile.yml | CREATED | Автоматически запускается при push изменений workflow/GDC и вручную через workflow_dispatch. |
+| GitHub Actions run 51993498166 | QUEUED at last check | Проверить conclusion; если failed — изучить decompile-log artifact и исправить CLI invocation. |
+| Artifact nnbb-priority-gdscript-recovery | PENDING | После успешного запуска получить восстановленные исходники и начать с DungeonFloorView.gd. |
+
+Список в workflow: DungeonFloorView, DungeonMinimap, DungeonFloorGenerator, Visibility, AlgorithmRoomsAndMazes, RoomBlueprints, PostProcess, ChestPresentation, TreasureDoorPresentation, DungeonViewport, DungeonDepthPass.
+
+Решение по хранению: workflow пока публикует результат как временный Actions artifact на 14 дней и не коммитит декомпилированные скрипты в main. Это сохраняет оригинальные файлы нетронутыми и позволяет отдельно решить, где хранить восстановленный код.
