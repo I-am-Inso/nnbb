@@ -231,3 +231,15 @@
 - Явных воспроизводимых ошибок в этом проходе не установлено.
 
 Следующий фокус: сохранение/восстановление tower-состояния во время pending statue/pick/blacksmith, UI wrappers, retreat и settlement.
+
+
+### Atlas Tower — UI, save/load и retreat (2026-12-27)
+
+Подробности: [RECHECK_05.md](RECHECK_05.md).
+
+- Проверена связка AtlasTowerFlow → AtlasTowerRun для statue, pick и blacksmith; UI сам не реализует игровую логику.
+- Проверены serialize_state/load_state и вызов upgrade_map при восстановлении.
+- Современная сегментированная карта с `first_layer` не перестраивается при загрузке; upgrade_map предназначен для миграции старого формата.
+- can_escape_dungeon не блокирует retreat из-за pending statue/pick/blacksmith как таковых; но видимость/доступность кнопки поверх каждого modal отдельно не подтверждена.
+- Settlement: dust начисляется даже при defeat; orb cache не выдаётся при defeat. Generic defeat теряет run inventory, escape следует пути сохранения допустимых loot/XP.
+- Нужна проверка старых сохранений в pending UI состояниях на отсутствие дублирования наград/потери pending actions.
