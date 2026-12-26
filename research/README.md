@@ -68,14 +68,24 @@
 - [RECHECK_17.md](RECHECK_17.md) — 744-node talent tree planner, graph-safe refunds, skill progression and player-facing AUTO SKILLS/AUTO FULL logic.
 
 - [RECHECK_18.md](RECHECK_18.md) — six Atlas Tower Blacksmith contracts, item eligibility, preview/commit, online sealed settlement and death-loss risks.
+- [RECHECK_19.md](RECHECK_19.md) — full 384-skill catalog, 203 enemy ability links, enemy skill execution and boss encounter mechanics.
+- [SKILL_CATALOG_384.md](SKILL_CATALOG_384.md) — complete index of all 384 skill definitions.
+- [ENEMY_THREAT_SHEET_159.md](ENEMY_THREAT_SHEET_159.md) — 159 enemies and joined ability-to-skill threat summary.
+- [RECHECK_20.md](RECHECK_20.md) — summon/retinue lifecycle, commands, stat inheritance, combat tick, talent and affix integration.
+- [SUMMON_SYSTEM_REFERENCE.md](SUMMON_SYSTEM_REFERENCE.md) — 15 summon skills, 11 summons, 15 talent nodes and 49 summon affixes.
+- [RECHECK_21.md](RECHECK_21.md) — effective 759-node runtime talent graph, unlock/stat/refund/reset consumers.
+- [RECHECK_22.md](RECHECK_22.md) — item/affix inventory, runtime overlays, affix roll pipeline and unique drop conversion.
+- [ITEM_CATALOG_705.md](ITEM_CATALOG_705.md) — full 705-item and 53-unique-item index.
+- [AFFIX_CATALOG_RUNTIME_5480.md](AFFIX_CATALOG_RUNTIME_5480.md) — merged runtime affix catalog with 5,480 definitions.
+- [RECHECK_23.md](RECHECK_23.md) — weapon/defensive physical conversion, skill-level affixes and stat projection.
 
 
 ## Точка восстановления контекста
 
 **Главная сводка:** [MASTER_RESEARCH_STATUS.md](MASTER_RESEARCH_STATUS.md) — консолидированные выводы по всем направлениям, ограничения текущего этапа и точный следующий шаг.
 
-**Последняя завершённая тема:** RECHECK_18 — Atlas Tower Blacksmith.
+**Последние завершённые темы:** RECHECK_19–23 — навыки и босс-механики, summons/retinue, runtime talent graph, предметы/аффиксы и первый проход stat consumers.
 
-**Следующий проход:** карта 384 навыков → связка 203 enemy ability IDs → BossEncounterRules/фазы боссов → затем предметы и аффиксы.
+**Текущий следующий проход:** 53 unique item tuning mechanics и их вызовы в RunController/CombatSimulator; затем закрыть полный consumer map всех 82 affix stat keys, после — craft/reforge/enhance/quality/item sets.
 
 Продолжать только read-only исследование распакованных файлов. Не собирать APK, не менять бота, не проводить телефонные тесты, PR #2 не сливать.
