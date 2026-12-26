@@ -289,3 +289,26 @@
 - Boss enemies получают stationary flag; обычные враги используют home tile, patrol bounds, chase/leash, last-known hero tile и возврат домой.
 - Locked doors блокируют врагов даже из allowlist.
 - Полная модель агро/видимости ещё требует проверки.
+
+
+## Расширение анализа: системы вне обычного dungeon loop (2026-12-27)
+
+Подробности: [RECHECK_10.md](RECHECK_10.md).
+
+| Подсистема | Статус | Вывод / следующий шаг |
+|---|---|---|
+| Idle Farm | PARTIAL | Отдельный offline/online lifecycle, прогноз добычи, 24h cap, collection/save path; сверить экономические JSON и server path. |
+| Quests / achievements | PARTIAL | QuestConditionEvaluator общий для прогресса; AchievementService связан с завершением dungeon; проверить полный каталог условий и claim flow. |
+| Daily/weekly challenges | PARTIAL | ChallengeService выбирает 3 daily / 2 weekly детерминированно, но прямые GDScript callers не найдены; сверить сцены/сервер. |
+| League combat telemetry | PARTIAL | Собирает combat metrics и build snapshot только для league_run_id; полезная модель для диагностики, но не общий local logger. |
+| T3 biome hazards | DONE (code path) | Gravefrost и Static discharge имеют tick timers, warnings и environment damage; проверить config values and combat UI. |
+| Training Grounds | PARTIAL | Отдельный dummy training screen; эквивалентность реальному combat simulator не доказана. |
+| Inventory/equipment/crafting | TODO | Следующий приоритет: ItemScorer, ItemMath, AutoOrbEnhancer, AutoCraftPlanner, CraftingService, AutoSalvagePanel. |
+| Progression / save / sync | TODO | Далее TalentMechanics, DailyRewardService, PrestigeService, SaveLoadService, CloudCharacterSaveService, LeagueClient. |
+| Other room activities | TODO | Event/shrine/merchant/trap/lore/secret rooms: trigger, completion, reward and UI flow. |
+
+### Важные ограничения
+- Idle Farm не равен обычному реальному dungeon run: расчёт активной добычи использует фиксированный маршрут и исключает ряд активностей.
+- Локальный idle session commit явно сохраняет death_prob_per_min=0.0; не переносить это на online League/server flow.
+- Отсутствие найденного caller у ChallengeService пока не доказывает, что challenges не используются.
+- Ни одна из этих находок не означает, что бот сейчас нужно расширять или собирать. Текущий этап — исследование.
