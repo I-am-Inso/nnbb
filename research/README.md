@@ -68,3 +68,14 @@
 - [RECHECK_17.md](RECHECK_17.md) — 744-node talent tree planner, graph-safe refunds, skill progression and player-facing AUTO SKILLS/AUTO FULL logic.
 
 - [RECHECK_18.md](RECHECK_18.md) — six Atlas Tower Blacksmith contracts, item eligibility, preview/commit, online sealed settlement and death-loss risks.
+
+
+## Точка восстановления контекста
+
+**Главная сводка:** [MASTER_RESEARCH_STATUS.md](MASTER_RESEARCH_STATUS.md) — консолидированные выводы по всем направлениям, ограничения текущего этапа и точный следующий шаг.
+
+**Последняя завершённая тема:** RECHECK_18 — Atlas Tower Blacksmith.
+
+**Следующий проход:** карта 384 навыков → связка 203 enemy ability IDs → BossEncounterRules/фазы боссов → затем предметы и аффиксы.
+
+Продолжать только read-only исследование распакованных файлов. Не собирать APK, не менять бота, не проводить телефонные тесты, PR #2 не сливать.
