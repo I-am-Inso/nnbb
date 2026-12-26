@@ -1,0 +1,97 @@
+name: Research - decompile priority GDScript
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/research-decompile.yml"
+      - "assets/scenes/**/*.gdc"
+      - "assets/scenes/*.gdc"
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  decompile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout extracted game files
+        uses: actions/checkout@v4
+
+      - name: Download GDRETools
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/gdre"
+          curl -fL --retry 3 \
+            "https://github.com/GDRETools/gdsdecomp/releases/download/v2.7.4/GDRE_tools-v2.7.4-linux.zip" \
+            -o "$RUNNER_TEMP/gdre-tools.zip"
+          unzip -q "$RUNNER_TEMP/gdre-tools.zip" -d "$RUNNER_TEMP/gdre"
+          TOOL="$(find "$RUNNER_TEMP/gdre" -type f -iname 'gdre_tools*' -perm -u+x -print -quit)"
+          if [ -z "$TOOL" ]; then
+            echo "Could not locate executable gdre_tools in release archive."
+            find "$RUNNER_TEMP/gdre" -maxdepth 3 -type f -print
+            exit 1
+          fi
+          echo "GDRE_TOOL=$TOOL" >> "$GITHUB_ENV"
+          "$TOOL" --version || true
+          "$TOOL" --list-bytecode-versions > "$RUNNER_TEMP/bytecode-versions.txt" 2>&1 || true
+          cat "$RUNNER_TEMP/bytecode-versions.txt"
+
+      - name: Decompile navigation and interaction scripts
+        shell: bash
+        run: |
+          set -uo pipefail
+          OUT="$GITHUB_WORKSPACE/research/decompiled"
+          LOG="$GITHUB_WORKSPACE/research/decompile-log.txt"
+          mkdir -p "$OUT"
+          : > "$LOG"
+          files=(
+            "assets/scenes/DungeonFloorView.gdc"
+            "assets/scenes/DungeonMinimap.gdc"
+            "assets/scenes/DungeonFloorGenerator.gdc"
+            "assets/scenes/DungeonFloorGenerator/Visibility.gdc"
+            "assets/scenes/DungeonFloorGenerator/AlgorithmRoomsAndMazes.gdc"
+            "assets/scenes/DungeonFloorGenerator/RoomBlueprints.gdc"
+            "assets/scenes/DungeonFloorGenerator/PostProcess.gdc"
+            "assets/scenes/ChestPresentation.gdc"
+            "assets/scenes/TreasureDoorPresentation.gdc"
+            "assets/scenes/DungeonViewport.gdc"
+            "assets/scenes/DungeonDepthPass.gdc"
+          )
+          failed=0
+          for file in "${files[@]}"; do
+            if [ ! -f "$file" ]; then
+              echo "MISSING | $file" | tee -a "$LOG"
+              failed=$((failed+1))
+              continue
+            fi
+            echo "RUN | $file" | tee -a "$LOG"
+            if "$GDRE_TOOL" --headless --decompile="$file" --bytecode=4.5.0 --output="$OUT" >> "$LOG" 2>&1; then
+              echo "OK | $file" | tee -a "$LOG"
+            else
+              status=$?
+              echo "FAILED($status) | $file" | tee -a "$LOG"
+              failed=$((failed+1))
+            fi
+          done
+          echo "" >> "$LOG"
+          echo "Failed or missing scripts: $failed" | tee -a "$LOG"
+          find "$OUT" -type f -maxdepth 2 -printf '%P (%s bytes)\n' | sort | tee -a "$LOG"
+          if [ "$failed" -gt 0 ]; then
+            echo "Some scripts did not decompile; artifact will still be uploaded for diagnosis."
+          fi
+
+      - name: Upload recovered scripts and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nnbb-priority-gdscript-recovery
+          path: |
+            research/decompiled/
+            research/decompile-log.txt
+            ${{ runner.temp }}/bytecode-versions.txt
+          if-no-files-found: warn
+          retention-days: 14
