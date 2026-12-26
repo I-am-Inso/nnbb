@@ -270,3 +270,26 @@ Import metadata для дверей задаёт тип CompressedTexture2D и �
 - pass_7_solvability выполняет BFS от spawn до stairs.
 
 Подробности: research/GENERATION.md.
+
+## 17. Перепроверка и актуализация статуса декомпиляции (2026-12-26)
+
+Повторное чтение восстановленных исходников из artifact `17930255089` выявило и исправило несколько неточностей. Подробности и уровни достоверности: [RECHECK_01.md](RECHECK_01.md).
+
+- `DungeonDepthPass.gdc` — это renderer/geometry component для depth walls, masonry, furnishing, debris и lighting occlusion. Это **не** контроллер перехода между этажами.
+- `ChestPresentation.gdc` — CanvasLayer для receipt/reward overlay после получения награды; world chest logic находится в другом слое.
+- `TreasureDoorPresentation.gdc` — presentation overlay, привязанный к receipt/комнате/клетке; не источник door pathfinding.
+- `DungeonViewport.gdc` содержит два разных сигнала: `tile_clicked` и `tile_stationary_tapped`. Их подписчиков нельзя смешивать.
+- `Visibility.gdc` подтверждает recursive shadowcasting по 8 октантам, но сам по себе не описывает полный lifecycle exploration.
+
+### Исправление числа файлов
+
+Ранний подсчёт около 20 535 включал каталоги. В Git tree на `main` обнаружено **19 994 blob-файла**. Полный подсчёт расширений и назначений: [ASSET_INVENTORY.md](ASSET_INVENTORY.md).
+
+### Декомпиляция
+
+- Первый приоритетный artifact содержит **14** восстановленных GDScript, а не 11.
+- Последний приоритетный run: [51993717358](https://github.com/I-am-Inso/nnbb/actions/runs/51993717358), artifact `17930255089`.
+- Полный inventory содержит **252** файла `.gdc`: 174 в `assets/scenes`, 75 в `assets/scripts`, 2 в addons и 1 в config.
+- Полный workflow на 252 файла находится в PR [#2](https://github.com/I-am-Inso/nnbb/pull/2). Он запускает только GDRETools decompilation и сохраняет artifact; Android APK не собирается.
+
+Исторические записи выше оставлены как журнал предыдущих этапов; этот раздел задаёт актуальное состояние.
