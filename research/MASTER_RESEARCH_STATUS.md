@@ -1,0 +1,193 @@
+# MASTER_RESEARCH_STATUS — сводка исследования No Name Below
+
+Дата обновления: 2026-12-27  
+Репозиторий: https://github.com/I-am-Inso/nnbb  
+Ветка: `research/full-gdc-decompilation`  
+PR: https://github.com/I-am-Inso/nnbb/pull/2 (открыт; не сливать без прямой просьбы)
+
+Этот файл — точка восстановления контекста между сессиями. Детальные доказательства, разборы и оговорки находятся в отчётах RECHECK. При расхождении краткой сводки с исходным отчётом приоритет у подробного отчёта.
+
+## 1. Границы текущей работы
+
+Текущая задача — исследование распакованных ресурсов APK No Name Below, проверка взаимосвязей и документирование потенциально полезных возможностей будущей модульной автоматизации.
+
+**Запрещённые/нежелательные действия в рамках текущего этапа:**
+- не собирать APK;
+- не разрабатывать и не менять Android-бота;
+- не запускать эксперименты на телефоне;
+- не сливать исследовательский PR в main;
+- не объявлять анализ завершённым, пока не проверены оставшиеся скрипты, сцены, шейдеры, данные и важные импортированные ресурсы.
+
+Работать read-only по игровым ресурсам. Исследовательские документы добавлять только в ветку `research/full-gdc-decompilation`.
+
+## 2. Состояние исходных ресурсов и декомпиляции
+
+Инвентарь распакованного APK: 19,994 blob-файла:
+- 252 `.gdc`
+- 55 `.scn`
+- 80 `.gdshader`
+- 3 `.gdshaderinc`
+- 72 `.json`
+- 521 `.remap`
+- 8,866 `.import`
+- 6,470 `.ctex`
+- 1,709 `.oggvorbisstr`
+- 658 `.sample`
+- 684 `.res`
+- 266 `.png`
+- 28 `.webp`
+
+Godot 4.5; GDSC tokenizer version 101; Zstd stream at offset 12. GDRETools 2.7.4 с `--bytecode=4.5.0` восстановил 252/252 GDScript. Успешный workflow run: https://github.com/I-am-Inso/nnbb/actions/runs/51995202997. Это подтверждает восстановление исходников, но не означает, что все 252 скрипта полностью прочитаны и семантически проверены.
+
+Рабочие восстановленные файлы ранее были распакованы в `/mnt/data/nnbb-all-gdscript-recovery/nnbb/nnbb/research/decompiled-all/`; локальные временные файлы не считать единственным долговременным хранилищем — канонические результаты и выводы сохранять в GitHub.
+
+## 3. Подтверждённая архитектура и механики
+
+### 3.1 Dungeon navigation / minimap
+- `get_minimap_snapshot()` возвращает identity, size, cells, known, stairs, suppressed; RGBA8 cells имеют 1-texel blank border. Индекс: `((y+1)*(width+2)+(x+1))*4`.
+- Known floor: R=255,G=0,A=255; B=255 если сейчас в sight. Known wall: R=0,G=255,A=255. Sketched floor: R=255,G=0,A=110,B=0. Sketched wall: R=0,G=255,A=110. Unknown — нули.
+- Sketch появляется после входа в комнату либо когда примерно треть проходимых клеток комнаты увидена; скрытые секреты пропускаются; выход может sketch-иться до трёх клеток пола.
+- `DungeonMinimap._nearest_mapped_floor()` ищет в радиусе 2, принимает known/sketched floor, но не полностью unknown.
+- `get_minimap_markers()`: enemies Vector3, chests Vector2, doors Vector3; abs(z)=1 normal, abs(z)=2 locked, знак кодирует ориентацию; открытые двери не выдаются.
+- Tap chain: minimap → nearest mapped floor → DungeonViewport.tile_clicked → Main → RunLifecycleService → RunController.request_move_to_tile.
+- Pathfinding по внутренним tiles; BFS legacy или AStarGrid2D procgen v2; диагонали запрещены. Normal doors автоматически открываются при проходе. Locked doors блокируют без ключа, с ключом расходуют его и открываются. Маршрут заранее не обязан исключать locked door.
+- Chests auto-collect при overlap; отдельная кнопка не требуется. Secret walls/special objects имеют отдельные stationary-tap paths.
+- Встроенный auto-explore по умолчанию выключен; если включён, сначала ищет stairs, затем ближайшую fogged walkable tile в пределах до 2×vision radius.
+
+### 3.2 Visibility / map generation
+- Visibility использует recursive shadowcasting по 8 октантам; LOS блокируется, если клетка не точно floor; out-of-bounds блокирует. Дополнительно есть cardinal-floor reachability pruning.
+- Генерация карты — pipeline из 10 проходов; seed: `floor_seed ^ int(dungeon_id.hash()) ^ (layer_index * 104729)`.
+- Mission graph и physical space graph раздельные. Topologies: spiral, y_fork, bowtie, switchback, ring, hub_spoke.
+- Проходы включают graph construction, room binding, corridor placeholders, secrets/branches, solvability BFS, density audit, decoration и emit.
+- Door placement группирует corridor cells вне комнат, предпочитает клетки с двумя противоположными открытыми соседями, ограничивает spacing.
+- Locked doors связываются с `floor_key_N`; возможны cross-floor keys. Secret branches удаляют клетки только если центры основных комнат остаются connected.
+
+### 3.3 Movement, combat interruption, pickups
+- `_advance_active_step`: interval/floor check → overweight cancellation → validate next cell → locked-door resolution → pop path → normal door/open + hero move + visibility + achievements → resource tick → enemy overlap → chest overlap/collect → enemy movement → second overlap → walk-on props → stairs if route empty → hero/fog update.
+- Combat interrupts movement, но оставляет остаток `queued_path`; после боя путь может продолжиться. Locked door without key очищает queued route.
+- Idle overlap также собирает сундук, если герой стоит на его клетке. При совпадении enemy/chest приоритет у enemy.
+- Enemy roaming может происходить независимо от маршрута героя; normal doors обычно блокируют врагов. Props fountain/chest/shrine/merchant/lore используют отдельные trigger paths.
+
+### 3.4 Enemies / combat skills
+- 159 enemies; 203 уникальных ability IDs; все 203 ID разрешаются в 384 skill definitions.
+- Enemy skill execution проверяет смерть, stun/freeze, pending action/impact, silence, cooldown и ресурсы. Затем запускает telegraph или немедленное применение. Telegraph log содержит enemy_id, enemy_slot, skill_id, skill_name, ticks_left. Pending actions могут быть прерваны.
+- Эффекты enemy abilities: direct_damage 142, aoe_damage 19, enemy_debuff 25, self_buff 13, heal 4.
+- Player skill catalog: direct_damage 192, aoe_damage 55, self_buff 49, enemy_debuff 39, passive 24, heal 12, summon 10, summon_command 3.
+- `behavior_tags` присутствуют в JSON, но прямого GDScript consumer не найдено; не считать их управляющей логикой без новых доказательств.
+- Boss rotations/phase transitions остаются на дальнейшую проверку.
+
+### 3.5 Dungeon content and room templates
+- 22 dungeon definitions, tiers 1–8, примерно 8–22 layers; enemy pools 4–8; chest_rate 0.20–0.42; enemy_room_bands меняют доступные типы врагов по диапазонам этажей.
+- Runtime room_templates.json содержит 8 шаблонов: combat_default, elite_arena, event_corridor, shop_chamber, blacksmith_workshop, fountain_grotto, treasure_vault, boss_chamber.
+- Layout/legend задают geometry/spawn/stairs/props; props/prop_attrs задают интерактивные объекты; tile_palette_id и ambient_sfx/modulate — presentation.
+- ContentService загружает templates; MetaMapGenerator._pick_template_id выбирает ID; RunController._resolve_room_template и _parse_layout_room строят фактическую комнату.
+- Восемь категорий имеют по одному шаблону; blacksmith template не входит в REQUIRED_ROOM_TYPES.
+- `DungeonFloorGenerator.pass_4_room_templates` в восстановленном коде — пустой binding stub; не приписывать ему активный выбор шаблонов.
+
+### 3.6 Atlas Tower / retreat / settlement
+- Atlas Tower использует MetaMapGenerator, RunController и обычную систему этажей, затем модифицирует карту через `AtlasTowerRun.shape_map`.
+- Segment = 10; первый сегмент 10 rows, следующие 11 с overlap предыдущего milestone boss как уже пройденной первой строкой. Это намеренный overlap.
+- Milestones: boss → statue → pick → next segment. Guardian expedition — отдельная однокомнатная ветка.
+- Blacksmith: chance 0.12/layer, guaranteed layer 7, max 2/segment, one contract/visit.
+- Manual retreat: RUNNING/AWAITING_STAIRS, no combat — immediate; unresolved combat — after default 180s.
+- Auto-escape: after combat victory, layer>=2, HP ratio<=threshold default 0.4, predicted next-layer hero PI/median enemy PI <1.5. Setter caller обнаружен только в QA harness; player-facing UI не подтверждён.
+- Settlement: dust начисляется даже при defeat, orb cache не выдаётся при defeat. Generic defeat loses run inventory; escape сохраняет разрешённые loot/XP. Settlement guarded by run ID + terminal status. Prepared-run save failure rolls back profile and restores old run state.
+
+### 3.7 Enemy roaming / spawning
+- Content: patrol radius 3, chase/leash 6, pursuit memory 6 beats, idle chance 0.35, idle duration 1–3 beats.
+- Три enemy+dungeon пары могут открывать normal doors: cultist_priest/forsaken_halls, fallen_paladin/shadow_lair, shadow_priest/cursed_depths. Locked doors блокируют всех.
+- V2 procgen включён по умолчанию и может быть переопределён DUNGEON_PROCGEN_V2. В v2 enemy anchors и chest tiles распределены по несовпадающим room categories, поэтому обычный overlap исключён по конструкции.
+- В legacy fallback enemy/chest pools независимы; chest pool исключает hero, но не enemy. Возможен overlap — подтверждённый code-level risk, не подтверждение проблемы в default runtime.
+- Legacy stairs selection выбирает наиболее удалённую walkable tile, но явное исключение enemy/chest позиций пока не подтверждено.
+
+### 3.8 Runtime JSON and extra systems
+- Важно: `assets/ci/content_snapshot.json` загружается runtime ContentService; каталог assets/ci не означает CI-only. Runtime также загружает `ci/room_templates.json`, `data/cosmetics.json`.
+- Контент snapshot: 22 dungeons, 159 enemies, 705 items, 5,389 affixes, 384 skills, 96 events, 257 event choices, 744 global talent nodes, 11 summon types, 15 summon talent nodes.
+- TrapLab: 66 layout records; generator v8, pack v1. Нужна полная связь layout → runtime controller → completion/failure.
+- Tetris config существует (10×20, 10 daily attempts, seven pieces), но GDScript controller/UI caller не найден.
+- Seasonal events есть в snapshot (4 monthly entries), но SeasonalEventService caller и ContentService getter не найдены.
+- Daily/weekly challenge pools: 10/5; ChallengeService выбирает 3/2; GDScript caller не найден.
+- Atlas/talent coordinates и часть visual JSON — display metadata; не трактовать автоматически как gameplay rules.
+
+### 3.9 Talents / player automation
+- Global talent tree: 744 nodes, four class roots; UI planner previews passive stats, keystones, point cost and PI delta.
+- Unlock rules use adjacency, entry_origin, requires, cross_path; travel nodes require stat choice. Costs consume unspent_talent_points first, then skill_points.
+- Refund algorithm regret_refund_v3 uses graph articulation points to protect connectivity; minor/notable cost 1 Orb of Regret, keystone 2. Granted active skill is removed from loadout when its node is refunded.
+- Skill economy: 3 active slots, points from dungeon clear/prestige, subclass mastery progression.
+- Player-facing combat modes: AUTO OFF, AUTO SKILLS, AUTO FULL. AUTO SKILLS casts eligible active skills according to cooldown/resources/effects/HP/summon rules; AUTO FULL enables ultimate at full charge.
+- Suspected mismatch: AUTO mode sets consumable HP threshold, but _attempt_auto_use_consumable returns unless internal agent turbo. Static call-graph finding only; don't claim runtime bug.
+- Auto escape remains separate QA/automation path, not confirmed ordinary UI.
+
+### 3.10 Atlas Blacksmith
+- Six contracts K1–K6; input requirements and transformations are documented in RECHECK_18.
+- Auto-salvage queue items can also be blacksmith inputs; items are consumed from queue if used.
+- Panel preview and execution revalidate; locked items need confirmation. Online K1/K5/K6 are sealed until server settlement. Death can lose results.
+- Future automation must show exact instance IDs, inputs consumed, expected output, lock/sealed status and death-loss warning; never auto-commit risky craft without explicit approval.
+
+## 4. Potentially useful future bot modules (not implementation tasks yet)
+
+1. State observer: classify screen, run/floor, hero state, combat, modal/pending screen, loading, save/settlement.
+2. Dungeon explorer: minimap decoding, known/sketched/unknown confidence, stairs, doors, enemies, chests, room graph, route recovery after combat.
+3. Combat observer: enemy identity by dungeon/floor bands, telegraph and skill classification, boss phases, status effects, AUTO mode awareness.
+4. Inventory/equipment analyst: item/affix graph, build comparisons, item valuation, safe salvage and crafting previews.
+5. Build planner: talent graph legality, skill loadout, PI preview, subclass/mastery, respec cost.
+6. Event/TrapLab assistant: option analysis, layout interpretation, timed hazard state and success/failure detection.
+7. Atlas Tower module: segment/milestone state, statues/picks, blacksmith contracts, settlement and retreat risk.
+8. Account/economy observer: currencies, daily/weekly tasks, idle farm, market, pets/summons, progression.
+9. Persistence/safety layer: run ID, autosave checkpoints, backups, rollback, server settlement, idempotency and action confirmation.
+10. Evidence/logging: timestamped observations, confidence, decision trace, before/after state verification.
+
+Common reusable foundation should be screen/state recognition, event log, item/run identity, action preconditions, action result verification and safe interruption. Modules should not independently click based on stale screen assumptions.
+
+## 5. Completed research documents
+
+- RECHECK_01 — correction of early misinterpretations.
+- RECHECK_02 — GDScript recovery workflow and validation.
+- RECHECK_04 — Atlas Tower segmented runs.
+- RECHECK_05 — Atlas UI, save restoration/migration, retreat.
+- RECHECK_06 — manual/automatic retreat and terminal settlement.
+- RECHECK_07 — movement step, combat interruption, enemies, chests, props.
+- RECHECK_08 — spawn overlap and procgen v2 vs legacy fallback.
+- RECHECK_09 — enemy patrol/chase/door opening.
+- RECHECK_10 — Idle Farm, challenges/achievements, League telemetry and related systems.
+- RECHECK_11 — inventory, item evaluation, crafting, auto-orb and auto-salvage.
+- RECHECK_12 — saves, cloud, character transfer, daily rewards and progression.
+- RECHECK_13 — events, TrapLab, fountains, lore and props.
+- RECHECK_14 — market, pets, summons and seasonal service status.
+- RECHECK_15 — all 72 JSON categories and runtime content snapshot.
+- RECHECK_16 — room templates, dungeon enemy bands, enemy-skill graph.
+- RECHECK_17 — talent tree, refunds and player AUTO modes.
+- RECHECK_18 — Atlas Tower Blacksmith contracts.
+
+RECHECK_03 отсутствует в текущем индексе; не придумывать его содержимое — проверить историю/ветку при необходимости.
+
+## 6. Текущая точка остановки и следующий конкретный шаг
+
+Последний законченный содержательный разбор: RECHECK_18 (Atlas Tower Blacksmith). Следующая работа должна продолжить анализ исходных файлов, а не переходить к разработке бота.
+
+**Следующий приоритетный проход:**
+1. Полная карта всех 384 skill definitions: id → effect → damage type → cooldown → resource cost → telegraph → duration → status/targeting → special rules.
+2. Соединить 203 enemy ability references с конкретными skill records; сделать per-enemy threat sheet.
+3. Разобрать BossEncounterRules: boss IDs → phase/rotation/telegraph/interrupt/transition conditions.
+4. Проверить, какие hero skills и summon rules реально применяются в combat tick, и где только данные.
+5. Затем перейти к 705 items + 5,389 affixes: schemas, generation, equip/stat calculation, rarity/rank rules, crafting and salvage consumers.
+
+После этого — TrapLab полный execution path, все 22 dungeon progression rules, оставшиеся сцены/шейдеры и remap/resource graph.
+
+## 7. Метод исследования и качество выводов
+
+Для каждого следующего отчёта:
+- указывать конкретные файлы/функции и цепочку вызовов;
+- различать CONFIRMED, PARTIAL, DATA ONLY, STATIC RISK, UNVERIFIED;
+- разделять данные из JSON и реальную исполняемую логику;
+- проверять отрицательные выводы поиском всех callers/consumers, но формулировать «не найден в восстановленном GDScript», а не «не существует»;
+- фиксировать исправления прошлых ошибок;
+- записывать ценность для разных будущих модулей;
+- не запускать игру/телефон и не выполнять сборку.
+
+## 8. Ссылки
+
+- Исследовательский PR: https://github.com/I-am-Inso/nnbb/pull/2
+- Workflow восстановления GDScript: https://github.com/I-am-Inso/nnbb/actions/runs/51995202997
+- README: https://github.com/I-am-Inso/nnbb/blob/research/full-gdc-decompilation/research/README.md
+- FILE_QUEUE: https://github.com/I-am-Inso/nnbb/blob/research/full-gdc-decompilation/research/FILE_QUEUE.md
