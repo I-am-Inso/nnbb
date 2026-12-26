@@ -196,3 +196,14 @@
 3. Разобрать оставшиеся GDScript по подсистемам и отделить runtime от UI/QA/editor-only.
 4. Перейти к 55 packed scenes, затем JSON, shaders и remaps.
 5. Не считать APK полностью исследованным, пока не выполнена перекрёстная проверка сцен и данных.
+
+
+## Дополнительная проверка meta-map (2026-12-27)
+
+Подробности: [RECHECK_03.md](RECHECK_03.md).
+
+- `MetaMapGenerator.generate` вызывается из `RunController.start_run`; map хранит `current_node_id`, `available_children`, `cleared_node_ids`, parents/children.
+- Очистка комнаты переводит её в cleared и показывает доступные дочерние узлы; выбор узла вызывает `select_meta_map_node` и инициализирует новую комнату.
+- Подтверждены лимиты генератора: до 4 детей на узел; первая комната combat, последняя boss; специальные типы распределяются через квоты.
+- Пары key/treasure создаются на уровне meta-map отдельно от запертых дверей внутри физической комнаты.
+- В коде `room_type_weights` считывается, но не используется; helper `_sample_room_type` не вызывается. `_enforce_no_shop_adjacent_elite` также не имеет callers. Факт использования/намерения требует сверки с JSON и runtime-потребителями; не объявлять это багом до такой проверки.
