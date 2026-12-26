@@ -544,3 +544,17 @@ Preview is recomputed at commit; exact instance IDs, locked-item confirmation, s
 | P1 | Unique item tuning mechanics | TODO | 53 records, enabled/revision, unique_tuning and special consumer paths. |
 | P1 | Loot → unique conversion → inventory/auto-salvage | PARTIAL | Offline unique conversion chance and eligibility mapped; full path next. |
 | P2 | Craft/reforge/enhance/quality/item sets | TODO | Full action preconditions, costs, reroll odds, item locks and set bonuses. |
+
+
+---
+
+## RECHECK_23 — stat consumers first pass (2026-12-27)
+
+| Приоритет | Материал | Статус | Следующий шаг |
+|---|---|---|---|
+| P0 | Weapon outgoing physical conversion | DONE | 35% cap and deterministic type order documented. |
+| P0 | Incoming physical taken-as conversion | DONE | 75% cap, proportional scaling and elemental split documented. |
+| P0 | Equipment skill-level and minion stat keys | DONE | Learned/class/subclass gates and 0..1 caps documented. |
+| P1 | 53 unique item tuning mechanics | NEXT | Trace each unique ID/tuning keys to ItemView/RunController/CombatSimulator and unique_runtime. |
+| P1 | Full 82-key stat consumer map | PARTIAL | Finish all direct/dynamic consumers with source references. |
+| P2 | Craft/reforge/enhance/quality/item sets | TODO | Full action and economy graph. |
