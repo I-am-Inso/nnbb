@@ -191,3 +191,24 @@ RECHECK_03 отсутствует в текущем индексе; не при�
 - Workflow восстановления GDScript: https://github.com/I-am-Inso/nnbb/actions/runs/51995202997
 - README: https://github.com/I-am-Inso/nnbb/blob/research/full-gdc-decompilation/research/README.md
 - FILE_QUEUE: https://github.com/I-am-Inso/nnbb/blob/research/full-gdc-decompilation/research/FILE_QUEUE.md
+
+
+## 8. Новое продолжение исследования — RECHECK_19 (2026-12-27)
+
+Последний законченный проход: `RECHECK_19.md` — полный индекс 384 skill definitions, точная связь 203 enemy ability IDs с каталогом навыков, цепочка исполнения enemy skills, 22 boss encounter profiles и два взаимодействующих механизма boss phases.
+
+Новые машинно-проверяемые приложения:
+- `SKILL_CATALOG_384.md` — все 384 навыка с ID, названием, effect/damage/target, cooldown, resource cost, telegraph, DoT/control и summon flag.
+- `ENEMY_THREAT_SHEET_159.md` — все 159 врагов и их ability-to-skill cross-reference.
+- `RECHECK_19.md` — методология, исходные функции, boss encounter rules, generic phase ladder и ограничения.
+
+Новые подтверждения:
+- Все 203 уникальных enemy ability IDs разрешаются в 384 skill definitions; unresolved = 0.
+- Только 67 enemy-linked skills имеют authored telegraph; 136 не имеют authored warning. BossEncounterRules может увеличить предупреждение до profile warning_seconds.
+- В snapshot 22 boss profiles, каждый привязан к dungeon boss. Отдельно существует 26 boss-tagged enemy records; четыре без boss_encounter profile не следует автоматически включать в 22-dungeon boss matrix.
+- BossEncounterRules stage cycle (setup/pressure/recovery, objectives, follow-ups, healing budgets) — отдельная система от generic HP phase ladder (50%/25% HP, stat multipliers, shield/summon/berserk abilities).
+- ContentService.list_skills() может скрывать summon_system skills при выключенном feature flag, хотя snapshot содержит их; get_skill(id) — прямой lookup.
+
+Следующий этап: полный проход по 15 summon-system skills и 11 summon definitions: summon rules, retinue slots, lifetime, command skills, auto-cast rules, summon affixes/talents, save/UI/runtime paths. Затем 744 talent node graph cross-check и 705 items + 5,389 affixes.
+
+Все прежние ограничения остаются: read-only исследование; не собирать APK, не менять Android-бота, не проводить телефонные тесты, не сливать PR #2.
