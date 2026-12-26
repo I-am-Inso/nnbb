@@ -62,3 +62,5 @@
 - [RECHECK_14.md](RECHECK_14.md) — account/League Market, pets and passive bonuses, retinue summons, enemy possession and seasonal service status.
 
 - [RECHECK_15.md](RECHECK_15.md) — runtime ContentService snapshot, counts of gameplay data, 66 TrapLab layouts, Tetris/seasonal/challenge wiring status and all 72 JSON categories.
+
+- [RECHECK_16.md](RECHECK_16.md) — runtime room templates, floor-specific dungeon enemy pools, enemy ability-to-skill graph and telegraphed combat execution.
