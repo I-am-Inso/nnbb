@@ -472,3 +472,27 @@ Preview is recomputed at commit; exact instance IDs, locked-item confirmation, s
 6. Затем полный TrapLab execution path и dungeon progression; после — 55 scenes, 80 shaders, remap/import/resource links.
 
 **Рабочие ограничения:** read-only; не собирать APK; не менять Android-бота; не тестировать на телефоне; PR #2 не сливать. Для каждого вывода маркировать CONFIRMED / PARTIAL / DATA ONLY / STATIC RISK / UNVERIFIED.
+
+
+---
+
+## Продолжение после RECHECK_18 — актуально на 2026-12-27
+
+| Приоритет | Материал | Статус | Следующий шаг |
+|---|---|---|---|
+| P0 | `assets/ci/content_snapshot.json` → `skills` | DONE | Полный индекс 384 записей сохранён в `research/SKILL_CATALOG_384.md`. |
+| P0 | `enemies[].abilities[]` → `skills[].id` | DONE | Все 203 уникальных ссылки разрешены; таблица 159 врагов — `research/ENEMY_THREAT_SHEET_159.md`. |
+| P0 | `CombatSimulator.gd` enemy skill execution | DONE | Проверены выбор навыка, cooldown/resource, telegraph, interruption и resolution. См. RECHECK_19. |
+| P0 | `BossEncounterRules.gd` + boss profiles | PARTIAL | 22 профиля и state machine разобраны; нужен отдельный полный per-boss mechanics matrix, включая все pressure/recovery/phase edge cases. |
+| P1 | 15 summon-system skill records + 11 summon definitions | TODO | Связать skill → summon row → retinue places/lifetime/commands → auto_cast_rule → combat tick → UI/save. |
+| P1 | Summon affixes and 15 summon talent nodes | TODO | Выяснить реальные stat consumers, stacking and ownership. |
+| P1 | 744 talent nodes | PARTIAL | После summon pass сделать полный graph export и cross-check grants_skill_id/rank_unlocks/auto rules. |
+| P2 | 705 items + 5,389 affixes | TODO | Схемы, генерация, экипировка, стат-калькулятор, rarity/rank, consumers, crafting/salvage. |
+| P2 | TrapLab full execution path | TODO | Layout → generator → controller → tick/hazard → success/failure/settlement. |
+| P3 | 55 scenes, 80 shaders, remap/import/resource links | TODO | После игровых систем — ресурсный граф и presentation audit. |
+
+### RECHECK_19 corrections
+- 384 skills — это snapshot count; `ContentService.list_skills()` может фильтровать summon_system при выключенном feature flag.
+- 203 enemy ability IDs полностью разрешаются, но только 67 имеют authored telegraph; нельзя считать все атаки заранее предупреждаемыми.
+- 22 dungeon boss profiles не равны всем 26 boss-tagged enemy records.
+- BossEncounterRules stage cycle и generic boss HP phase ladder — две взаимодействующие, но разные системы.
