@@ -56,3 +56,5 @@
 - [RECHECK_11.md](RECHECK_11.md) — инвентарь, оценка предметов, вероятностный crafting planner, auto-orb, auto-salvage и внутренние agent/turbo hooks.
 
 - [RECHECK_12.md](RECHECK_12.md) — локальные и облачные сохранения, перенос персонажа, ежедневные награды, progression economy и runtime-статусы талантов.
+
+- [RECHECK_13.md](RECHECK_13.md) — event choices and chains, Trap Lab real-time puzzle, fountain commit, lore tablets and room props.
