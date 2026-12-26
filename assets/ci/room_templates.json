@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "templates": [
+    {
+      "id": "combat_default",
+      "room_type": "combat",
+      "size": {
+        "w": 13,
+        "h": 13
+      },
+      "shape": "dungeon_room",
+      "tile_palette_id": "stone_default",
+      "prop_layout": "scattered_decor",
+      "props": [],
+      "ambient_sfx": "amb_dungeon_stone",
+      "canvas_modulate_brightness": 0.85,
+      "description": "Standard 13x13 combat encounter. No interactable props."
+    },
+    {
+      "id": "elite_arena",
+      "room_type": "elite",
+      "size": {
+        "w": 13,
+        "h": 13
+      },
+      "shape": "arena",
+      "tile_palette_id": "bone_blood",
+      "prop_layout": "arena_pillars",
+      "props": [
+        {
+          "id": "prop_bone_pillar",
+          "position": [
+            3,
+            3
+          ]
+        },
+        {
+          "id": "prop_bone_pillar",
+          "position": [
+            9,
+            3
+          ]
+        },
+        {
+          "id": "prop_bone_pillar",
+          "position": [
+            3,
+            9
+          ]
+        },
+        {
+          "id": "prop_bone_pillar",
+          "position": [
+            9,
+            9
+          ]
+        }
+      ],
+      "ambient_sfx": "amb_dungeon_bone",
+      "canvas_modulate_brightness": 0.8,
+      "description": "Full-size arena with corner pillars. Elite indicator aura on enemies."
+    },
+    {
+      "id": "event_corridor",
+      "room_type": "event",
+      "size": {
+        "w": 9,
+        "h": 9
+      },
+      "shape": "corridor",
+      "tile_palette_id": "stone_default",
+      "prop_layout": "event_prop_center",
+      "props": [
+        {
+          "id": "prop_event_shrine",
+          "position": [
+            6,
+            6
+          ],
+          "interactable": true
+        }
+      ],
+      "ambient_sfx": "amb_dungeon_quiet",
+      "canvas_modulate_brightness": 0.88,
+      "description": "Small corridor with a central event prop. Interacting triggers the event modal."
+    },
+    {
+      "id": "shop_chamber",
+      "room_type": "shop",
+      "size": {
+        "w": 13,
+        "h": 13
+      },
+      "shape": "chamber",
+      "tile_palette_id": "wood_cloth",
+      "prop_layout": "merchant_center",
+      "props": [],
+      "legend": {
+        "#": "wall",
+        ".": "floor",
+        "H": "hero_spawn",
+        "S": "stairs",
+        "M": "prop_merchant"
+      },
+      "layout": [
+        "#############",
+        "#############",
+        "######S######",
+        "######..#####",
+        "######...####",
+        "#####.M..####",
+        "####.....####",
+        "####.....####",
+        "####.....####",
+        "####.....####",
+        "#####.H.#####",
+        "#############",
+        "#############"
+      ],
+      "prop_attrs": {
+        "prop_merchant": {
+          "interactable": true
+        }
+      },
+      "ambient_sfx": "amb_merchant_hub",
+      "canvas_modulate_brightness": 0.95,
+      "description": "Warm wood-and-cloth shop. Merchant prop opens the Shop overlay on interact."
+    },
+    {
+      "id": "blacksmith_workshop",
+      "room_type": "blacksmith",
+      "size": {
+        "w": 13,
+        "h": 13
+      },
+      "shape": "chamber",
+      "tile_palette_id": "wood_cloth",
+      "prop_layout": "smith_center",
+      "props": [],
+      "legend": {
+        "#": "wall",
+        ".": "floor",
+        "H": "hero_spawn",
+        "S": "stairs",
+        "B": "prop_blacksmith"
+      },
+      "layout": [
+        "#############",
+        "#############",
+        "######S######",
+        "#####...#####",
+        "#####...#####",
+        "####..B..####",
+        "####....#####",
+        "####....#####",
+        "####....#####",
+        "####....#####",
+        "######H.#####",
+        "#############",
+        "#############"
+      ],
+      "ambient_sfx": "amb_merchant_hub",
+      "canvas_modulate_brightness": 0.95,
+      "description": "Broad stone workshop with a central forge, rear workbenches and perimeter iron storage."
+    },
+    {
+      "id": "fountain_grotto",
+      "room_type": "fountain",
+      "size": {
+        "w": 11,
+        "h": 12
+      },
+      "shape": "grotto",
+      "tile_palette_id": "wet_moss",
+      "prop_layout": "fountain_center",
+      "props": [],
+      "legend": {
+        "#": "wall",
+        ".": "floor",
+        "H": "hero_spawn",
+        "S": "stairs",
+        "F": "prop_fountain",
+        "d": "prop_fountain_candle",
+        "m": "prop_moss_rock",
+        "a": "prop_water_basin",
+        "x": "prop_broken_pillar"
+      },
+      "layout": [
+        "###########",
+        "##S#d######",
+        "##.mdF.a.##",
+        "####....###",
+        "####...####",
+        "####x.#####",
+        "####..#####",
+        "#####.#####",
+        "####..#####",
+        "####..#####",
+        "####.H#####",
+        "###########"
+      ],
+      "prop_attrs": {
+        "prop_fountain": {
+          "interactable": true,
+          "single_use": true
+        }
+      },
+      "ambient_sfx": "amb_water_drip",
+      "canvas_modulate_brightness": 0.85,
+      "description": "Mossy grotto with a single-use fountain. Grants heal_full on interact; sprite swaps to drained state."
+    },
+    {
+      "id": "treasure_vault",
+      "room_type": "treasure",
+      "size": {
+        "w": 7,
+        "h": 7
+      },
+      "shape": "vault",
+      "tile_palette_id": "gold_trim",
+      "prop_layout": "chest_center",
+      "props": [
+        {
+          "id": "prop_treasure_chest",
+          "position": [
+            5,
+            5
+          ],
+          "interactable": true,
+          "single_use": true
+        }
+      ],
+      "ambient_sfx": "amb_treasure_hum",
+      "canvas_modulate_brightness": 0.9,
+      "description": "Gold-trimmed vault. Chest grants guaranteed rare item on interact; sprite swaps to opened state."
+    },
+    {
+      "id": "boss_chamber",
+      "room_type": "boss",
+      "size": {
+        "w": 15,
+        "h": 15
+      },
+      "shape": "chamber",
+      "tile_palette_id": "boss_variant",
+      "prop_layout": "boss_arena",
+      "props": [],
+      "legend": {
+        "#": "wall",
+        ".": "floor",
+        "H": "hero_spawn",
+        "S": "stairs",
+        "B": "boss_spawn",
+        "A": "prop_boss_altar",
+        "z": "prop_boss_brazier",
+        "t": "prop_boss_torch",
+        "n": "prop_boss_banner_left",
+        "x": "prop_broken_pillar",
+        "o": "prop_bone_pile",
+        "u": "prop_skull_heap",
+        "c": "prop_boss_chains",
+        "d": "prop_blood_pool"
+      },
+      "layout": [
+        "###############",
+        "#####n.S.n#####",
+        "#####...#######",
+        "#####..A..#####",
+        "#####.z.z.#####",
+        "#####.....#####",
+        "#####..B..#####",
+        "#####.....#####",
+        "#####.....#####",
+        "#####x...x#####",
+        "####.......####",
+        "####...d...####",
+        "###.t...u.#####",
+        "####...H...####",
+        "###############"
+      ],
+      "ambient_sfx": "amb_boss_ambient",
+      "canvas_modulate_brightness": 0.8,
+      "description": "Boss chamber with banners and a rear altar. Tile palette varies per dungeon boss theme."
+    }
+  ]
+}

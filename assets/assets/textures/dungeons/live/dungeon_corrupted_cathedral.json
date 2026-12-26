@@ -1,0 +1,70 @@
+{
+ "focus": [
+  0.76,
+  0.79
+ ],
+ "light_color": [
+  1.0,
+  0.6,
+  0.28
+ ],
+ "fog_color": [
+  0.5,
+  0.56,
+  0.62
+ ],
+ "fog_drift": [
+  4,
+  0
+ ],
+ "regions": {
+  "fog": [
+   [
+    0,
+    0.72,
+    1,
+    0.95,
+    0.45
+   ]
+  ],
+  "water": [],
+  "light": [
+   [
+    0.4,
+    0.82,
+    1.0,
+    0.94,
+    1.0
+   ],
+   [
+    0.66,
+    0.15,
+    0.92,
+    0.5,
+    0.45
+   ]
+  ],
+  "motes": [
+   [
+    0.15,
+    0.3,
+    0.95,
+    0.95,
+    1.0
+   ]
+  ]
+ },
+ "mask": "res://assets/textures/dungeons/live/dungeon_corrupted_cathedral_fx.png",
+ "motes": {
+  "color": [
+   0.7,
+   0.45,
+   0.6
+  ],
+  "drift": [
+   -2,
+   4
+  ],
+  "density": 0.2
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "focus": [
+  0.48,
+  0.72
+ ],
+ "light_color": [
+  1.0,
+  0.62,
+  0.3
+ ],
+ "fog_color": [
+  0.62,
+  0.46,
+  0.38
+ ],
+ "fog_drift": [
+  5,
+  0
+ ],
+ "regions": {
+  "fog": [
+   [
+    0,
+    0.68,
+    0.4,
+    0.9,
+    0.8
+   ],
+   [
+    0.62,
+    0.68,
+    1,
+    0.9,
+    0.8
+   ]
+  ],
+  "water": [],
+  "light": [
+   [
+    0.18,
+    0.7,
+    0.3,
+    0.84,
+    1.0
+   ]
+  ],
+  "motes": [
+   [
+    0.05,
+    0.35,
+    0.95,
+    0.95,
+    1.0
+   ]
+  ]
+ },
+ "mask": "res://assets/textures/dungeons/live/dungeon_abyssal_citadel_fx.png",
+ "fires": [
+  [
+   201,
+   1135,
+   40,
+   56
+  ]
+ ],
+ "flame_sheet": "res://assets/textures/dungeons/live/dungeon_abyssal_citadel_flame.png",
+ "motes": {
+  "color": [
+   1.0,
+   0.45,
+   0.2
+  ],
+  "drift": [
+   2,
+   -13
+  ],
+  "density": 0.26
+ },
+ "fire_depths": [
+  0.42
+ ]
+}

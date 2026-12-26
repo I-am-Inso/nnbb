@@ -1,0 +1,3410 @@
+{
+  "entries": [
+    {
+      "description": "Keep the current hero appearance.",
+      "icon_path": "res://assets/cosmetics/icons/ui_category_appearance_96.svg",
+      "id": "appearance_default",
+      "initially_owned": true,
+      "name": "Original appearance",
+      "presentation": {},
+      "slot": "appearance"
+    },
+    {
+      "description": "A scarred northern raider with a bearded axe and a wolf pelt.",
+      "icon_path": "res://assets/cosmetics/skins/warrior/berserker/icon.png",
+      "id": "appearance_warrior_berserker",
+      "initially_owned": false,
+      "name": "Berserker",
+      "presentation": {
+        "combat_atlas_path": "res://assets/cosmetics/skins/warrior/berserker/combat.png",
+        "guard_atlas_path": "res://assets/cosmetics/skins/warrior/berserker/guard.png",
+        "hero_id": "hero_warrior",
+        "ultimate_atlas_path": "res://assets/cosmetics/skins/warrior/berserker/ultimate.png",
+        "walk_atlas_path": "res://assets/cosmetics/skins/warrior/berserker/walk.png"
+      },
+      "slot": "appearance",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "skin_warrior_berserker",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A walking fortress of layered plate with a drum-headed war maul.",
+      "icon_path": "res://assets/cosmetics/skins/warrior/juggernaut/icon.png",
+      "id": "appearance_warrior_juggernaut",
+      "initially_owned": false,
+      "name": "Juggernaut",
+      "presentation": {
+        "combat_atlas_path": "res://assets/cosmetics/skins/warrior/juggernaut/combat.png",
+        "guard_atlas_path": "res://assets/cosmetics/skins/warrior/juggernaut/guard.png",
+        "hero_id": "hero_warrior",
+        "ultimate_atlas_path": "res://assets/cosmetics/skins/warrior/juggernaut/ultimate.png",
+        "walk_atlas_path": "res://assets/cosmetics/skins/warrior/juggernaut/walk.png"
+      },
+      "slot": "appearance",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "skin_warrior_juggernaut",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A grim monster hunter in blackened plate with a two-handed greatsword.",
+      "icon_path": "res://assets/cosmetics/skins/warrior/slayer/icon.png",
+      "id": "appearance_warrior_slayer",
+      "initially_owned": false,
+      "name": "Slayer",
+      "presentation": {
+        "combat_atlas_path": "res://assets/cosmetics/skins/warrior/slayer/combat.png",
+        "guard_atlas_path": "res://assets/cosmetics/skins/warrior/slayer/guard.png",
+        "hero_id": "hero_warrior",
+        "ultimate_atlas_path": "res://assets/cosmetics/skins/warrior/slayer/ultimate.png",
+        "walk_atlas_path": "res://assets/cosmetics/skins/warrior/slayer/walk.png"
+      },
+      "slot": "appearance",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "skin_warrior_slayer",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "An arena fighter with a gladius and a roaring lion shield.",
+      "icon_path": "res://assets/cosmetics/skins/warrior/gladiator/icon.png",
+      "id": "appearance_warrior_gladiator",
+      "initially_owned": false,
+      "name": "Gladiator",
+      "presentation": {
+        "combat_atlas_path": "res://assets/cosmetics/skins/warrior/gladiator/combat.png",
+        "guard_atlas_path": "res://assets/cosmetics/skins/warrior/gladiator/guard.png",
+        "hero_id": "hero_warrior",
+        "ultimate_atlas_path": "res://assets/cosmetics/skins/warrior/gladiator/ultimate.png",
+        "walk_atlas_path": "res://assets/cosmetics/skins/warrior/gladiator/walk.png"
+      },
+      "slot": "appearance",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "skin_warrior_gladiator",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A tournament knight in eagle-crested silver plate with a longsword and buckler.",
+      "icon_path": "res://assets/cosmetics/skins/warrior/champion/icon.png",
+      "id": "appearance_warrior_champion",
+      "initially_owned": false,
+      "name": "Champion",
+      "presentation": {
+        "combat_atlas_path": "res://assets/cosmetics/skins/warrior/champion/combat.png",
+        "guard_atlas_path": "res://assets/cosmetics/skins/warrior/champion/guard.png",
+        "hero_id": "hero_warrior",
+        "ultimate_atlas_path": "res://assets/cosmetics/skins/warrior/champion/ultimate.png",
+        "walk_atlas_path": "res://assets/cosmetics/skins/warrior/champion/walk.png"
+      },
+      "slot": "appearance",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "skin_warrior_champion",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A knight risen from the abyss in a barnacled diving helm, swinging a ship's anchor.",
+      "icon_path": "res://assets/cosmetics/skins/warrior/drowned_anchor/icon.png",
+      "id": "appearance_warrior_drowned_anchor",
+      "initially_owned": false,
+      "name": "Drowned Anchor",
+      "presentation": {
+        "combat_atlas_path": "res://assets/cosmetics/skins/warrior/drowned_anchor/combat.png",
+        "guard_atlas_path": "res://assets/cosmetics/skins/warrior/drowned_anchor/guard.png",
+        "hero_id": "hero_warrior",
+        "ultimate_atlas_path": "res://assets/cosmetics/skins/warrior/drowned_anchor/ultimate.png",
+        "walk_atlas_path": "res://assets/cosmetics/skins/warrior/drowned_anchor/walk.png"
+      },
+      "slot": "appearance",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "skin_warrior_drowned_anchor",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A hooded royal executioner with a crescent-bladed axe and broken chains.",
+      "icon_path": "res://assets/cosmetics/skins/warrior/throne_headsman/icon.png",
+      "id": "appearance_warrior_throne_headsman",
+      "initially_owned": false,
+      "name": "Crescent Headsman",
+      "presentation": {
+        "combat_atlas_path": "res://assets/cosmetics/skins/warrior/throne_headsman/combat.png",
+        "guard_atlas_path": "res://assets/cosmetics/skins/warrior/throne_headsman/guard.png",
+        "hero_id": "hero_warrior",
+        "ultimate_atlas_path": "res://assets/cosmetics/skins/warrior/throne_headsman/ultimate.png",
+        "walk_atlas_path": "res://assets/cosmetics/skins/warrior/throne_headsman/walk.png"
+      },
+      "slot": "appearance",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "skin_warrior_throne_headsman",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A wandering fire ascetic carrying a caged ember.",
+      "icon_path": "res://assets/cosmetics/skins/mage/pyromancer/icon.png",
+      "id": "appearance_mage_pyromancer",
+      "initially_owned": false,
+      "name": "Pyromancer",
+      "presentation": {
+        "combat_atlas_path": "res://assets/cosmetics/skins/mage/pyromancer/combat.png",
+        "guard_atlas_path": "res://assets/cosmetics/skins/mage/pyromancer/guard.png",
+        "hero_id": "hero_mage",
+        "ultimate_atlas_path": "res://assets/cosmetics/skins/mage/pyromancer/ultimate.png",
+        "walk_atlas_path": "res://assets/cosmetics/skins/mage/pyromancer/walk.png"
+      },
+      "slot": "appearance",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "skin_mage_pyromancer",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A stern frost elder with a fur collar and an ice-crystal staff.",
+      "icon_path": "res://assets/cosmetics/skins/mage/cryomancer/icon.png",
+      "id": "appearance_mage_cryomancer",
+      "initially_owned": false,
+      "name": "Cryomancer",
+      "presentation": {
+        "combat_atlas_path": "res://assets/cosmetics/skins/mage/cryomancer/combat.png",
+        "guard_atlas_path": "res://assets/cosmetics/skins/mage/cryomancer/guard.png",
+        "hero_id": "hero_mage",
+        "ultimate_atlas_path": "res://assets/cosmetics/skins/mage/cryomancer/ultimate.png",
+        "walk_atlas_path": "res://assets/cosmetics/skins/mage/cryomancer/walk.png"
+      },
+      "slot": "appearance",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "skin_mage_cryomancer",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A wild-haired storm prophet with a copper lightning rod.",
+      "icon_path": "res://assets/cosmetics/skins/mage/stormcaller/icon.png",
+      "id": "appearance_mage_stormcaller",
+      "initially_owned": false,
+      "name": "Stormcaller",
+      "presentation": {
+        "combat_atlas_path": "res://assets/cosmetics/skins/mage/stormcaller/combat.png",
+        "guard_atlas_path": "res://assets/cosmetics/skins/mage/stormcaller/guard.png",
+        "hero_id": "hero_mage",
+        "ultimate_atlas_path": "res://assets/cosmetics/skins/mage/stormcaller/ultimate.png",
+        "walk_atlas_path": "res://assets/cosmetics/skins/mage/stormcaller/walk.png"
+      },
+      "slot": "appearance",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "skin_mage_stormcaller",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A gaunt bone-laced summoner with a skull staff and a soul bead.",
+      "icon_path": "res://assets/cosmetics/skins/mage/necromancer/icon.png",
+      "id": "appearance_mage_necromancer",
+      "initially_owned": false,
+      "name": "Necromancer",
+      "presentation": {
+        "combat_atlas_path": "res://assets/cosmetics/skins/mage/necromancer/combat.png",
+        "guard_atlas_path": "res://assets/cosmetics/skins/mage/necromancer/guard.png",
+        "hero_id": "hero_mage",
+        "ultimate_atlas_path": "res://assets/cosmetics/skins/mage/necromancer/ultimate.png",
+        "walk_atlas_path": "res://assets/cosmetics/skins/mage/necromancer/walk.png"
+      },
+      "slot": "appearance",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "skin_mage_necromancer",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A hooded seeker who carries a caged void sphere.",
+      "icon_path": "res://assets/cosmetics/skins/mage/occultist/icon.png",
+      "id": "appearance_mage_occultist",
+      "initially_owned": false,
+      "name": "Occultist",
+      "presentation": {
+        "combat_atlas_path": "res://assets/cosmetics/skins/mage/occultist/combat.png",
+        "guard_atlas_path": "res://assets/cosmetics/skins/mage/occultist/guard.png",
+        "hero_id": "hero_mage",
+        "ultimate_atlas_path": "res://assets/cosmetics/skins/mage/occultist/ultimate.png",
+        "walk_atlas_path": "res://assets/cosmetics/skins/mage/occultist/walk.png"
+      },
+      "slot": "appearance",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "skin_mage_occultist",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A witch in a raven-feather mantle and a bird-skull mask; her wings open in the ultimate.",
+      "icon_path": "res://assets/cosmetics/skins/mage/raven_witch/icon.png",
+      "id": "appearance_mage_raven_witch",
+      "initially_owned": false,
+      "name": "Raven Witch",
+      "presentation": {
+        "combat_atlas_path": "res://assets/cosmetics/skins/mage/raven_witch/combat.png",
+        "guard_atlas_path": "res://assets/cosmetics/skins/mage/raven_witch/guard.png",
+        "hero_id": "hero_mage",
+        "ultimate_atlas_path": "res://assets/cosmetics/skins/mage/raven_witch/ultimate.png",
+        "walk_atlas_path": "res://assets/cosmetics/skins/mage/raven_witch/walk.png"
+      },
+      "slot": "appearance",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "skin_mage_raven_witch",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A star reader in a brass orrery harness who pulls stars down from the sky.",
+      "icon_path": "res://assets/cosmetics/skins/mage/starforged/icon.png",
+      "id": "appearance_mage_starforged",
+      "initially_owned": false,
+      "name": "Orrery Astromancer",
+      "presentation": {
+        "combat_atlas_path": "res://assets/cosmetics/skins/mage/starforged/combat.png",
+        "guard_atlas_path": "res://assets/cosmetics/skins/mage/starforged/guard.png",
+        "hero_id": "hero_mage",
+        "ultimate_atlas_path": "res://assets/cosmetics/skins/mage/starforged/ultimate.png",
+        "walk_atlas_path": "res://assets/cosmetics/skins/mage/starforged/walk.png"
+      },
+      "slot": "appearance",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "skin_mage_starforged",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A hooded killer in black leather with twin daggers.",
+      "icon_path": "res://assets/cosmetics/skins/rogue/assassin/icon.png",
+      "id": "appearance_rogue_assassin",
+      "initially_owned": false,
+      "name": "Assassin",
+      "presentation": {
+        "combat_atlas_path": "res://assets/cosmetics/skins/rogue/assassin/combat.png",
+        "guard_atlas_path": "res://assets/cosmetics/skins/rogue/assassin/guard.png",
+        "hero_id": "hero_rogue",
+        "ultimate_atlas_path": "res://assets/cosmetics/skins/rogue/assassin/ultimate.png",
+        "walk_atlas_path": "res://assets/cosmetics/skins/rogue/assassin/walk.png"
+      },
+      "slot": "appearance",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "skin_rogue_assassin",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A grinning rogue in a green coat with a throwing knife and a hook cord.",
+      "icon_path": "res://assets/cosmetics/skins/rogue/trickster/icon.png",
+      "id": "appearance_rogue_trickster",
+      "initially_owned": false,
+      "name": "Trickster",
+      "presentation": {
+        "combat_atlas_path": "res://assets/cosmetics/skins/rogue/trickster/combat.png",
+        "guard_atlas_path": "res://assets/cosmetics/skins/rogue/trickster/guard.png",
+        "hero_id": "hero_rogue",
+        "ultimate_atlas_path": "res://assets/cosmetics/skins/rogue/trickster/ultimate.png",
+        "walk_atlas_path": "res://assets/cosmetics/skins/rogue/trickster/walk.png"
+      },
+      "slot": "appearance",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "skin_rogue_trickster",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A veteran hunter archer in a ragged moss cloak with a recurve bow.",
+      "icon_path": "res://assets/cosmetics/skins/rogue/deadeye/icon.png",
+      "id": "appearance_rogue_deadeye",
+      "initially_owned": false,
+      "name": "Deadeye",
+      "presentation": {
+        "combat_atlas_path": "res://assets/cosmetics/skins/rogue/deadeye/combat.png",
+        "guard_atlas_path": "res://assets/cosmetics/skins/rogue/deadeye/guard.png",
+        "hero_id": "hero_rogue",
+        "ultimate_atlas_path": "res://assets/cosmetics/skins/rogue/deadeye/ultimate.png",
+        "walk_atlas_path": "res://assets/cosmetics/skins/rogue/deadeye/walk.png"
+      },
+      "slot": "appearance",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "skin_rogue_deadeye",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A goggled demolition expert with bombs and a bandolier of flasks.",
+      "icon_path": "res://assets/cosmetics/skins/rogue/saboteur/icon.png",
+      "id": "appearance_rogue_saboteur",
+      "initially_owned": false,
+      "name": "Saboteur",
+      "presentation": {
+        "combat_atlas_path": "res://assets/cosmetics/skins/rogue/saboteur/combat.png",
+        "guard_atlas_path": "res://assets/cosmetics/skins/rogue/saboteur/guard.png",
+        "hero_id": "hero_rogue",
+        "ultimate_atlas_path": "res://assets/cosmetics/skins/rogue/saboteur/ultimate.png",
+        "walk_atlas_path": "res://assets/cosmetics/skins/rogue/saboteur/walk.png"
+      },
+      "slot": "appearance",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "skin_rogue_saboteur",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A forest wanderer in a mantle of leaves with a forked staff.",
+      "icon_path": "res://assets/cosmetics/skins/rogue/pathfinder/icon.png",
+      "id": "appearance_rogue_pathfinder",
+      "initially_owned": false,
+      "name": "Pathfinder",
+      "presentation": {
+        "combat_atlas_path": "res://assets/cosmetics/skins/rogue/pathfinder/combat.png",
+        "guard_atlas_path": "res://assets/cosmetics/skins/rogue/pathfinder/guard.png",
+        "hero_id": "hero_rogue",
+        "ultimate_atlas_path": "res://assets/cosmetics/skins/rogue/pathfinder/ultimate.png",
+        "walk_atlas_path": "res://assets/cosmetics/skins/rogue/pathfinder/walk.png"
+      },
+      "slot": "appearance",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "skin_rogue_pathfinder",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A masked fencer in a plumed hat with a rapier and a parrying dagger.",
+      "icon_path": "res://assets/cosmetics/skins/rogue/ashen_duelist/icon.png",
+      "id": "appearance_rogue_ashen_duelist",
+      "initially_owned": false,
+      "name": "Ashen Duelist",
+      "presentation": {
+        "combat_atlas_path": "res://assets/cosmetics/skins/rogue/ashen_duelist/combat.png",
+        "guard_atlas_path": "res://assets/cosmetics/skins/rogue/ashen_duelist/guard.png",
+        "hero_id": "hero_rogue",
+        "ultimate_atlas_path": "res://assets/cosmetics/skins/rogue/ashen_duelist/ultimate.png",
+        "walk_atlas_path": "res://assets/cosmetics/skins/rogue/ashen_duelist/walk.png"
+      },
+      "slot": "appearance",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "skin_rogue_ashen_duelist",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A porcelain-masked acrobat who fights with two steel ring blades.",
+      "icon_path": "res://assets/cosmetics/skins/rogue/harlequin/icon.png",
+      "id": "appearance_rogue_harlequin",
+      "initially_owned": false,
+      "name": "Masquerade Harlequin",
+      "presentation": {
+        "combat_atlas_path": "res://assets/cosmetics/skins/rogue/harlequin/combat.png",
+        "guard_atlas_path": "res://assets/cosmetics/skins/rogue/harlequin/guard.png",
+        "hero_id": "hero_rogue",
+        "ultimate_atlas_path": "res://assets/cosmetics/skins/rogue/harlequin/ultimate.png",
+        "walk_atlas_path": "res://assets/cosmetics/skins/rogue/harlequin/walk.png"
+      },
+      "slot": "appearance",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "skin_rogue_harlequin",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A severe judge with a lamp mace and an open book of verdicts.",
+      "icon_path": "res://assets/cosmetics/skins/cleric/inquisitor/icon.png",
+      "id": "appearance_cleric_inquisitor",
+      "initially_owned": false,
+      "name": "Inquisitor",
+      "presentation": {
+        "combat_atlas_path": "res://assets/cosmetics/skins/cleric/inquisitor/combat.png",
+        "guard_atlas_path": "res://assets/cosmetics/skins/cleric/inquisitor/guard.png",
+        "hero_id": "hero_cleric",
+        "ultimate_atlas_path": "res://assets/cosmetics/skins/cleric/inquisitor/ultimate.png",
+        "walk_atlas_path": "res://assets/cosmetics/skins/cleric/inquisitor/walk.png"
+      },
+      "slot": "appearance",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "skin_cleric_inquisitor",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A venerable priest in a gold-brocade stole holding a sun orb.",
+      "icon_path": "res://assets/cosmetics/skins/cleric/hierophant/icon.png",
+      "id": "appearance_cleric_hierophant",
+      "initially_owned": false,
+      "name": "Hierophant",
+      "presentation": {
+        "combat_atlas_path": "res://assets/cosmetics/skins/cleric/hierophant/combat.png",
+        "guard_atlas_path": "res://assets/cosmetics/skins/cleric/hierophant/guard.png",
+        "hero_id": "hero_cleric",
+        "ultimate_atlas_path": "res://assets/cosmetics/skins/cleric/hierophant/ultimate.png",
+        "walk_atlas_path": "res://assets/cosmetics/skins/cleric/hierophant/walk.png"
+      },
+      "slot": "appearance",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "skin_cleric_hierophant",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A grey-bearded veteran with a tower shield, a flanged mace and a halo hood.",
+      "icon_path": "res://assets/cosmetics/skins/cleric/guardian/icon.png",
+      "id": "appearance_cleric_guardian",
+      "initially_owned": false,
+      "name": "Guardian",
+      "presentation": {
+        "combat_atlas_path": "res://assets/cosmetics/skins/cleric/guardian/combat.png",
+        "guard_atlas_path": "res://assets/cosmetics/skins/cleric/guardian/guard.png",
+        "hero_id": "hero_cleric",
+        "ultimate_atlas_path": "res://assets/cosmetics/skins/cleric/guardian/ultimate.png",
+        "walk_atlas_path": "res://assets/cosmetics/skins/cleric/guardian/walk.png"
+      },
+      "slot": "appearance",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "skin_cleric_guardian",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A tribal priest under a wolf-fur mantle with a stone hammer and bone totems.",
+      "icon_path": "res://assets/cosmetics/skins/cleric/chieftain/icon.png",
+      "id": "appearance_cleric_chieftain",
+      "initially_owned": false,
+      "name": "Chieftain",
+      "presentation": {
+        "combat_atlas_path": "res://assets/cosmetics/skins/cleric/chieftain/combat.png",
+        "guard_atlas_path": "res://assets/cosmetics/skins/cleric/chieftain/guard.png",
+        "hero_id": "hero_cleric",
+        "ultimate_atlas_path": "res://assets/cosmetics/skins/cleric/chieftain/ultimate.png",
+        "walk_atlas_path": "res://assets/cosmetics/skins/cleric/chieftain/walk.png"
+      },
+      "slot": "appearance",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "skin_cleric_chieftain",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A hooded spellsword with a rune-etched longsword.",
+      "icon_path": "res://assets/cosmetics/skins/cleric/battlemage/icon.png",
+      "id": "appearance_cleric_battlemage",
+      "initially_owned": false,
+      "name": "Battlemage",
+      "presentation": {
+        "combat_atlas_path": "res://assets/cosmetics/skins/cleric/battlemage/combat.png",
+        "guard_atlas_path": "res://assets/cosmetics/skins/cleric/battlemage/guard.png",
+        "hero_id": "hero_cleric",
+        "ultimate_atlas_path": "res://assets/cosmetics/skins/cleric/battlemage/ultimate.png",
+        "walk_atlas_path": "res://assets/cosmetics/skins/cleric/battlemage/walk.png"
+      },
+      "slot": "appearance",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "skin_cleric_battlemage",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A blindfolded seraph in tarnished plate with blackened steel wings and a spear.",
+      "icon_path": "res://assets/cosmetics/skins/cleric/fallen_seraph/icon.png",
+      "id": "appearance_cleric_fallen_seraph",
+      "initially_owned": false,
+      "name": "Fallen Seraph",
+      "presentation": {
+        "combat_atlas_path": "res://assets/cosmetics/skins/cleric/fallen_seraph/combat.png",
+        "guard_atlas_path": "res://assets/cosmetics/skins/cleric/fallen_seraph/guard.png",
+        "hero_id": "hero_cleric",
+        "ultimate_atlas_path": "res://assets/cosmetics/skins/cleric/fallen_seraph/ultimate.png",
+        "walk_atlas_path": "res://assets/cosmetics/skins/cleric/fallen_seraph/walk.png"
+      },
+      "slot": "appearance",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "skin_cleric_fallen_seraph",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A silent monastery guardian who fights with a bronze bell on a chain.",
+      "icon_path": "res://assets/cosmetics/skins/cleric/bell_warden/icon.png",
+      "id": "appearance_cleric_bell_warden",
+      "initially_owned": false,
+      "name": "Bell Warden",
+      "presentation": {
+        "combat_atlas_path": "res://assets/cosmetics/skins/cleric/bell_warden/combat.png",
+        "guard_atlas_path": "res://assets/cosmetics/skins/cleric/bell_warden/guard.png",
+        "hero_id": "hero_cleric",
+        "ultimate_atlas_path": "res://assets/cosmetics/skins/cleric/bell_warden/ultimate.png",
+        "walk_atlas_path": "res://assets/cosmetics/skins/cleric/bell_warden/walk.png"
+      },
+      "slot": "appearance",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "skin_cleric_bell_warden",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Keep the current physical attack visuals.",
+      "icon_path": "res://assets/cosmetics/icons/ui_category_physical_96.svg",
+      "id": "physical_default",
+      "initially_owned": true,
+      "name": "Original physical",
+      "presentation": {},
+      "slot": "physical"
+    },
+    {
+      "description": "Keep the current magic attack visuals.",
+      "icon_path": "res://assets/cosmetics/icons/ui_category_magic_96.svg",
+      "id": "magic_default",
+      "initially_owned": true,
+      "name": "Original magic",
+      "presentation": {},
+      "slot": "magic"
+    },
+    {
+      "description": "Keep the current fire attack visuals.",
+      "icon_path": "res://assets/cosmetics/icons/ui_category_fire_96.svg",
+      "id": "fire_default",
+      "initially_owned": true,
+      "name": "Original fire",
+      "presentation": {},
+      "slot": "fire"
+    },
+    {
+      "description": "Keep the current projectile visuals.",
+      "icon_path": "res://assets/cosmetics/icons/ui_category_projectile_96.svg",
+      "id": "projectile_default",
+      "initially_owned": true,
+      "name": "Original projectiles",
+      "presentation": {},
+      "slot": "projectile"
+    },
+    {
+      "description": "Keep the current frost attack visuals.",
+      "icon_path": "res://assets/cosmetics/icons/ui_category_magic_96.svg",
+      "id": "frost_default",
+      "initially_owned": true,
+      "name": "Original frost",
+      "presentation": {},
+      "slot": "frost"
+    },
+    {
+      "description": "Keep the current lightning attack visuals.",
+      "icon_path": "res://assets/cosmetics/icons/ui_category_magic_96.svg",
+      "id": "lightning_default",
+      "initially_owned": true,
+      "name": "Original lightning",
+      "presentation": {},
+      "slot": "lightning"
+    },
+    {
+      "description": "Keep the current poison attack visuals.",
+      "icon_path": "res://assets/cosmetics/icons/ui_category_magic_96.svg",
+      "id": "poison_default",
+      "initially_owned": true,
+      "name": "Original poison",
+      "presentation": {},
+      "slot": "poison"
+    },
+    {
+      "description": "Keep the current holy attack visuals.",
+      "icon_path": "res://assets/cosmetics/icons/ui_category_magic_96.svg",
+      "id": "holy_default",
+      "initially_owned": true,
+      "name": "Original holy",
+      "presentation": {},
+      "slot": "holy"
+    },
+    {
+      "description": "Keep the current dark attack visuals.",
+      "icon_path": "res://assets/cosmetics/icons/ui_category_magic_96.svg",
+      "id": "dark_default",
+      "initially_owned": true,
+      "name": "Original dark",
+      "presentation": {},
+      "slot": "dark"
+    },
+    {
+      "description": "Chipped axe steel, split oak and falling chains for physical attacks.",
+      "icon_path": "res://assets/cosmetics/icons/sets/physical_headsman.webp",
+      "id": "physical_headsman",
+      "initially_owned": false,
+      "name": "Headsman",
+      "presentation": {
+        "effect_set": "physical_headsman"
+      },
+      "slot": "physical",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "combat_set_physical_headsman",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Ribs and broken bone close like a trap around physical hits.",
+      "icon_path": "res://assets/cosmetics/icons/sets/physical_gravebone.webp",
+      "id": "physical_gravebone",
+      "initially_owned": false,
+      "name": "Gravebone",
+      "presentation": {
+        "effect_set": "physical_gravebone"
+      },
+      "slot": "physical",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "combat_set_physical_gravebone",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Burning crows and charred feathers carry fire attacks.",
+      "icon_path": "res://assets/cosmetics/icons/sets/fire_cindercrow.webp",
+      "id": "fire_cindercrow",
+      "initially_owned": false,
+      "name": "Cinder Crow",
+      "presentation": {
+        "effect_set": "fire_cindercrow"
+      },
+      "slot": "fire",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "combat_set_fire_cindercrow",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Molten metal, cracking slag and hammer sparks for fire attacks.",
+      "icon_path": "res://assets/cosmetics/icons/sets/fire_forgeheart.webp",
+      "id": "fire_forgeheart",
+      "initially_owned": false,
+      "name": "Forge Heart",
+      "presentation": {
+        "effect_set": "fire_forgeheart"
+      },
+      "slot": "fire",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "combat_set_fire_forgeheart",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Frozen brambles and long ice thorns for frost attacks.",
+      "icon_path": "res://assets/cosmetics/icons/sets/frost_winterthorn.webp",
+      "id": "frost_winterthorn",
+      "initially_owned": false,
+      "name": "Winter Thorn",
+      "presentation": {
+        "effect_set": "frost_winterthorn"
+      },
+      "slot": "frost",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "combat_set_frost_winterthorn",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Thin panes of lake ice that crack and fly apart.",
+      "icon_path": "res://assets/cosmetics/icons/sets/frost_mirrorlake.webp",
+      "id": "frost_mirrorlake",
+      "initially_owned": false,
+      "name": "Mirror Lake",
+      "presentation": {
+        "effect_set": "frost_mirrorlake"
+      },
+      "slot": "frost",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "combat_set_frost_mirrorlake",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Living serpents of lightning coil and strike.",
+      "icon_path": "res://assets/cosmetics/icons/sets/lightning_stormserpent.webp",
+      "id": "lightning_stormserpent",
+      "initially_owned": false,
+      "name": "Storm Serpent",
+      "presentation": {
+        "effect_set": "lightning_stormserpent"
+      },
+      "slot": "lightning",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "combat_set_lightning_stormserpent",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A cracked bronze bell and rings of lightning sound through every hit.",
+      "icon_path": "res://assets/cosmetics/icons/sets/lightning_stormbell.webp",
+      "id": "lightning_stormbell",
+      "initially_owned": false,
+      "name": "Storm Bell",
+      "presentation": {
+        "effect_set": "lightning_stormbell"
+      },
+      "slot": "lightning",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "combat_set_lightning_stormbell",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Fungus, spores and torn roots for poison attacks.",
+      "icon_path": "res://assets/cosmetics/icons/sets/poison_rotbloom.webp",
+      "id": "poison_rotbloom",
+      "initially_owned": false,
+      "name": "Rot Bloom",
+      "presentation": {
+        "effect_set": "poison_rotbloom"
+      },
+      "slot": "poison",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "combat_set_poison_rotbloom",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Viper fangs and glossy ropes of venom for poison attacks.",
+      "icon_path": "res://assets/cosmetics/icons/sets/poison_viper.webp",
+      "id": "poison_viper",
+      "initially_owned": false,
+      "name": "Viper's Kiss",
+      "presentation": {
+        "effect_set": "poison_viper"
+      },
+      "slot": "poison",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "combat_set_poison_viper",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Cathedral glass lights up and bursts into coloured shards.",
+      "icon_path": "res://assets/cosmetics/icons/sets/holy_stainedglass.webp",
+      "id": "holy_stainedglass",
+      "initially_owned": false,
+      "name": "Stained Glass",
+      "presentation": {
+        "effect_set": "holy_stainedglass"
+      },
+      "slot": "holy",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "combat_set_holy_stainedglass",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Great golden wings and falling feathers for holy attacks.",
+      "icon_path": "res://assets/cosmetics/icons/sets/holy_seraph.webp",
+      "id": "holy_seraph",
+      "initially_owned": false,
+      "name": "Seraph",
+      "presentation": {
+        "effect_set": "holy_seraph"
+      },
+      "slot": "holy",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "combat_set_holy_seraph",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Shadow hands of the dead reach, seize and drag down.",
+      "icon_path": "res://assets/cosmetics/icons/sets/dark_graspingdead.webp",
+      "id": "dark_graspingdead",
+      "initially_owned": false,
+      "name": "Grasping Dead",
+      "presentation": {
+        "effect_set": "dark_graspingdead"
+      },
+      "slot": "dark",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "combat_set_dark_graspingdead",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A black sun opens, pulls everything in and snaps shut.",
+      "icon_path": "res://assets/cosmetics/icons/sets/dark_eclipse.webp",
+      "id": "dark_eclipse",
+      "initially_owned": false,
+      "name": "Eclipse",
+      "presentation": {
+        "effect_set": "dark_eclipse"
+      },
+      "slot": "dark",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "combat_set_dark_eclipse",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Gears, orbits and clock hands of light for magic attacks.",
+      "icon_path": "res://assets/cosmetics/icons/sets/magic_orrery.webp",
+      "id": "magic_orrery",
+      "initially_owned": false,
+      "name": "Orrery",
+      "presentation": {
+        "effect_set": "magic_orrery"
+      },
+      "slot": "magic",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "combat_set_magic_orrery",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Torn spellbook pages and ribbons of glowing ink for magic attacks.",
+      "icon_path": "res://assets/cosmetics/icons/sets/magic_tornpages.webp",
+      "id": "magic_tornpages",
+      "initially_owned": false,
+      "name": "Torn Pages",
+      "presentation": {
+        "effect_set": "magic_tornpages"
+      },
+      "slot": "magic",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "combat_set_magic_tornpages",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Show the portrait without a frame.",
+      "icon_path": "res://assets/cosmetics/book_ui/v4/icon_seal.webp",
+      "id": "frame_default",
+      "initially_owned": true,
+      "name": "No frame",
+      "presentation": {},
+      "slot": "frame"
+    },
+    {
+      "description": "Show no title under the name.",
+      "icon_path": "res://assets/cosmetics/book_ui/v4/icon_seal.webp",
+      "id": "title_default",
+      "initially_owned": true,
+      "name": "No title",
+      "presentation": {},
+      "slot": "title"
+    },
+    {
+      "description": "Carved bone lattice, yellowed where many thumbs have rested.",
+      "icon_path": "res://assets/cosmetics/portrait_frames/frame_bone_lattice.png",
+      "id": "frame_bone_lattice",
+      "initially_owned": false,
+      "name": "Bone Lattice",
+      "presentation": {
+        "frame_path": "res://assets/cosmetics/portrait_frames/frame_bone_lattice.png",
+        "rarity": "common"
+      },
+      "slot": "frame",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "frame_bone_lattice",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Blackened iron. The heat of the forge has not left its cracks.",
+      "icon_path": "res://assets/cosmetics/portrait_frames/frame_ember_iron.png",
+      "id": "frame_ember_iron",
+      "initially_owned": false,
+      "name": "Ember Iron",
+      "presentation": {
+        "frame_path": "res://assets/cosmetics/portrait_frames/frame_ember_iron.png",
+        "rarity": "common"
+      },
+      "slot": "frame",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "frame_ember_iron",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Tarnished silver, green at the seams. It is wet and does not dry.",
+      "icon_path": "res://assets/cosmetics/portrait_frames/frame_drowned_silver.png",
+      "id": "frame_drowned_silver",
+      "initially_owned": false,
+      "name": "Drowned Silver",
+      "presentation": {
+        "frame_path": "res://assets/cosmetics/portrait_frames/frame_drowned_silver.png",
+        "rarity": "common"
+      },
+      "slot": "frame",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "frame_drowned_silver",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Gravestone furred with moss, thickest in the cut letters.",
+      "icon_path": "res://assets/cosmetics/portrait_frames/frame_grave_moss.png",
+      "id": "frame_grave_moss",
+      "initially_owned": false,
+      "name": "Grave Moss",
+      "presentation": {
+        "frame_path": "res://assets/cosmetics/portrait_frames/frame_grave_moss.png",
+        "rarity": "common"
+      },
+      "slot": "frame",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "frame_grave_moss",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Earned after 1 paid month of Premium.",
+      "icon_path": "res://assets/cosmetics/portrait_frames/frame_fidelity_1.png",
+      "id": "frame_fidelity_1",
+      "initially_owned": false,
+      "name": "Seal of Fidelity I",
+      "presentation": {
+        "frame_path": "res://assets/cosmetics/portrait_frames/frame_fidelity_1.png",
+        "rarity": "common"
+      },
+      "slot": "frame",
+      "unlock": {
+        "kind": "provider",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Earned after 3 paid months of Premium.",
+      "icon_path": "res://assets/cosmetics/portrait_frames/frame_fidelity_2.png",
+      "id": "frame_fidelity_2",
+      "initially_owned": false,
+      "name": "Seal of Fidelity II",
+      "presentation": {
+        "frame_path": "res://assets/cosmetics/portrait_frames/frame_fidelity_2.png",
+        "rarity": "common"
+      },
+      "slot": "frame",
+      "unlock": {
+        "kind": "provider",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Earned after 6 paid months of Premium.",
+      "icon_path": "res://assets/cosmetics/portrait_frames/frame_fidelity_3.png",
+      "id": "frame_fidelity_3",
+      "initially_owned": false,
+      "name": "Seal of Fidelity III",
+      "presentation": {
+        "frame_path": "res://assets/cosmetics/portrait_frames/frame_fidelity_3.png",
+        "rarity": "common"
+      },
+      "slot": "frame",
+      "unlock": {
+        "kind": "provider",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Earned after 12 paid months of Premium.",
+      "icon_path": "res://assets/cosmetics/portrait_frames/frame_fidelity_4.png",
+      "id": "frame_fidelity_4",
+      "initially_owned": false,
+      "name": "Seal of Fidelity IV",
+      "presentation": {
+        "frame_path": "res://assets/cosmetics/portrait_frames/frame_fidelity_4.png",
+        "rarity": "legendary"
+      },
+      "slot": "frame",
+      "unlock": {
+        "kind": "provider",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Carries the low lamp into the next room. Bought with Name Seals.",
+      "icon_path": "res://assets/cosmetics/book_ui/v4/icon_seal.webp",
+      "id": "title_lampbearer",
+      "initially_owned": false,
+      "name": "Lampbearer",
+      "presentation": {
+        "rarity": "common"
+      },
+      "slot": "title",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "title_lampbearer",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A name kept under the tongue, never said aloud. Bought with Name Seals.",
+      "icon_path": "res://assets/cosmetics/book_ui/v4/icon_seal.webp",
+      "id": "title_unspoken",
+      "initially_owned": false,
+      "name": "The Unspoken",
+      "presentation": {
+        "rarity": "common"
+      },
+      "slot": "title",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "title_unspoken",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Each footprint greys over before the next step. Bought with Name Seals.",
+      "icon_path": "res://assets/cosmetics/book_ui/v4/icon_seal.webp",
+      "id": "title_ash_wanderer",
+      "initially_owned": false,
+      "name": "Ash Wanderer",
+      "presentation": {
+        "rarity": "common"
+      },
+      "slot": "title",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "title_ash_wanderer",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Stands by stones whose names have worn away. Bought with Name Seals.",
+      "icon_path": "res://assets/cosmetics/book_ui/v4/icon_seal.webp",
+      "id": "title_gravewarden",
+      "initially_owned": false,
+      "name": "Gravewarden",
+      "presentation": {
+        "rarity": "common"
+      },
+      "slot": "title",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "title_gravewarden",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Earned after 12 paid months of Premium. Never sold.",
+      "icon_path": "res://assets/cosmetics/book_ui/v4/icon_seal.webp",
+      "id": "title_keeper_of_the_name",
+      "initially_owned": false,
+      "name": "Keeper of the Name",
+      "presentation": {
+        "rarity": "legendary"
+      },
+      "slot": "title",
+      "unlock": {
+        "kind": "provider",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Earned by clearing a tier-4 dungeon. Never sold.",
+      "icon_path": "res://assets/cosmetics/book_ui/v4/icon_seal.webp",
+      "id": "title_deepwalker",
+      "initially_owned": false,
+      "name": "Deepwalker",
+      "presentation": {
+        "rarity": "rare"
+      },
+      "slot": "title",
+      "unlock": {
+        "best_tier": 4,
+        "kind": "feat"
+      }
+    },
+    {
+      "description": "Earned by clearing a tier-8 dungeon. Never sold.",
+      "icon_path": "res://assets/cosmetics/book_ui/v4/icon_seal.webp",
+      "id": "title_tier_conqueror",
+      "initially_owned": false,
+      "name": "Eighth Stair",
+      "presentation": {
+        "rarity": "legendary"
+      },
+      "slot": "title",
+      "unlock": {
+        "best_tier": 8,
+        "kind": "feat"
+      }
+    },
+    {
+      "description": "Earned by reaching layer 25 of an Atlas tower. Never sold.",
+      "icon_path": "res://assets/cosmetics/book_ui/v4/icon_seal.webp",
+      "id": "title_atlas_wanderer",
+      "initially_owned": false,
+      "name": "Reader of Scars",
+      "presentation": {
+        "rarity": "rare"
+      },
+      "slot": "title",
+      "unlock": {
+        "atlas_layer": 25,
+        "kind": "feat"
+      }
+    },
+    {
+      "description": "Rings of rusted mail. A few links are twisted shut with wire.",
+      "icon_path": "res://assets/cosmetics/portrait_frames/frame_soldiers_mail.png",
+      "id": "frame_soldiers_mail",
+      "initially_owned": false,
+      "name": "Soldier's Mail",
+      "presentation": {
+        "frame_path": "res://assets/cosmetics/portrait_frames/frame_soldiers_mail.png",
+        "rarity": "common"
+      },
+      "slot": "frame",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "frame_soldiers_mail",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Quarried limestone. The pores sweat a slow film that never quite drips.",
+      "icon_path": "res://assets/cosmetics/portrait_frames/frame_seeping_limestone.png",
+      "id": "frame_seeping_limestone",
+      "initially_owned": false,
+      "name": "Seeping Limestone",
+      "presentation": {
+        "frame_path": "res://assets/cosmetics/portrait_frames/frame_seeping_limestone.png",
+        "rarity": "common"
+      },
+      "slot": "frame",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "frame_seeping_limestone",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Bent brass pipe, stained blue at the joints. Still warm to the back of the hand.",
+      "icon_path": "res://assets/cosmetics/portrait_frames/frame_alchemist_brass.png",
+      "id": "frame_alchemist_brass",
+      "initially_owned": false,
+      "name": "Alchemist's Brass",
+      "presentation": {
+        "frame_path": "res://assets/cosmetics/portrait_frames/frame_alchemist_brass.png",
+        "rarity": "common"
+      },
+      "slot": "frame",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "frame_alchemist_brass",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Lead from a chapel window. Most of the glass is gone, and soot fills the empty panes.",
+      "icon_path": "res://assets/cosmetics/portrait_frames/frame_chapel_lead.png",
+      "id": "frame_chapel_lead",
+      "initially_owned": false,
+      "name": "Chapel Lead",
+      "presentation": {
+        "frame_path": "res://assets/cosmetics/portrait_frames/frame_chapel_lead.png",
+        "rarity": "common"
+      },
+      "slot": "frame",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "frame_chapel_lead",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Burial linen wound tight and sealed with pitch. It smells of vinegar.",
+      "icon_path": "res://assets/cosmetics/portrait_frames/frame_pitch_and_linen.png",
+      "id": "frame_pitch_and_linen",
+      "initially_owned": false,
+      "name": "Pitch and Linen",
+      "presentation": {
+        "frame_path": "res://assets/cosmetics/portrait_frames/frame_pitch_and_linen.png",
+        "rarity": "common"
+      },
+      "slot": "frame",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "frame_pitch_and_linen",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Dark oak from a long table, ringed pale where cups once stood.",
+      "icon_path": "res://assets/cosmetics/portrait_frames/frame_long_table.png",
+      "id": "frame_long_table",
+      "initially_owned": false,
+      "name": "Long Table",
+      "presentation": {
+        "frame_path": "res://assets/cosmetics/portrait_frames/frame_long_table.png",
+        "rarity": "common"
+      },
+      "slot": "frame",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "frame_long_table",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Oak and iron from the keep gate, white with rime. Wiped clean, it frosts over again.",
+      "icon_path": "res://assets/cosmetics/portrait_frames/frame_hoarfrost.png",
+      "id": "frame_hoarfrost",
+      "initially_owned": false,
+      "name": "Hoarfrost",
+      "presentation": {
+        "frame_path": "res://assets/cosmetics/portrait_frames/frame_hoarfrost.png",
+        "rarity": "rare"
+      },
+      "slot": "frame",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "frame_hoarfrost",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A bronze ring cut with fine marks. A blue spark ticks from mark to mark.",
+      "icon_path": "res://assets/cosmetics/portrait_frames/frame_spire_gauge.png",
+      "id": "frame_spire_gauge",
+      "initially_owned": false,
+      "name": "Spire Gauge",
+      "presentation": {
+        "frame_path": "res://assets/cosmetics/portrait_frames/frame_spire_gauge.png",
+        "rarity": "rare"
+      },
+      "slot": "frame",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "frame_spire_gauge",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Trims the wick low so the oil lasts one more room. Bought with Name Seals.",
+      "icon_path": "res://assets/cosmetics/book_ui/v4/icon_seal.webp",
+      "id": "title_wick_trimmer",
+      "initially_owned": false,
+      "name": "Wick-Trimmer",
+      "presentation": {
+        "rarity": "common"
+      },
+      "slot": "title",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "title_wick_trimmer",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Runs pale dust through the fingers. Some of it stays on the skin. Bought with Name Seals.",
+      "icon_path": "res://assets/cosmetics/book_ui/v4/icon_seal.webp",
+      "id": "title_dust_sifter",
+      "initially_owned": false,
+      "name": "Dust-Sifter",
+      "presentation": {
+        "rarity": "common"
+      },
+      "slot": "title",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "title_dust_sifter",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Comes in after the chairs are set and the cups have gone dry. Bought with Name Seals.",
+      "icon_path": "res://assets/cosmetics/book_ui/v4/icon_seal.webp",
+      "id": "title_latecomer",
+      "initially_owned": false,
+      "name": "Latecomer",
+      "presentation": {
+        "rarity": "common"
+      },
+      "slot": "title",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "title_latecomer",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Sits beside the low flame and does not let it go out. Bought with Name Seals.",
+      "icon_path": "res://assets/cosmetics/book_ui/v4/icon_seal.webp",
+      "id": "title_vigilant",
+      "initially_owned": false,
+      "name": "The Vigilant",
+      "presentation": {
+        "rarity": "common"
+      },
+      "slot": "title",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "title_vigilant",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Closes broken links with wire, one ring after another. Bought with Name Seals.",
+      "icon_path": "res://assets/cosmetics/book_ui/v4/icon_seal.webp",
+      "id": "title_mail_mender",
+      "initially_owned": false,
+      "name": "Mail-Mender",
+      "presentation": {
+        "rarity": "common"
+      },
+      "slot": "title",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "title_mail_mender",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Breath stands in the air ahead, the only thing in the hall that moves. Bought with Name Seals.",
+      "icon_path": "res://assets/cosmetics/book_ui/v4/icon_seal.webp",
+      "id": "title_cold_breath",
+      "initially_owned": false,
+      "name": "Cold Breath",
+      "presentation": {
+        "rarity": "common"
+      },
+      "slot": "title",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "title_cold_breath",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Pulls the rope of a bell that has lost its tongue. Bought with Name Seals.",
+      "icon_path": "res://assets/cosmetics/book_ui/v4/icon_seal.webp",
+      "id": "title_bellringer",
+      "initially_owned": false,
+      "name": "Bellringer",
+      "presentation": {
+        "rarity": "rare"
+      },
+      "slot": "title",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "title_bellringer",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Runs hot pitch into every seam before going on. Bought with Name Seals.",
+      "icon_path": "res://assets/cosmetics/book_ui/v4/icon_seal.webp",
+      "id": "title_pitch_sealer",
+      "initially_owned": false,
+      "name": "Pitch-Sealer",
+      "presentation": {
+        "rarity": "rare"
+      },
+      "slot": "title",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "title_pitch_sealer",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Earned by clearing every dungeon. Never sold.",
+      "icon_path": "res://assets/cosmetics/book_ui/v4/icon_seal.webp",
+      "id": "title_every_door",
+      "initially_owned": false,
+      "name": "Every Door",
+      "presentation": {
+        "rarity": "rare"
+      },
+      "slot": "title",
+      "unlock": {
+        "all_dungeons_cleared": true,
+        "kind": "feat"
+      }
+    },
+    {
+      "description": "Earned by clearing every dungeon. Never sold.",
+      "icon_path": "res://assets/cosmetics/portrait_frames/frame_worn_keyholes.png",
+      "id": "frame_worn_keyholes",
+      "initially_owned": false,
+      "name": "Worn Keyholes",
+      "presentation": {
+        "frame_path": "res://assets/cosmetics/portrait_frames/frame_worn_keyholes.png",
+        "rarity": "rare"
+      },
+      "slot": "frame",
+      "unlock": {
+        "all_dungeons_cleared": true,
+        "kind": "feat"
+      }
+    },
+    {
+      "description": "Earned by completing every dungeon achievement. Never sold.",
+      "icon_path": "res://assets/cosmetics/book_ui/v4/icon_seal.webp",
+      "id": "title_chronicler",
+      "initially_owned": false,
+      "name": "Chronicler",
+      "presentation": {
+        "rarity": "legendary"
+      },
+      "slot": "title",
+      "unlock": {
+        "all_dungeon_achievements": true,
+        "kind": "feat"
+      }
+    },
+    {
+      "description": "Earned by completing every achievement. Never sold.",
+      "icon_path": "res://assets/cosmetics/portrait_frames/frame_gilt_page_edge.png",
+      "id": "frame_gilt_page_edge",
+      "initially_owned": false,
+      "name": "Gilt Page-Edge",
+      "presentation": {
+        "frame_path": "res://assets/cosmetics/portrait_frames/frame_gilt_page_edge.png",
+        "rarity": "legendary"
+      },
+      "slot": "frame",
+      "unlock": {
+        "all_achievements": true,
+        "kind": "feat"
+      }
+    },
+    {
+      "description": "Earned by reaching layer 100 of an Atlas tower. Never sold.",
+      "icon_path": "res://assets/cosmetics/portrait_frames/frame_hundred_strata.png",
+      "id": "frame_hundred_strata",
+      "initially_owned": false,
+      "name": "Hundred Strata",
+      "presentation": {
+        "frame_path": "res://assets/cosmetics/portrait_frames/frame_hundred_strata.png",
+        "rarity": "legendary"
+      },
+      "slot": "frame",
+      "unlock": {
+        "atlas_layer": 100,
+        "kind": "feat"
+      }
+    },
+    {
+      "description": "Awarded to closed beta players. Never sold.",
+      "icon_path": "res://assets/cosmetics/book_ui/v4/icon_seal.webp",
+      "id": "title_waymarker",
+      "initially_owned": false,
+      "name": "Waymarker",
+      "presentation": {
+        "rarity": "rare"
+      },
+      "slot": "title",
+      "unlock": {
+        "award": "closed_beta",
+        "kind": "provider",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Awarded to closed beta players. Never sold.",
+      "icon_path": "res://assets/cosmetics/portrait_frames/frame_stone_and_paper.png",
+      "id": "frame_stone_and_paper",
+      "initially_owned": false,
+      "name": "Stone and Paper",
+      "presentation": {
+        "frame_path": "res://assets/cosmetics/portrait_frames/frame_stone_and_paper.png",
+        "rarity": "rare"
+      },
+      "slot": "frame",
+      "unlock": {
+        "award": "closed_beta",
+        "kind": "provider",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Every companion stays in the book.",
+      "icon_path": "res://assets/cosmetics/book_ui/v4/icon_seal.webp",
+      "id": "pet_none",
+      "initially_owned": true,
+      "name": "No companion",
+      "presentation": {},
+      "slot": "pet"
+    },
+    {
+      "description": "A granary pup with a pink nose and a tail too long for it. Checks every pocket in reach.",
+      "icon_path": "res://assets/cosmetics/pets/rat_pup/icon.png",
+      "id": "pet_rat_pup",
+      "initially_owned": false,
+      "name": "Granary Pup",
+      "presentation": {
+        "pet_bonus_stat": "item_quantity_pct",
+        "pet_bonus_value": 1,
+        "pet_card_path": "res://assets/cosmetics/pets/rat_pup/card.png",
+        "pet_combat_scale": 0.4,
+        "pet_dungeon": "rat_nest",
+        "pet_floor_scale": 0.48,
+        "pet_idle_mode": "loop",
+        "pet_locomotion": "scurry",
+        "pet_sheet_path": "res://assets/cosmetics/pets/rat_pup/sheet.png",
+        "pet_sit_mode": "rest_action",
+        "pet_source_enemy": "rat_nest_pup_swarmer"
+      },
+      "slot": "pet",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "pet_rat_pup",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A cave batling, all ears, with wings it has yet to grow into. Sleeps wrapped in itself.",
+      "icon_path": "res://assets/cosmetics/pets/batling/icon.png",
+      "id": "pet_batling",
+      "initially_owned": false,
+      "name": "Gauntlet Batling",
+      "presentation": {
+        "pet_bonus_stat": "evasion_pct",
+        "pet_bonus_value": 1,
+        "pet_card_path": "res://assets/cosmetics/pets/batling/card.png",
+        "pet_combat_scale": 0.5,
+        "pet_dungeon": "tier1_gauntlet",
+        "pet_floor_scale": 0.62,
+        "pet_idle_mode": "loop",
+        "pet_locomotion": "fly",
+        "pet_sheet_path": "res://assets/cosmetics/pets/batling/sheet.png",
+        "pet_source_enemy": "bat_cave"
+      },
+      "slot": "pet",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "pet_batling",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A fuzzy spiderling with eight bright eyes and a silk thread ready for anything loose.",
+      "icon_path": "res://assets/cosmetics/pets/spiderling/icon.png",
+      "id": "pet_spiderling",
+      "initially_owned": false,
+      "name": "Cave Spiderling",
+      "presentation": {
+        "pet_bonus_stat": "item_rarity_pct",
+        "pet_bonus_value": 1,
+        "pet_card_path": "res://assets/cosmetics/pets/spiderling/card.png",
+        "pet_combat_scale": 0.47,
+        "pet_dungeon": "tier1_gauntlet",
+        "pet_floor_scale": 0.56,
+        "pet_idle_mode": "rest_action",
+        "pet_locomotion": "skitter",
+        "pet_sheet_path": "res://assets/cosmetics/pets/spiderling/sheet.png",
+        "pet_source_enemy": "spider_cave"
+      },
+      "slot": "pet",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "pet_spiderling",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A skeleton recruit in a helmet far too big. The sword is wood. The shield is a pot lid.",
+      "icon_path": "res://assets/cosmetics/pets/bonelet/icon.png",
+      "id": "pet_bonelet",
+      "initially_owned": false,
+      "name": "Crypt Recruit",
+      "presentation": {
+        "pet_bonus_stat": "xp_gain_pct",
+        "pet_bonus_value": 1,
+        "pet_card_path": "res://assets/cosmetics/pets/bonelet/card.png",
+        "pet_combat_scale": 0.56,
+        "pet_dungeon": "crypt_entrance",
+        "pet_floor_scale": 0.68,
+        "pet_idle_mode": "loop",
+        "pet_locomotion": "march",
+        "pet_sheet_path": "res://assets/cosmetics/pets/bonelet/sheet.png",
+        "pet_sit_mode": "rest_action",
+        "pet_source_enemy": "skeleton_warrior"
+      },
+      "slot": "pet",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "pet_bonelet",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A small damp wisp with a sad face. Pulls its sheet over its eyes when things get loud.",
+      "icon_path": "res://assets/cosmetics/pets/ghostling/icon.png",
+      "id": "pet_ghostling",
+      "initially_owned": false,
+      "name": "Damp Wisp",
+      "presentation": {
+        "pet_bonus_stat": "pet_unique_find_pct",
+        "pet_bonus_value": 1,
+        "pet_card_path": "res://assets/cosmetics/pets/ghostling/card.png",
+        "pet_combat_scale": 0.52,
+        "pet_dungeon": "flooded_catacombs",
+        "pet_floor_scale": 0.64,
+        "pet_idle_mode": "loop",
+        "pet_locomotion": "float",
+        "pet_sheet_path": "res://assets/cosmetics/pets/ghostling/sheet.png",
+        "pet_source_enemy": "ghost_haunt"
+      },
+      "slot": "pet",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "pet_ghostling",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A brass-and-copper pup with lamp eyes. It wags sparks and now and then drops a gear.",
+      "icon_path": "res://assets/cosmetics/pets/arc_pup/icon.png",
+      "id": "pet_arc_pup",
+      "initially_owned": false,
+      "name": "Arc Pup",
+      "presentation": {
+        "pet_bonus_stat": "pet_orb_find_pct",
+        "pet_bonus_value": 1,
+        "pet_card_path": "res://assets/cosmetics/pets/arc_pup/card.png",
+        "pet_combat_scale": 0.53,
+        "pet_dungeon": "thunder_spire",
+        "pet_floor_scale": 0.64,
+        "pet_idle_mode": "loop",
+        "pet_locomotion": "trot",
+        "pet_sheet_path": "res://assets/cosmetics/pets/arc_pup/sheet.png",
+        "pet_source_enemy": "arc_hound"
+      },
+      "slot": "pet",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "pet_arc_pup",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A storm-drake hatchling, stubby horn and new scales. Pounces on its shadow and misses.",
+      "icon_path": "res://assets/cosmetics/pets/drakeling/icon.png",
+      "id": "pet_drakeling",
+      "initially_owned": false,
+      "name": "Storm Drakeling",
+      "presentation": {
+        "pet_bonus_stat": "crit_chance",
+        "pet_bonus_value": 1,
+        "pet_card_path": "res://assets/cosmetics/pets/drakeling/card.png",
+        "pet_combat_scale": 0.5,
+        "pet_dungeon": "plague_crypts",
+        "pet_floor_scale": 0.61,
+        "pet_idle_mode": "loop",
+        "pet_locomotion": "waddle",
+        "pet_sheet_path": "res://assets/cosmetics/pets/drakeling/sheet.png",
+        "pet_sit_mode": "rest_action",
+        "pet_source_enemy": "tempest_drake"
+      },
+      "slot": "pet",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "pet_drakeling",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A pebble-sized void golem with one eye. Its disguise as a rock is nearly convincing.",
+      "icon_path": "res://assets/cosmetics/pets/shardling/icon.png",
+      "id": "pet_shardling",
+      "initially_owned": false,
+      "name": "Void Shardling",
+      "presentation": {
+        "pet_bonus_stat": "armor_pct",
+        "pet_bonus_value": 1,
+        "pet_card_path": "res://assets/cosmetics/pets/shardling/card.png",
+        "pet_combat_scale": 0.56,
+        "pet_dungeon": "void_spire",
+        "pet_floor_scale": 0.68,
+        "pet_idle_mode": "loop",
+        "pet_locomotion": "stomp",
+        "pet_sheet_path": "res://assets/cosmetics/pets/shardling/sheet.png",
+        "pet_source_enemy": "spire_shard_golem"
+      },
+      "slot": "pet",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "pet_shardling",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A citadel hound pup that never barks. It stares, sits up very straight, then forgets to.",
+      "icon_path": "res://assets/cosmetics/pets/abyss_pup/icon.png",
+      "id": "pet_abyss_pup",
+      "initially_owned": false,
+      "name": "Abyssal Houndling",
+      "presentation": {
+        "pet_bonus_stat": "attack_speed_pct",
+        "pet_bonus_value": 1,
+        "pet_card_path": "res://assets/cosmetics/pets/abyss_pup/card.png",
+        "pet_combat_scale": 0.53,
+        "pet_dungeon": "abyssal_citadel",
+        "pet_floor_scale": 0.64,
+        "pet_idle_mode": "loop",
+        "pet_locomotion": "trot",
+        "pet_sheet_path": "res://assets/cosmetics/pets/abyss_pup/sheet.png",
+        "pet_source_enemy": "citadel_abyssal_hound"
+      },
+      "slot": "pet",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "pet_abyss_pup",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A void-stalker kitten of soft shadow. Halfway through a pounce, it is briefly not there.",
+      "icon_path": "res://assets/cosmetics/pets/void_kit/icon.png",
+      "id": "pet_void_kit",
+      "initially_owned": false,
+      "name": "Void Kitten",
+      "presentation": {
+        "pet_bonus_stat": "crit_damage_pct",
+        "pet_bonus_value": 1,
+        "pet_card_path": "res://assets/cosmetics/pets/void_kit/card.png",
+        "pet_combat_scale": 0.5,
+        "pet_dungeon": "shadow_lair",
+        "pet_floor_scale": 0.6,
+        "pet_idle_mode": "loop",
+        "pet_locomotion": "prowl",
+        "pet_sheet_path": "res://assets/cosmetics/pets/void_kit/sheet.png",
+        "pet_source_enemy": "void_stalker"
+      },
+      "slot": "pet",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "pet_void_kit",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Three small heads on one coil, each with its own opinion. They agree only about food.",
+      "icon_path": "res://assets/cosmetics/pets/hydra_hatchling/icon.png",
+      "id": "pet_hydra_hatchling",
+      "initially_owned": false,
+      "name": "Hydra Hatchling",
+      "presentation": {
+        "pet_bonus_stat": "hp_pct",
+        "pet_bonus_value": 1,
+        "pet_card_path": "res://assets/cosmetics/pets/hydra_hatchling/card.png",
+        "pet_combat_scale": 0.52,
+        "pet_dungeon": "cursed_depths",
+        "pet_floor_scale": 0.62,
+        "pet_idle_mode": "rest_action",
+        "pet_locomotion": "slither",
+        "pet_sheet_path": "res://assets/cosmetics/pets/hydra_hatchling/sheet.png",
+        "pet_source_enemy": "abyssal_hydra"
+      },
+      "slot": "pet",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "pet_hydra_hatchling",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A toddling homunculus with a cracked little vat on its back and a tube it trips over.",
+      "icon_path": "res://assets/cosmetics/pets/homunculus/icon.png",
+      "id": "pet_homunculus",
+      "initially_owned": false,
+      "name": "Vat Homunculus",
+      "presentation": {
+        "pet_bonus_stat": "heal_received_pct",
+        "pet_bonus_value": 1,
+        "pet_card_path": "res://assets/cosmetics/pets/homunculus/card.png",
+        "pet_combat_scale": 0.55,
+        "pet_dungeon": "alchemists_wreckage",
+        "pet_floor_scale": 0.66,
+        "pet_idle_mode": "rest_action",
+        "pet_locomotion": "waddle",
+        "pet_sheet_path": "res://assets/cosmetics/pets/homunculus/sheet.png",
+        "pet_source_enemy": "wreckage_prime_homunculus"
+      },
+      "slot": "pet",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "pet_homunculus",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A squat furnace whelp with an ember-bright belly. Puffs ash when pleased, which is often.",
+      "icon_path": "res://assets/cosmetics/pets/cinderling/icon.png",
+      "id": "pet_cinderling",
+      "initially_owned": false,
+      "name": "Forge Cinderling",
+      "presentation": {
+        "pet_bonus_stat": "all_resist_pct",
+        "pet_bonus_value": 1,
+        "pet_card_path": "res://assets/cosmetics/pets/cinderling/card.png",
+        "pet_combat_scale": 0.56,
+        "pet_dungeon": "shattered_forge",
+        "pet_floor_scale": 0.68,
+        "pet_idle_mode": "loop",
+        "pet_locomotion": "stomp",
+        "pet_sheet_path": "res://assets/cosmetics/pets/cinderling/sheet.png",
+        "pet_source_enemy": "forge_cinderhulk"
+      },
+      "slot": "pet",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "pet_cinderling",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A floating lens of brass and glass. It narrows its iris at you, then refocuses.",
+      "icon_path": "res://assets/cosmetics/pets/lenslet/icon.png",
+      "id": "pet_lenslet",
+      "initially_owned": false,
+      "name": "Spire Lenslet",
+      "presentation": {
+        "pet_bonus_stat": "cast_speed_pct",
+        "pet_bonus_value": 1,
+        "pet_card_path": "res://assets/cosmetics/pets/lenslet/card.png",
+        "pet_combat_scale": 0.5,
+        "pet_dungeon": "thunder_spire",
+        "pet_floor_scale": 0.6,
+        "pet_idle_mode": "loop",
+        "pet_locomotion": "float",
+        "pet_sheet_path": "res://assets/cosmetics/pets/lenslet/sheet.png",
+        "pet_source_enemy": "fulgurant_lens"
+      },
+      "slot": "pet",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "pet_lenslet",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A lopsided little thing of mismatched stitched parts. Tucks its own stuffing back in.",
+      "icon_path": "res://assets/cosmetics/pets/stitchling/icon.png",
+      "id": "pet_stitchling",
+      "initially_owned": false,
+      "name": "Patchwork Stitchling",
+      "presentation": {
+        "pet_bonus_stat": "poison_resist_pct",
+        "pet_bonus_value": 1,
+        "pet_card_path": "res://assets/cosmetics/pets/stitchling/card.png",
+        "pet_combat_scale": 0.55,
+        "pet_dungeon": "plague_wastes",
+        "pet_floor_scale": 0.66,
+        "pet_idle_mode": "loop",
+        "pet_locomotion": "waddle",
+        "pet_sheet_path": "res://assets/cosmetics/pets/stitchling/sheet.png",
+        "pet_sit_mode": "rest_action",
+        "pet_source_enemy": "abomination_fleshstitch"
+      },
+      "slot": "pet",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "pet_stitchling",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A kitten of unfinished star-stuff. Its coat drifts like a sky that has not settled yet.",
+      "icon_path": "res://assets/cosmetics/pets/nebula_kit/icon.png",
+      "id": "pet_nebula_kit",
+      "initially_owned": false,
+      "name": "Nebula Kitten",
+      "presentation": {
+        "pet_bonus_stat": "skill_cooldown_recovery_pct",
+        "pet_bonus_value": 1,
+        "pet_card_path": "res://assets/cosmetics/pets/nebula_kit/card.png",
+        "pet_combat_scale": 0.5,
+        "pet_dungeon": "cosmic_throne",
+        "pet_floor_scale": 0.6,
+        "pet_idle_mode": "loop",
+        "pet_locomotion": "prowl",
+        "pet_sheet_path": "res://assets/cosmetics/pets/nebula_kit/sheet.png",
+        "pet_source_enemy": "throne_nebula_stalker"
+      },
+      "slot": "pet",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "pet_nebula_kit",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A spiny plague whelp with a jaw too wide for its face. Puffs spores when excited.",
+      "icon_path": "res://assets/cosmetics/pets/blight_whelp/icon.png",
+      "id": "pet_blight_whelp",
+      "initially_owned": false,
+      "name": "Blightmaw Whelp",
+      "presentation": {
+        "pet_bonus_stat": "pet_brace_reduction_pct",
+        "pet_bonus_value": 1,
+        "pet_card_path": "res://assets/cosmetics/pets/blight_whelp/card.png",
+        "pet_combat_scale": 0.52,
+        "pet_dungeon": "plague_wastes",
+        "pet_floor_scale": 0.62,
+        "pet_idle_mode": "loop",
+        "pet_locomotion": "trot",
+        "pet_sheet_path": "res://assets/cosmetics/pets/blight_whelp/sheet.png",
+        "pet_sit_mode": "rest_action",
+        "pet_source_enemy": "wastes_blightmaw"
+      },
+      "slot": "pet",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "pet_blight_whelp",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A crackling void-lightning mote with a curled tail. Brighter when glad, dimmer when sad.",
+      "icon_path": "res://assets/cosmetics/pets/wisp/icon.png",
+      "id": "pet_wisp",
+      "initially_owned": false,
+      "name": "Void Wisplet",
+      "presentation": {
+        "pet_bonus_stat": "block_chance_pct",
+        "pet_bonus_value": 1,
+        "pet_card_path": "res://assets/cosmetics/pets/wisp/card.png",
+        "pet_combat_scale": 0.48,
+        "pet_dungeon": "shadow_crypt",
+        "pet_floor_scale": 0.58,
+        "pet_idle_mode": "loop",
+        "pet_locomotion": "float",
+        "pet_sheet_path": "res://assets/cosmetics/pets/wisp/sheet.png",
+        "pet_source_enemy": "storm_wisp"
+      },
+      "slot": "pet",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "pet_wisp",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A soft dark cub that laps at lamplight like milk. Its outline is never quite sure.",
+      "icon_path": "res://assets/cosmetics/pets/light_eater/icon.png",
+      "id": "pet_light_eater",
+      "initially_owned": false,
+      "name": "Light-Eater Cub",
+      "presentation": {
+        "pet_bonus_stat": "resource_regen_pct",
+        "pet_bonus_value": 1,
+        "pet_card_path": "res://assets/cosmetics/pets/light_eater/card.png",
+        "pet_combat_scale": 0.54,
+        "pet_dungeon": "cosmic_throne",
+        "pet_floor_scale": 0.66,
+        "pet_idle_mode": "loop",
+        "pet_locomotion": "float",
+        "pet_sheet_path": "res://assets/cosmetics/pets/light_eater/sheet.png",
+        "pet_sit_mode": "rest_action",
+        "pet_source_enemy": "throne_light_eater"
+      },
+      "slot": "pet",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "pet_light_eater",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A bounding cub with too many small jaws. It swallows torchlight and burps it back up.",
+      "icon_path": "res://assets/cosmetics/pets/gloom_cub/icon.png",
+      "id": "pet_gloom_cub",
+      "initially_owned": false,
+      "name": "Gloommaw Cub",
+      "presentation": {
+        "pet_bonus_stat": "all_damage_pct",
+        "pet_bonus_value": 1,
+        "pet_card_path": "res://assets/cosmetics/pets/gloom_cub/card.png",
+        "pet_combat_scale": 0.53,
+        "pet_dungeon": "shadow_lair",
+        "pet_floor_scale": 0.64,
+        "pet_idle_mode": "rest_action",
+        "pet_locomotion": "bound",
+        "pet_sheet_path": "res://assets/cosmetics/pets/gloom_cub/sheet.png",
+        "pet_source_enemy": "lair_gloommaw"
+      },
+      "slot": "pet",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "pet_gloom_cub",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Bare stone, one torch, and a barred vent just too high to reach.",
+      "icon_path": "res://assets/cosmetics/hideout/backdrops/backdrop_default/thumb.png",
+      "id": "backdrop_default",
+      "initially_owned": true,
+      "name": "Nameless Cellar",
+      "presentation": {
+        "ambient_path": "res://assets/cosmetics/hideout/backdrops/backdrop_default/ambient.json",
+        "texture_path": "res://assets/cosmetics/hideout/backdrops/backdrop_default/backdrop.webp",
+        "thumb_path": "res://assets/cosmetics/hideout/backdrops/backdrop_default/thumb.png"
+      },
+      "slot": "backdrop"
+    },
+    {
+      "description": "Stolen junk mortared into the brick. The crown was a cartwheel hub. Nobody mentions it.",
+      "icon_path": "res://assets/cosmetics/hideout/backdrops/backdrop_rat_king_den/thumb.png",
+      "id": "backdrop_rat_king_den",
+      "initially_owned": false,
+      "name": "Rat King's Den",
+      "presentation": {
+        "ambient_path": "res://assets/cosmetics/hideout/backdrops/backdrop_rat_king_den/ambient.json",
+        "texture_path": "res://assets/cosmetics/hideout/backdrops/backdrop_rat_king_den/backdrop.webp",
+        "thumb_path": "res://assets/cosmetics/hideout/backdrops/backdrop_rat_king_den/thumb.png"
+      },
+      "slot": "backdrop",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "backdrop_rat_king_den",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Skulls laid course by course like brick. Candle wax pools in every eye socket.",
+      "icon_path": "res://assets/cosmetics/hideout/backdrops/backdrop_bone_reliquary/thumb.png",
+      "id": "backdrop_bone_reliquary",
+      "initially_owned": false,
+      "name": "Bone Reliquary",
+      "presentation": {
+        "ambient_path": "res://assets/cosmetics/hideout/backdrops/backdrop_bone_reliquary/ambient.json",
+        "texture_path": "res://assets/cosmetics/hideout/backdrops/backdrop_bone_reliquary/backdrop.webp",
+        "thumb_path": "res://assets/cosmetics/hideout/backdrops/backdrop_bone_reliquary/thumb.png"
+      },
+      "slot": "backdrop",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "backdrop_bone_reliquary",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Rime on every stone, aurora in the lancet windows. Breath hangs where it was left.",
+      "icon_path": "res://assets/cosmetics/hideout/backdrops/backdrop_frost_throne/thumb.png",
+      "id": "backdrop_frost_throne",
+      "initially_owned": false,
+      "name": "Frost Throne Hall",
+      "presentation": {
+        "ambient_path": "res://assets/cosmetics/hideout/backdrops/backdrop_frost_throne/ambient.json",
+        "texture_path": "res://assets/cosmetics/hideout/backdrops/backdrop_frost_throne/backdrop.webp",
+        "thumb_path": "res://assets/cosmetics/hideout/backdrops/backdrop_frost_throne/thumb.png"
+      },
+      "slot": "backdrop",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "backdrop_frost_throne",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Lava runs in channels along the walls. Bring spare soles.",
+      "icon_path": "res://assets/cosmetics/hideout/backdrops/backdrop_forge_hall/thumb.png",
+      "id": "backdrop_forge_hall",
+      "initially_owned": false,
+      "name": "Forge Hall",
+      "presentation": {
+        "ambient_path": "res://assets/cosmetics/hideout/backdrops/backdrop_forge_hall/ambient.json",
+        "texture_path": "res://assets/cosmetics/hideout/backdrops/backdrop_forge_hall/backdrop.webp",
+        "thumb_path": "res://assets/cosmetics/hideout/backdrops/backdrop_forge_hall/thumb.png"
+      },
+      "slot": "backdrop",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "backdrop_forge_hall",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Green vapour leaks from a cracked pipe. Every label on the shelves has worn off.",
+      "icon_path": "res://assets/cosmetics/hideout/backdrops/backdrop_alchemist_study/thumb.png",
+      "id": "backdrop_alchemist_study",
+      "initially_owned": false,
+      "name": "Alchemist's Study",
+      "presentation": {
+        "ambient_path": "res://assets/cosmetics/hideout/backdrops/backdrop_alchemist_study/ambient.json",
+        "texture_path": "res://assets/cosmetics/hideout/backdrops/backdrop_alchemist_study/backdrop.webp",
+        "thumb_path": "res://assets/cosmetics/hideout/backdrops/backdrop_alchemist_study/thumb.png"
+      },
+      "slot": "backdrop",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "backdrop_alchemist_study",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Still water to the second step. Every candle burns twice, once in the floor.",
+      "icon_path": "res://assets/cosmetics/hideout/backdrops/backdrop_drowned_chapel/thumb.png",
+      "id": "backdrop_drowned_chapel",
+      "initially_owned": false,
+      "name": "Drowned Chapel",
+      "presentation": {
+        "ambient_path": "res://assets/cosmetics/hideout/backdrops/backdrop_drowned_chapel/ambient.json",
+        "texture_path": "res://assets/cosmetics/hideout/backdrops/backdrop_drowned_chapel/backdrop.webp",
+        "thumb_path": "res://assets/cosmetics/hideout/backdrops/backdrop_drowned_chapel/thumb.png"
+      },
+      "slot": "backdrop",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "backdrop_drowned_chapel",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A snug cave with a green hearth. The ceiling drips into the soup, but warmly.",
+      "icon_path": "res://assets/cosmetics/hideout/backdrops/backdrop_slime_grotto/thumb.png",
+      "id": "backdrop_slime_grotto",
+      "initially_owned": false,
+      "name": "Slime Grotto",
+      "presentation": {
+        "ambient_path": "res://assets/cosmetics/hideout/backdrops/backdrop_slime_grotto/ambient.json",
+        "texture_path": "res://assets/cosmetics/hideout/backdrops/backdrop_slime_grotto/backdrop.webp",
+        "thumb_path": "res://assets/cosmetics/hideout/backdrops/backdrop_slime_grotto/thumb.png"
+      },
+      "slot": "backdrop",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "backdrop_slime_grotto",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Brass rings turn on the walls and lightning fills the open dome. Hair stands up.",
+      "icon_path": "res://assets/cosmetics/hideout/backdrops/backdrop_storm_observatory/thumb.png",
+      "id": "backdrop_storm_observatory",
+      "initially_owned": false,
+      "name": "Storm Observatory",
+      "presentation": {
+        "ambient_path": "res://assets/cosmetics/hideout/backdrops/backdrop_storm_observatory/ambient.json",
+        "texture_path": "res://assets/cosmetics/hideout/backdrops/backdrop_storm_observatory/backdrop.webp",
+        "thumb_path": "res://assets/cosmetics/hideout/backdrops/backdrop_storm_observatory/thumb.png"
+      },
+      "slot": "backdrop",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "backdrop_storm_observatory",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Violet cracks in the walls show stars. Loose stones float overhead and do not fall.",
+      "icon_path": "res://assets/cosmetics/hideout/backdrops/backdrop_void_sanctum/thumb.png",
+      "id": "backdrop_void_sanctum",
+      "initially_owned": false,
+      "name": "Void Sanctum",
+      "presentation": {
+        "ambient_path": "res://assets/cosmetics/hideout/backdrops/backdrop_void_sanctum/ambient.json",
+        "texture_path": "res://assets/cosmetics/hideout/backdrops/backdrop_void_sanctum/backdrop.webp",
+        "thumb_path": "res://assets/cosmetics/hideout/backdrops/backdrop_void_sanctum/thumb.png"
+      },
+      "slot": "backdrop",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "backdrop_void_sanctum",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Three broad steps under a nebula. Star dust settles on them and is never swept.",
+      "icon_path": "res://assets/cosmetics/hideout/backdrops/backdrop_cosmic_throne/thumb.png",
+      "id": "backdrop_cosmic_throne",
+      "initially_owned": false,
+      "name": "Star-Throne Hall",
+      "presentation": {
+        "ambient_path": "res://assets/cosmetics/hideout/backdrops/backdrop_cosmic_throne/ambient.json",
+        "texture_path": "res://assets/cosmetics/hideout/backdrops/backdrop_cosmic_throne/backdrop.webp",
+        "thumb_path": "res://assets/cosmetics/hideout/backdrops/backdrop_cosmic_throne/thumb.png"
+      },
+      "slot": "backdrop",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "backdrop_cosmic_throne",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Nothing hangs on the wall.",
+      "icon_path": "res://assets/cosmetics/book_ui/v4/icon_seal.webp",
+      "id": "decor_wall_default",
+      "initially_owned": true,
+      "name": "Bare wall",
+      "presentation": {},
+      "slot": "decor_wall"
+    },
+    {
+      "description": "Twelve tails stitched in a knot on grey felt. Something has chewed the hem.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_wall_rat_king_banner/thumb.png",
+      "id": "decor_wall_rat_king_banner",
+      "initially_owned": false,
+      "name": "Rat King's Banner",
+      "presentation": {
+        "family": "cloth",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_wall_rat_king_banner/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_wall_rat_king_banner/thumb.png"
+      },
+      "slot": "decor_wall",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_wall_rat_king_banner",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A drake's head mounted on oak, rimed white. Frost still forms in the open jaw.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_wall_frost_wyrm_head/thumb.png",
+      "id": "decor_wall_frost_wyrm_head",
+      "initially_owned": false,
+      "name": "Frozen Drake Head",
+      "presentation": {
+        "family": "wood",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_wall_frost_wyrm_head/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_wall_frost_wyrm_head/thumb.png"
+      },
+      "slot": "decor_wall",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_wall_frost_wyrm_head",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Finger bones strung on waxed cord. It clicks softly when anyone walks past.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_wall_bone_tapestry/thumb.png",
+      "id": "decor_wall_bone_tapestry",
+      "initially_owned": false,
+      "name": "Bone-Bead Hanging",
+      "presentation": {
+        "family": "cloth",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_wall_bone_tapestry/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_wall_bone_tapestry/thumb.png"
+      },
+      "slot": "decor_wall",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_wall_bone_tapestry",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Oil on canvas, gilt frame. The sitter melted halfway through. The likeness is good.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_wall_slime_portrait/thumb.png",
+      "id": "decor_wall_slime_portrait",
+      "initially_owned": false,
+      "name": "Portrait of a Slime",
+      "presentation": {
+        "family": "wood",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_wall_slime_portrait/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_wall_slime_portrait/thumb.png"
+      },
+      "slot": "decor_wall",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_wall_slime_portrait",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Black thorns round cracked glass. A violet glint moves a moment after you do.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_wall_cursed_mirror/thumb.png",
+      "id": "decor_wall_cursed_mirror",
+      "initially_owned": false,
+      "name": "Cursed Mirror",
+      "presentation": {
+        "family": "glass",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_wall_cursed_mirror/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_wall_cursed_mirror/thumb.png"
+      },
+      "slot": "decor_wall",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_wall_cursed_mirror",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Two notched swords behind a battered shield. Their owner has no more use for them.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_wall_crossed_swords/thumb.png",
+      "id": "decor_wall_crossed_swords",
+      "initially_owned": false,
+      "name": "Shield and Swords",
+      "presentation": {
+        "family": "metal",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_wall_crossed_swords/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_wall_crossed_swords/thumb.png"
+      },
+      "slot": "decor_wall",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_wall_crossed_swords",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Rusted chains, two empty cuffs. The padlock is still locked.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_wall_shackles/thumb.png",
+      "id": "decor_wall_shackles",
+      "initially_owned": false,
+      "name": "Wall Shackles",
+      "presentation": {
+        "family": "metal",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_wall_shackles/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_wall_shackles/thumb.png"
+      },
+      "slot": "decor_wall",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_wall_shackles",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A glass tree with its roots reaching down. Light shines through it from nowhere.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_wall_stained_glass/thumb.png",
+      "id": "decor_wall_stained_glass",
+      "initially_owned": false,
+      "name": "Stained Glass",
+      "presentation": {
+        "family": "glass",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_wall_stained_glass/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_wall_stained_glass/thumb.png"
+      },
+      "slot": "decor_wall",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_wall_stained_glass",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Where the cuckoo should be, a bat sleeps upside down. It wakes at dusk, never on the hour.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_wall_bat_clock/thumb.png",
+      "id": "decor_wall_bat_clock",
+      "initially_owned": false,
+      "name": "Bat Clock",
+      "presentation": {
+        "family": "wood",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_wall_bat_clock/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_wall_bat_clock/thumb.png"
+      },
+      "slot": "decor_wall",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_wall_bat_clock",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Antlers hung with bells, beads and feathers. The bells ring when nobody is near.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_wall_stag_skull/thumb.png",
+      "id": "decor_wall_stag_skull",
+      "initially_owned": false,
+      "name": "Stag Skull",
+      "presentation": {
+        "family": "stone",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_wall_stag_skull/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_wall_stag_skull/thumb.png"
+      },
+      "slot": "decor_wall",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_wall_stag_skull",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Leave the corner dark.",
+      "icon_path": "res://assets/cosmetics/book_ui/v4/icon_seal.webp",
+      "id": "decor_light_default",
+      "initially_owned": true,
+      "name": "No light",
+      "presentation": {},
+      "slot": "decor_light"
+    },
+    {
+      "description": "Each skull holds a candle. Wax runs down the chins and nobody wipes it.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_light_skull_candelabra/thumb.png",
+      "id": "decor_light_skull_candelabra",
+      "initially_owned": false,
+      "name": "Skull Candelabra",
+      "presentation": {
+        "family": "metal",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_light_skull_candelabra/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_light_skull_candelabra/thumb.png"
+      },
+      "slot": "decor_light",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_light_skull_candelabra",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A brazier from the forge, still hot enough to warm a horseshoe. Or a supper.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_light_forge_brazier/thumb.png",
+      "id": "decor_light_forge_brazier",
+      "initially_owned": false,
+      "name": "Forge Brazier",
+      "presentation": {
+        "family": "metal",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_light_forge_brazier/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_light_forge_brazier/thumb.png"
+      },
+      "slot": "decor_light",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_light_forge_brazier",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Cold violet flame behind black glass. It lights the room and warms nothing.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_light_void_lantern/thumb.png",
+      "id": "decor_light_void_lantern",
+      "initially_owned": false,
+      "name": "Void Lantern",
+      "presentation": {
+        "family": "glass",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_light_void_lantern/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_light_void_lantern/thumb.png"
+      },
+      "slot": "decor_light",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_light_void_lantern",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A small wisp in a corked jar. It sulks dim, then forgets and glows.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_light_wisp_jar/thumb.png",
+      "id": "decor_light_wisp_jar",
+      "initially_owned": false,
+      "name": "Wisp in a Jar",
+      "presentation": {
+        "family": "glass",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_light_wisp_jar/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_light_wisp_jar/thumb.png"
+      },
+      "slot": "decor_light",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_light_wisp_jar",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Blue fire on ice shards in a clawed tripod. Hold out your hands; they get colder.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_light_frost_brazier/thumb.png",
+      "id": "decor_light_frost_brazier",
+      "initially_owned": false,
+      "name": "Frost Brazier",
+      "presentation": {
+        "family": "metal",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_light_frost_brazier/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_light_frost_brazier/thumb.png"
+      },
+      "slot": "decor_light",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_light_frost_brazier",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Years of candles on one stone, wax down to the floor. Light one more; nobody counts.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_light_candle_altar/thumb.png",
+      "id": "decor_light_candle_altar",
+      "initially_owned": false,
+      "name": "Candle Altar",
+      "presentation": {
+        "family": "stone",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_light_candle_altar/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_light_candle_altar/thumb.png"
+      },
+      "slot": "decor_light",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_light_candle_altar",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A rotten stump that grows its own light. Do not eat the lamp.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_light_glow_mushrooms/thumb.png",
+      "id": "decor_light_glow_mushrooms",
+      "initially_owned": false,
+      "name": "Glowing Mushrooms",
+      "presentation": {
+        "family": "wood",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_light_glow_mushrooms/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_light_glow_mushrooms/thumb.png"
+      },
+      "slot": "decor_light",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_light_glow_mushrooms",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Embers glow in the windows of a bronze chapel. The smoke smells of a forgotten church.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_light_holy_censer/thumb.png",
+      "id": "decor_light_holy_censer",
+      "initially_owned": false,
+      "name": "Chapel Censer",
+      "presentation": {
+        "family": "metal",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_light_holy_censer/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_light_holy_censer/thumb.png"
+      },
+      "slot": "decor_light",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_light_holy_censer",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Warm, cracked, and one small claw already out. Keep the curtains away from it.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_light_dragon_egg/thumb.png",
+      "id": "decor_light_dragon_egg",
+      "initially_owned": false,
+      "name": "Dragon Egg",
+      "presentation": {
+        "family": "stone",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_light_dragon_egg/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_light_dragon_egg/thumb.png"
+      },
+      "slot": "decor_light",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_light_dragon_egg",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Cold crystals grown out of black rock. They hum when touched, so nobody touches them.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_light_crystal_cluster/thumb.png",
+      "id": "decor_light_crystal_cluster",
+      "initially_owned": false,
+      "name": "Crystal Cluster",
+      "presentation": {
+        "family": "glass",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_light_crystal_cluster/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_light_crystal_cluster/thumb.png"
+      },
+      "slot": "decor_light",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_light_crystal_cluster",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Nothing stands on the left.",
+      "icon_path": "res://assets/cosmetics/book_ui/v4/icon_seal.webp",
+      "id": "decor_left_default",
+      "initially_owned": true,
+      "name": "Empty left",
+      "presentation": {},
+      "slot": "decor_left"
+    },
+    {
+      "description": "Oak and iron pegs, every blade nicked from use. One peg stays empty.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_left_weapon_rack/thumb.png",
+      "id": "decor_left_weapon_rack",
+      "initially_owned": false,
+      "name": "Weapon Rack",
+      "presentation": {
+        "family": "wood",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_left_weapon_rack/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_left_weapon_rack/thumb.png"
+      },
+      "slot": "decor_left",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_left_weapon_rack",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A squat stone gargoyle with a chipped ear. Good for hanging a cloak on.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_left_gargoyle_statue/thumb.png",
+      "id": "decor_left_gargoyle_statue",
+      "initially_owned": false,
+      "name": "Gargoyle Statue",
+      "presentation": {
+        "family": "stone",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_left_gargoyle_statue/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_left_gargoyle_statue/thumb.png"
+      },
+      "slot": "decor_left",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_left_gargoyle_statue",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "The guest bed. The spikes are on the inside, so no guest oversleeps.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_left_iron_maiden/thumb.png",
+      "id": "decor_left_iron_maiden",
+      "initially_owned": false,
+      "name": "Iron Maiden",
+      "presentation": {
+        "family": "metal",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_left_iron_maiden/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_left_iron_maiden/thumb.png"
+      },
+      "slot": "decor_left",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_left_iron_maiden",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Copper coils and a slow green drip into a cup. Nobody volunteers to taste it.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_left_alchemy_still/thumb.png",
+      "id": "decor_left_alchemy_still",
+      "initially_owned": false,
+      "name": "Alchemy Still",
+      "presentation": {
+        "family": "glass",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_left_alchemy_still/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_left_alchemy_still/thumb.png"
+      },
+      "slot": "decor_left",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_left_alchemy_still",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Bone from the cathedral vaults, skulls for armrests. The red cushion is the soft part.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_left_bone_throne/thumb.png",
+      "id": "decor_left_bone_throne",
+      "initially_owned": false,
+      "name": "Bone Throne",
+      "presentation": {
+        "family": "stone",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_left_bone_throne/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_left_bone_throne/thumb.png"
+      },
+      "slot": "decor_left",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_left_bone_throne",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Someone inside is still choosing a cloak. They have been choosing for a century.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_left_wardrobe/thumb.png",
+      "id": "decor_left_wardrobe",
+      "initially_owned": false,
+      "name": "Gothic Wardrobe",
+      "presentation": {
+        "family": "wood",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_left_wardrobe/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_left_wardrobe/thumb.png"
+      },
+      "slot": "decor_left",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_left_wardrobe",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Bone keys, two of them missing. The low notes still play, and only at night.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_left_pipe_organ/thumb.png",
+      "id": "decor_left_pipe_organ",
+      "initially_owned": false,
+      "name": "Chamber Organ",
+      "presentation": {
+        "family": "wood",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_left_pipe_organ/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_left_pipe_organ/thumb.png"
+      },
+      "slot": "decor_left",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_left_pipe_organ",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Stone planets circle an amber sun on brass rings. Down here, nobody can check it.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_left_orrery/thumb.png",
+      "id": "decor_left_orrery",
+      "initially_owned": false,
+      "name": "Brass Orrery",
+      "presentation": {
+        "family": "metal",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_left_orrery/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_left_orrery/thumb.png"
+      },
+      "slot": "decor_left",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_left_orrery",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Three arrows, one sword, a bucket for a helmet. It has never once complained.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_left_training_dummy/thumb.png",
+      "id": "decor_left_training_dummy",
+      "initially_owned": false,
+      "name": "Training Dummy",
+      "presentation": {
+        "family": "wood",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_left_training_dummy/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_left_training_dummy/thumb.png"
+      },
+      "slot": "decor_left",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_left_training_dummy",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "The rope goes down further than it should. The bucket comes back full anyway.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_left_stone_well/thumb.png",
+      "id": "decor_left_stone_well",
+      "initially_owned": false,
+      "name": "Old Well",
+      "presentation": {
+        "family": "stone",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_left_stone_well/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_left_stone_well/thumb.png"
+      },
+      "slot": "decor_left",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_left_stone_well",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Nothing stands on the right.",
+      "icon_path": "res://assets/cosmetics/book_ui/v4/icon_seal.webp",
+      "id": "decor_right_default",
+      "initially_owned": true,
+      "name": "Empty right",
+      "presentation": {},
+      "slot": "decor_right"
+    },
+    {
+      "description": "A heap of coins and goblets. It has been counted many times and never agrees.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_right_treasure_hoard/thumb.png",
+      "id": "decor_right_treasure_hoard",
+      "initially_owned": false,
+      "name": "Treasure Hoard",
+      "presentation": {
+        "family": "metal",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_right_treasure_hoard/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_right_treasure_hoard/thumb.png"
+      },
+      "slot": "decor_right",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_right_treasure_hoard",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Swollen grimoires on a sagging shelf. One is chained shut, and it shifts.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_right_grimoire_shelf/thumb.png",
+      "id": "decor_right_grimoire_shelf",
+      "initially_owned": false,
+      "name": "Grimoire Shelf",
+      "presentation": {
+        "family": "wood",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_right_grimoire_shelf/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_right_grimoire_shelf/thumb.png"
+      },
+      "slot": "decor_right",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_right_grimoire_shelf",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Dented plate on a wooden frame. From the doorway it looks like someone waiting.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_right_armor_stand/thumb.png",
+      "id": "decor_right_armor_stand",
+      "initially_owned": false,
+      "name": "Armor Stand",
+      "presentation": {
+        "family": "metal",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_right_armor_stand/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_right_armor_stand/thumb.png"
+      },
+      "slot": "decor_right",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_right_armor_stand",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "An iron-bound chest with a tongue. It has been fed. Keep your fingers out anyway.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_right_mimic_chest/thumb.png",
+      "id": "decor_right_mimic_chest",
+      "initially_owned": false,
+      "name": "Toothy Chest",
+      "presentation": {
+        "family": "wood",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_right_mimic_chest/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_right_mimic_chest/thumb.png"
+      },
+      "slot": "decor_right",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_right_mimic_chest",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Green brew foaming over the rim. A rat tail hangs out. The recipe says it should.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_right_bubbling_cauldron/thumb.png",
+      "id": "decor_right_bubbling_cauldron",
+      "initially_owned": false,
+      "name": "Bubbling Cauldron",
+      "presentation": {
+        "family": "metal",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_right_bubbling_cauldron/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_right_bubbling_cauldron/thumb.png"
+      },
+      "slot": "decor_right",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_right_bubbling_cauldron",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Three barrels and a dripping tap. The chalk marks count cups, and someone cheats.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_right_barrel_stack/thumb.png",
+      "id": "decor_right_barrel_stack",
+      "initially_owned": false,
+      "name": "Barrel Stack",
+      "presentation": {
+        "family": "wood",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_right_barrel_stack/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_right_barrel_stack/thumb.png"
+      },
+      "slot": "decor_right",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_right_barrel_stack",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "He sulks, arms crossed, tail out through the bars. Feed him the bone, not your finger.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_right_imp_cage/thumb.png",
+      "id": "decor_right_imp_cage",
+      "initially_owned": false,
+      "name": "Caged Imp",
+      "presentation": {
+        "family": "metal",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_right_imp_cage/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_right_imp_cage/thumb.png"
+      },
+      "slot": "decor_right",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_right_imp_cage",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "It spins spider silk now. The spider supervises.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_right_spinning_wheel/thumb.png",
+      "id": "decor_right_spinning_wheel",
+      "initially_owned": false,
+      "name": "Spinning Wheel",
+      "presentation": {
+        "family": "wood",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_right_spinning_wheel/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_right_spinning_wheel/thumb.png"
+      },
+      "slot": "decor_right",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_right_spinning_wheel",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A huge book open at a sketched castle. The candle is lit, the page unturned for years.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_right_lectern/thumb.png",
+      "id": "decor_right_lectern",
+      "initially_owned": false,
+      "name": "Reading Lectern",
+      "presentation": {
+        "family": "wood",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_right_lectern/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_right_lectern/thumb.png"
+      },
+      "slot": "decor_right",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_right_lectern",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Most strings snapped long ago. The carved bird on top still waits for a tune.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_right_broken_harp/thumb.png",
+      "id": "decor_right_broken_harp",
+      "initially_owned": false,
+      "name": "Broken Harp",
+      "presentation": {
+        "family": "wood",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_right_broken_harp/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_right_broken_harp/thumb.png"
+      },
+      "slot": "decor_right",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_right_broken_harp",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Nothing lies on the floor.",
+      "icon_path": "res://assets/cosmetics/book_ui/v4/icon_seal.webp",
+      "id": "decor_floor_default",
+      "initially_owned": true,
+      "name": "Bare floor",
+      "presentation": {},
+      "slot": "decor_floor"
+    },
+    {
+      "description": "A grey wolf pelt, the head still on. Step around the teeth in bare feet.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_floor_wolf_pelt/thumb.png",
+      "id": "decor_floor_wolf_pelt",
+      "initially_owned": false,
+      "name": "Wolf Pelt",
+      "presentation": {
+        "family": "cloth",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_floor_wolf_pelt/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_floor_wolf_pelt/thumb.png"
+      },
+      "slot": "decor_floor",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_floor_wolf_pelt",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A chalk circle ringed with candle stubs. Nothing has come through. Yet.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_floor_summoning_circle/thumb.png",
+      "id": "decor_floor_summoning_circle",
+      "initially_owned": false,
+      "name": "Summoning Circle",
+      "presentation": {
+        "family": "stone",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_floor_summoning_circle/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_floor_summoning_circle/thumb.png"
+      },
+      "slot": "decor_floor",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_floor_summoning_circle",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A giant rat, stuffed mid-lunge, with odd glass eyes. The live ones keep their distance.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_floor_stuffed_rat/thumb.png",
+      "id": "decor_floor_stuffed_rat",
+      "initially_owned": false,
+      "name": "Stuffed Rat",
+      "presentation": {
+        "family": "cloth",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_floor_stuffed_rat/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_floor_stuffed_rat/thumb.png"
+      },
+      "slot": "decor_floor",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_floor_stuffed_rat",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Red wool knotted with an old sigil. The stain in the middle is wine, mostly.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_floor_ritual_rug/thumb.png",
+      "id": "decor_floor_ritual_rug",
+      "initially_owned": false,
+      "name": "Ritual Rug",
+      "presentation": {
+        "family": "cloth",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_floor_ritual_rug/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_floor_ritual_rug/thumb.png"
+      },
+      "slot": "decor_floor",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_floor_ritual_rug",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Some adventurer, face down by the door. The boot-prints on his back are all from guests.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_floor_skeleton_doormat/thumb.png",
+      "id": "decor_floor_skeleton_doormat",
+      "initially_owned": false,
+      "name": "Skeleton Doormat",
+      "presentation": {
+        "family": "stone",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_floor_skeleton_doormat/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_floor_skeleton_doormat/thumb.png"
+      },
+      "slot": "decor_floor",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_floor_skeleton_doormat",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "A snake coiled round a sun, in a floor older than the walls. Half the tiles have gone.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_floor_mosaic/thumb.png",
+      "id": "decor_floor_mosaic",
+      "initially_owned": false,
+      "name": "Serpent Mosaic",
+      "presentation": {
+        "family": "stone",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_floor_mosaic/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_floor_mosaic/thumb.png"
+      },
+      "slot": "decor_floor",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_floor_mosaic",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "The padlock was gnawed through from below. Whatever did it is still looking up.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_floor_trapdoor/thumb.png",
+      "id": "decor_floor_trapdoor",
+      "initially_owned": false,
+      "name": "Trapdoor",
+      "presentation": {
+        "family": "wood",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_floor_trapdoor/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_floor_trapdoor/thumb.png"
+      },
+      "slot": "decor_floor",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_floor_trapdoor",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Pieces knocked over, and a pair of dice by the board. Someone changed the rules.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_floor_bone_chess/thumb.png",
+      "id": "decor_floor_bone_chess",
+      "initially_owned": false,
+      "name": "Bone Chess",
+      "presentation": {
+        "family": "stone",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_floor_bone_chess/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_floor_bone_chess/thumb.png"
+      },
+      "slot": "decor_floor",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_floor_bone_chess",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "Straw, a patched blanket, a crust for later. The softest thing in the dungeon.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_floor_straw_bed/thumb.png",
+      "id": "decor_floor_straw_bed",
+      "initially_owned": false,
+      "name": "Straw Bed",
+      "presentation": {
+        "family": "cloth",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_floor_straw_bed/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_floor_straw_bed/thumb.png"
+      },
+      "slot": "decor_floor",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_floor_straw_bed",
+        "provider_id": "native_store"
+      }
+    },
+    {
+      "description": "It came down mid-dinner. Two candles kept burning, so nobody hung it back up.",
+      "icon_path": "res://assets/cosmetics/hideout/decor/decor_floor_fallen_chandelier/thumb.png",
+      "id": "decor_floor_fallen_chandelier",
+      "initially_owned": false,
+      "name": "Fallen Chandelier",
+      "presentation": {
+        "family": "metal",
+        "texture_path": "res://assets/cosmetics/hideout/decor/decor_floor_fallen_chandelier/decor.png",
+        "thumb_path": "res://assets/cosmetics/hideout/decor/decor_floor_fallen_chandelier/thumb.png"
+      },
+      "slot": "decor_floor",
+      "unlock": {
+        "kind": "provider",
+        "logical_product_key": "decor_floor_fallen_chandelier",
+        "provider_id": "native_store"
+      }
+    }
+  ],
+  "medals": [
+    {
+      "art_path": "res://assets/cosmetics/hideout/medals/medal_fidelity_3.png",
+      "description": "Awarded for 3 paid months of Premium. The wax seal has set hard.",
+      "id": "medal_fidelity_3",
+      "name": "Bronze Fidelity",
+      "order": 1,
+      "rule": {
+        "kind": "premium_months",
+        "min": 3
+      },
+      "tier": "common"
+    },
+    {
+      "art_path": "res://assets/cosmetics/hideout/medals/medal_fidelity_6.png",
+      "description": "Awarded for 6 paid months of Premium. The silver has worn bright where it is held.",
+      "id": "medal_fidelity_6",
+      "name": "Silver Fidelity",
+      "order": 2,
+      "rule": {
+        "kind": "premium_months",
+        "min": 6
+      },
+      "tier": "rare"
+    },
+    {
+      "art_path": "res://assets/cosmetics/hideout/medals/medal_fidelity_12.png",
+      "description": "Awarded for 12 paid months of Premium. Heavy gold; the ribbon strains to hold it.",
+      "id": "medal_fidelity_12",
+      "name": "Gold Fidelity",
+      "order": 3,
+      "rule": {
+        "kind": "premium_months",
+        "min": 12
+      },
+      "tier": "legendary"
+    },
+    {
+      "art_path": "res://assets/cosmetics/hideout/medals/medal_closed_beta.png",
+      "description": "Awarded for playing the closed beta. The door stuck back then. You pushed.",
+      "id": "medal_closed_beta",
+      "name": "First Through the Door",
+      "order": 4,
+      "rule": {
+        "kind": "closed_beta"
+      },
+      "tier": "rare"
+    },
+    {
+      "art_path": "res://assets/cosmetics/hideout/medals/medal_patron.png",
+      "description": "Awarded for buying 10,000 Name Seals in all. The lamps down here burn longer.",
+      "id": "medal_patron",
+      "name": "The Open Hand",
+      "order": 5,
+      "rule": {
+        "kind": "patron"
+      },
+      "tier": "legendary"
+    },
+    {
+      "art_path": "res://assets/cosmetics/hideout/medals/medal_season_rank_1.png",
+      "description": "Awarded for 1st place when a league season closed. Gold, with a small crown.",
+      "id": "medal_season_rank_1",
+      "name": "Season Champion",
+      "order": 6,
+      "rule": {
+        "kind": "season_rank",
+        "rank": 1
+      },
+      "tier": "legendary"
+    },
+    {
+      "art_path": "res://assets/cosmetics/hideout/medals/medal_season_rank_2.png",
+      "description": "Awarded for 2nd place when a league season closed. Silver, polished by envy.",
+      "id": "medal_season_rank_2",
+      "name": "Second of the Season",
+      "order": 7,
+      "rule": {
+        "kind": "season_rank",
+        "rank": 2
+      },
+      "tier": "rare"
+    },
+    {
+      "art_path": "res://assets/cosmetics/hideout/medals/medal_season_rank_3.png",
+      "description": "Awarded for 3rd place when a league season closed. Bronze, and a fine view up.",
+      "id": "medal_season_rank_3",
+      "name": "Third of the Season",
+      "order": 8,
+      "rule": {
+        "kind": "season_rank",
+        "rank": 3
+      },
+      "tier": "rare"
+    },
+    {
+      "art_path": "res://assets/cosmetics/hideout/medals/medal_season_rank_4.png",
+      "description": "Awarded for 4th place when a league season closed. Iron, hammered from near misses.",
+      "id": "medal_season_rank_4",
+      "name": "Fourth of the Season",
+      "order": 9,
+      "rule": {
+        "kind": "season_rank",
+        "rank": 4
+      },
+      "tier": "common"
+    },
+    {
+      "art_path": "res://assets/cosmetics/hideout/medals/medal_season_rank_5.png",
+      "description": "Awarded for 5th place when a league season closed. Carved stone, lichen in the cuts.",
+      "id": "medal_season_rank_5",
+      "name": "Fifth of the Season",
+      "order": 10,
+      "rule": {
+        "kind": "season_rank",
+        "rank": 5
+      },
+      "tier": "common"
+    },
+    {
+      "art_path": "res://assets/cosmetics/hideout/medals/medal_every_door.png",
+      "description": "Awarded for clearing all 22 dungeons. Every door on it is carved standing open.",
+      "id": "medal_every_door",
+      "name": "Twenty-Two Doors",
+      "order": 11,
+      "rule": {
+        "feat": "all_dungeons_cleared",
+        "kind": "feat"
+      },
+      "tier": "legendary"
+    },
+    {
+      "art_path": "res://assets/cosmetics/hideout/medals/medal_chronicler.png",
+      "description": "Awarded for all 106 achievements. The ink on the last page has not dried.",
+      "id": "medal_chronicler",
+      "name": "The Last Page",
+      "order": 12,
+      "rule": {
+        "feat": "all_achievements",
+        "kind": "feat"
+      },
+      "tier": "legendary"
+    },
+    {
+      "art_path": "res://assets/cosmetics/hideout/medals/medal_hundred_strata.png",
+      "description": "Awarded for reaching layer 100 of an Atlas tower. A faint warm glow at the bottom.",
+      "id": "medal_hundred_strata",
+      "name": "Hundredth Layer",
+      "order": 13,
+      "rule": {
+        "feat": "atlas_layer",
+        "kind": "feat",
+        "min": 100
+      },
+      "tier": "legendary"
+    },
+    {
+      "art_path": "res://assets/cosmetics/hideout/medals/medal_familiar_floor.png",
+      "description": "Awarded for 1000 deaths. The floor keeps a pillow for you now.",
+      "id": "medal_familiar_floor",
+      "name": "The Floor Knows You",
+      "order": 14,
+      "rule": {
+        "kind": "stat",
+        "min": 1000,
+        "stat": "deaths"
+      },
+      "tier": "rare"
+    },
+    {
+      "art_path": "res://assets/cosmetics/hideout/medals/medal_one_blow.png",
+      "description": "Awarded for a single hit of 1,000,000 damage. The medal cracked. It still hangs.",
+      "id": "medal_one_blow",
+      "name": "One Blow",
+      "order": 15,
+      "rule": {
+        "kind": "stat",
+        "min": 1000000,
+        "stat": "max_hit"
+      },
+      "tier": "legendary"
+    },
+    {
+      "art_path": "res://assets/cosmetics/hideout/medals/medal_rat_exterminator.png",
+      "description": "Awarded for slaying 10,000 rats. The tally marks ran out before the rats did.",
+      "id": "medal_rat_exterminator",
+      "name": "Rat Exterminator",
+      "order": 16,
+      "rule": {
+        "kind": "stat",
+        "min": 10000,
+        "stat": "rats"
+      },
+      "tier": "rare"
+    }
+  ],
+  "source_sha256": "a93ad69463f16a49bf4873edcaae7f8ebb3f01e77afd0c1ccbc480d6dce0734c",
+  "version": 1
+}

@@ -1,0 +1,63 @@
+{
+ "focus": [
+  0.62,
+  0.8
+ ],
+ "light_color": [
+  1.0,
+  0.82,
+  0.55
+ ],
+ "fog_color": [
+  0.55,
+  0.62,
+  0.3
+ ],
+ "fog_drift": [
+  4,
+  0
+ ],
+ "regions": {
+  "fog": [
+   [
+    0,
+    0.84,
+    1,
+    0.98,
+    1.0
+   ]
+  ],
+  "water": [],
+  "light": [
+   [
+    0.55,
+    0.02,
+    0.9,
+    0.28,
+    0.4
+   ]
+  ],
+  "motes": [
+   [
+    0.05,
+    0.3,
+    0.95,
+    0.95,
+    1.0
+   ]
+  ]
+ },
+ "mask": "res://assets/textures/dungeons/live/dungeon_plague_crypts_fx.png",
+ "motes": {
+  "color": [
+   0.6,
+   0.7,
+   0.3
+  ],
+  "drift": [
+   3,
+   -4
+  ],
+  "density": 0.22
+ }
+}

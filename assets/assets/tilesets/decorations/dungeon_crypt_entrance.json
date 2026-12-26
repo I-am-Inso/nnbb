@@ -1,0 +1,1099 @@
+{
+  "bone_scatter": {
+    "source": 0,
+    "layer": "floor",
+    "flicker": false,
+    "category": "object",
+    "size": 46,
+    "origin": "universal",
+    "atlas": [
+      0,
+      0
+    ]
+  },
+  "bone_scatter_v1": {
+    "source": 1,
+    "layer": "floor",
+    "flicker": false,
+    "category": "object",
+    "size": 46,
+    "origin": "universal",
+    "atlas": [
+      1,
+      0
+    ]
+  },
+  "bone_scatter_v2": {
+    "source": 2,
+    "layer": "floor",
+    "flicker": false,
+    "category": "object",
+    "size": 46,
+    "origin": "universal",
+    "atlas": [
+      2,
+      0
+    ]
+  },
+  "bone_pile": {
+    "source": 3,
+    "layer": "floor",
+    "flicker": false,
+    "category": "object",
+    "size": 66,
+    "origin": "universal",
+    "atlas": [
+      3,
+      0
+    ]
+  },
+  "bone_pile_v1": {
+    "source": 4,
+    "layer": "floor",
+    "flicker": false,
+    "category": "object",
+    "size": 66,
+    "origin": "universal",
+    "atlas": [
+      4,
+      0
+    ]
+  },
+  "bone_pile_v2": {
+    "source": 5,
+    "layer": "floor",
+    "flicker": false,
+    "category": "object",
+    "size": 66,
+    "origin": "universal",
+    "atlas": [
+      5,
+      0
+    ]
+  },
+  "bone_pile_v3": {
+    "source": 6,
+    "layer": "floor",
+    "flicker": false,
+    "category": "object",
+    "size": 66,
+    "origin": "universal",
+    "atlas": [
+      6,
+      0
+    ]
+  },
+  "skull_single": {
+    "source": 7,
+    "layer": "floor",
+    "flicker": false,
+    "category": "object",
+    "size": 36,
+    "origin": "universal",
+    "atlas": [
+      7,
+      0
+    ]
+  },
+  "skull_single_v1": {
+    "source": 8,
+    "layer": "floor",
+    "flicker": false,
+    "category": "object",
+    "size": 36,
+    "origin": "universal",
+    "atlas": [
+      8,
+      0
+    ]
+  },
+  "skull_single_v2": {
+    "source": 9,
+    "layer": "floor",
+    "flicker": false,
+    "category": "object",
+    "size": 36,
+    "origin": "universal",
+    "atlas": [
+      9,
+      0
+    ]
+  },
+  "blood_splatter": {
+    "source": 10,
+    "layer": "floor",
+    "flicker": false,
+    "category": "stain",
+    "size": 56,
+    "origin": "universal",
+    "atlas": [
+      0,
+      1
+    ]
+  },
+  "blood_splatter_v1": {
+    "source": 11,
+    "layer": "floor",
+    "flicker": false,
+    "category": "stain",
+    "size": 56,
+    "origin": "universal",
+    "atlas": [
+      1,
+      1
+    ]
+  },
+  "blood_splatter_v2": {
+    "source": 12,
+    "layer": "floor",
+    "flicker": false,
+    "category": "stain",
+    "size": 56,
+    "origin": "universal",
+    "atlas": [
+      2,
+      1
+    ]
+  },
+  "blood_splatter_v3": {
+    "source": 13,
+    "layer": "floor",
+    "flicker": false,
+    "category": "stain",
+    "size": 56,
+    "origin": "universal",
+    "atlas": [
+      3,
+      1
+    ]
+  },
+  "blood_pool": {
+    "source": 14,
+    "layer": "floor",
+    "flicker": false,
+    "category": "stain",
+    "size": 72,
+    "origin": "universal",
+    "atlas": [
+      4,
+      1
+    ]
+  },
+  "blood_pool_v1": {
+    "source": 15,
+    "layer": "floor",
+    "flicker": false,
+    "category": "stain",
+    "size": 72,
+    "origin": "universal",
+    "atlas": [
+      5,
+      1
+    ]
+  },
+  "blood_pool_v2": {
+    "source": 16,
+    "layer": "floor",
+    "flicker": false,
+    "category": "stain",
+    "size": 72,
+    "origin": "universal",
+    "atlas": [
+      6,
+      1
+    ]
+  },
+  "rubble_debris": {
+    "source": 17,
+    "layer": "floor",
+    "flicker": false,
+    "category": "object",
+    "size": 56,
+    "origin": "universal",
+    "atlas": [
+      7,
+      1
+    ]
+  },
+  "rubble_debris_v1": {
+    "source": 18,
+    "layer": "floor",
+    "flicker": false,
+    "category": "object",
+    "size": 56,
+    "origin": "universal",
+    "atlas": [
+      8,
+      1
+    ]
+  },
+  "rubble_debris_V2": {
+    "source": 19,
+    "layer": "floor",
+    "flicker": false,
+    "category": "object",
+    "size": 56,
+    "origin": "universal",
+    "atlas": [
+      9,
+      1
+    ]
+  },
+  "rubble_debris_v3": {
+    "source": 20,
+    "layer": "floor",
+    "flicker": false,
+    "category": "object",
+    "size": 56,
+    "origin": "universal",
+    "atlas": [
+      0,
+      2
+    ]
+  },
+  "cracked_floor": {
+    "source": 21,
+    "layer": "floor",
+    "flicker": false,
+    "category": "stain",
+    "size": 72,
+    "origin": "universal",
+    "atlas": [
+      1,
+      2
+    ]
+  },
+  "cracked_floor_v1": {
+    "source": 22,
+    "layer": "floor",
+    "flicker": false,
+    "category": "stain",
+    "size": 72,
+    "origin": "universal",
+    "atlas": [
+      2,
+      2
+    ]
+  },
+  "cracked_floor_v2": {
+    "source": 23,
+    "layer": "floor",
+    "flicker": false,
+    "category": "stain",
+    "size": 72,
+    "origin": "universal",
+    "atlas": [
+      3,
+      2
+    ]
+  },
+  "cobweb_floor": {
+    "source": 24,
+    "layer": "floor",
+    "flicker": false,
+    "category": "flat",
+    "size": 56,
+    "origin": "universal",
+    "atlas": [
+      4,
+      2
+    ]
+  },
+  "cobweb_floor_v1": {
+    "source": 25,
+    "layer": "floor",
+    "flicker": false,
+    "category": "flat",
+    "size": 56,
+    "origin": "universal",
+    "atlas": [
+      5,
+      2
+    ]
+  },
+  "cobweb_floor_v2": {
+    "source": 26,
+    "layer": "floor",
+    "flicker": false,
+    "category": "flat",
+    "size": 56,
+    "origin": "universal",
+    "atlas": [
+      6,
+      2
+    ]
+  },
+  "torch_lit": {
+    "source": 27,
+    "layer": "wall",
+    "flicker": true,
+    "category": "light",
+    "size": 36,
+    "origin": "universal",
+    "atlas": [
+      7,
+      2
+    ]
+  },
+  "torch_lit_v1": {
+    "source": 28,
+    "layer": "wall",
+    "flicker": true,
+    "category": "light",
+    "size": 36,
+    "origin": "universal",
+    "atlas": [
+      8,
+      2
+    ]
+  },
+  "torch_lit_v2": {
+    "source": 29,
+    "layer": "wall",
+    "flicker": true,
+    "category": "light",
+    "size": 36,
+    "origin": "universal",
+    "atlas": [
+      9,
+      2
+    ]
+  },
+  "wall_sconce": {
+    "source": 30,
+    "layer": "wall",
+    "flicker": true,
+    "category": "light",
+    "size": 36,
+    "origin": "universal",
+    "atlas": [
+      0,
+      3
+    ]
+  },
+  "wall_sconce_v1": {
+    "source": 31,
+    "layer": "wall",
+    "flicker": true,
+    "category": "light",
+    "size": 36,
+    "origin": "universal",
+    "atlas": [
+      1,
+      3
+    ]
+  },
+  "wall_sconce_V2": {
+    "source": 32,
+    "layer": "wall",
+    "flicker": true,
+    "category": "light",
+    "size": 36,
+    "origin": "universal",
+    "atlas": [
+      2,
+      3
+    ]
+  },
+  "wall_sconce_v3": {
+    "source": 33,
+    "layer": "wall",
+    "flicker": true,
+    "category": "light",
+    "size": 36,
+    "origin": "universal",
+    "atlas": [
+      3,
+      3
+    ]
+  },
+  "banner_tattered": {
+    "source": 34,
+    "layer": "wall",
+    "flicker": false,
+    "category": "flat",
+    "size": 36,
+    "origin": "universal",
+    "atlas": [
+      4,
+      3
+    ]
+  },
+  "banner_tattered_V1": {
+    "source": 35,
+    "layer": "wall",
+    "flicker": false,
+    "category": "flat",
+    "size": 36,
+    "origin": "universal",
+    "atlas": [
+      5,
+      3
+    ]
+  },
+  "banner_tattered_v2": {
+    "source": 36,
+    "layer": "wall",
+    "flicker": false,
+    "category": "flat",
+    "size": 36,
+    "origin": "universal",
+    "atlas": [
+      6,
+      3
+    ]
+  },
+  "cobweb_corner": {
+    "source": 37,
+    "layer": "wall",
+    "flicker": false,
+    "category": "flat",
+    "size": 36,
+    "origin": "universal",
+    "atlas": [
+      7,
+      3
+    ]
+  },
+  "wall_chains": {
+    "source": 38,
+    "layer": "wall",
+    "flicker": false,
+    "category": "flat",
+    "size": 36,
+    "origin": "universal",
+    "atlas": [
+      8,
+      3
+    ]
+  },
+  "wall_chains_v1": {
+    "source": 39,
+    "layer": "wall",
+    "flicker": false,
+    "category": "flat",
+    "size": 36,
+    "origin": "universal",
+    "atlas": [
+      9,
+      3
+    ]
+  },
+  "wall_chains_v2": {
+    "source": 40,
+    "layer": "wall",
+    "flicker": false,
+    "category": "flat",
+    "size": 36,
+    "origin": "universal",
+    "atlas": [
+      0,
+      4
+    ]
+  },
+  "wall_crack": {
+    "source": 41,
+    "layer": "wall",
+    "flicker": false,
+    "category": "stain",
+    "size": 36,
+    "origin": "universal",
+    "atlas": [
+      1,
+      4
+    ]
+  },
+  "wall_crack_v1": {
+    "source": 42,
+    "layer": "wall",
+    "flicker": false,
+    "category": "stain",
+    "size": 36,
+    "origin": "universal",
+    "atlas": [
+      2,
+      4
+    ]
+  },
+  "wall_crack_v2": {
+    "source": 43,
+    "layer": "wall",
+    "flicker": false,
+    "category": "stain",
+    "size": 36,
+    "origin": "universal",
+    "atlas": [
+      3,
+      4
+    ]
+  },
+  "wall_crack_v3": {
+    "source": 44,
+    "layer": "wall",
+    "flicker": false,
+    "category": "stain",
+    "size": 36,
+    "origin": "universal",
+    "atlas": [
+      4,
+      4
+    ]
+  },
+  "wall_moss": {
+    "source": 45,
+    "layer": "wall",
+    "flicker": false,
+    "category": "stain",
+    "size": 36,
+    "origin": "universal",
+    "atlas": [
+      5,
+      4
+    ]
+  },
+  "wall_moss_v1": {
+    "source": 46,
+    "layer": "wall",
+    "flicker": false,
+    "category": "stain",
+    "size": 36,
+    "origin": "universal",
+    "atlas": [
+      6,
+      4
+    ]
+  },
+  "wall_moss_v2": {
+    "source": 47,
+    "layer": "wall",
+    "flicker": false,
+    "category": "stain",
+    "size": 36,
+    "origin": "universal",
+    "atlas": [
+      7,
+      4
+    ]
+  },
+  "wall_grime_stain": {
+    "source": 48,
+    "layer": "wall",
+    "flicker": false,
+    "category": "stain",
+    "size": 36,
+    "origin": "universal",
+    "atlas": [
+      8,
+      4
+    ]
+  },
+  "wall_grime_stain_V1": {
+    "source": 49,
+    "layer": "wall",
+    "flicker": false,
+    "category": "stain",
+    "size": 36,
+    "origin": "universal",
+    "atlas": [
+      9,
+      4
+    ]
+  },
+  "wall_shield_mount": {
+    "source": 50,
+    "layer": "wall",
+    "flicker": false,
+    "category": "flat",
+    "size": 36,
+    "origin": "universal",
+    "atlas": [
+      0,
+      5
+    ]
+  },
+  "wall_skull_mount": {
+    "source": 51,
+    "layer": "wall",
+    "flicker": false,
+    "category": "flat",
+    "size": 36,
+    "origin": "universal",
+    "atlas": [
+      1,
+      5
+    ]
+  },
+  "wall_skull_mount_v1": {
+    "source": 52,
+    "layer": "wall",
+    "flicker": false,
+    "category": "flat",
+    "size": 36,
+    "origin": "universal",
+    "atlas": [
+      2,
+      5
+    ]
+  },
+  "wall_skull_mount_v2": {
+    "source": 53,
+    "layer": "wall",
+    "flicker": false,
+    "category": "flat",
+    "size": 36,
+    "origin": "universal",
+    "atlas": [
+      3,
+      5
+    ]
+  },
+  "cracked_sarcophagus_lid": {
+    "source": 54,
+    "layer": "floor",
+    "flicker": false,
+    "category": "object",
+    "size": 84,
+    "origin": "specific",
+    "atlas": [
+      4,
+      5
+    ]
+  },
+  "toppled_funeral_urn_v1": {
+    "source": 55,
+    "layer": "floor",
+    "flicker": false,
+    "category": "object",
+    "size": 46,
+    "origin": "specific",
+    "atlas": [
+      5,
+      5
+    ]
+  },
+  "toppled_funeral_urn_v2": {
+    "source": 56,
+    "layer": "floor",
+    "flicker": false,
+    "category": "object",
+    "size": 46,
+    "origin": "specific",
+    "atlas": [
+      6,
+      5
+    ]
+  },
+  "withered_wreath_v1": {
+    "source": 57,
+    "layer": "floor",
+    "flicker": false,
+    "category": "object",
+    "size": 46,
+    "origin": "specific",
+    "atlas": [
+      7,
+      5
+    ]
+  },
+  "withered_wreath_v2": {
+    "source": 58,
+    "layer": "floor",
+    "flicker": false,
+    "category": "object",
+    "size": 46,
+    "origin": "specific",
+    "atlas": [
+      8,
+      5
+    ]
+  },
+  "wall_niche_urn_v1": {
+    "source": 59,
+    "layer": "wall",
+    "flicker": false,
+    "category": "flat",
+    "size": 36,
+    "origin": "specific",
+    "atlas": [
+      9,
+      5
+    ]
+  },
+  "wall_niche_urn_v2": {
+    "source": 60,
+    "layer": "wall",
+    "flicker": false,
+    "category": "flat",
+    "size": 36,
+    "origin": "specific",
+    "atlas": [
+      0,
+      6
+    ]
+  },
+  "frayed_rope_coil": {
+    "source": 61,
+    "layer": "floor",
+    "flicker": false,
+    "category": "flat",
+    "size": 46,
+    "origin": "universal",
+    "dressing_slot": "interior",
+    "atlas": [
+      1,
+      6
+    ]
+  },
+  "broken_wood_bucket": {
+    "source": 62,
+    "layer": "floor",
+    "flicker": false,
+    "category": "flat",
+    "size": 46,
+    "origin": "universal",
+    "dressing_slot": "interior",
+    "atlas": [
+      2,
+      6
+    ]
+  },
+  "pottery_shard_fan": {
+    "source": 63,
+    "layer": "floor",
+    "flicker": false,
+    "category": "flat",
+    "size": 46,
+    "origin": "universal",
+    "dressing_slot": "interior",
+    "atlas": [
+      3,
+      6
+    ]
+  },
+  "folded_torn_cloth": {
+    "source": 64,
+    "layer": "floor",
+    "flicker": false,
+    "category": "flat",
+    "size": 46,
+    "origin": "universal",
+    "dressing_slot": "interior",
+    "atlas": [
+      4,
+      6
+    ]
+  },
+  "root_fan": {
+    "source": 65,
+    "layer": "floor",
+    "flicker": false,
+    "category": "flat",
+    "size": 72,
+    "origin": "universal",
+    "dressing_slot": "exterior",
+    "atlas": [
+      5,
+      6
+    ]
+  },
+  "foundation_pebble_bank": {
+    "source": 66,
+    "layer": "floor",
+    "flicker": false,
+    "category": "flat",
+    "size": 72,
+    "origin": "universal",
+    "dressing_slot": "exterior",
+    "atlas": [
+      6,
+      6
+    ]
+  },
+  "splintered_brace": {
+    "source": 67,
+    "layer": "floor",
+    "flicker": false,
+    "category": "flat",
+    "size": 72,
+    "origin": "universal",
+    "dressing_slot": "exterior",
+    "atlas": [
+      7,
+      6
+    ]
+  },
+  "dry_leaf_drift": {
+    "source": 68,
+    "layer": "floor",
+    "flicker": false,
+    "category": "flat",
+    "size": 72,
+    "origin": "universal",
+    "dressing_slot": "exterior",
+    "atlas": [
+      8,
+      6
+    ]
+  },
+  "dust_edge_wedge": {
+    "source": 69,
+    "layer": "floor",
+    "flicker": false,
+    "category": "stain",
+    "size": 56,
+    "origin": "universal",
+    "dressing_slot": "interior",
+    "atlas": [
+      9,
+      6
+    ]
+  },
+  "damp_contact_stain": {
+    "source": 70,
+    "layer": "floor",
+    "flicker": false,
+    "category": "stain",
+    "size": 56,
+    "origin": "universal",
+    "dressing_slot": "interior",
+    "atlas": [
+      0,
+      7
+    ]
+  },
+  "gravel_trail": {
+    "source": 71,
+    "layer": "floor",
+    "flicker": false,
+    "category": "stain",
+    "size": 56,
+    "origin": "universal",
+    "dressing_slot": "interior",
+    "atlas": [
+      1,
+      7
+    ]
+  },
+  "mortar_chips": {
+    "source": 72,
+    "layer": "floor",
+    "flicker": false,
+    "category": "stain",
+    "size": 56,
+    "origin": "universal",
+    "dressing_slot": "interior",
+    "atlas": [
+      2,
+      7
+    ]
+  },
+  "rope_unravelled": {
+    "source": 73,
+    "layer": "floor",
+    "flicker": false,
+    "category": "flat",
+    "size": 36,
+    "origin": "universal",
+    "dressing_slot": "interior",
+    "atlas": [
+      3,
+      7
+    ]
+  },
+  "bucket_flat_remains": {
+    "source": 74,
+    "layer": "floor",
+    "flicker": false,
+    "category": "flat",
+    "size": 36,
+    "origin": "universal",
+    "dressing_slot": "interior",
+    "atlas": [
+      4,
+      7
+    ]
+  },
+  "pottery_sparse": {
+    "source": 75,
+    "layer": "floor",
+    "flicker": false,
+    "category": "flat",
+    "size": 36,
+    "origin": "universal",
+    "dressing_slot": "interior",
+    "atlas": [
+      5,
+      7
+    ]
+  },
+  "cloth_strip": {
+    "source": 76,
+    "layer": "floor",
+    "flicker": false,
+    "category": "flat",
+    "size": 36,
+    "origin": "universal",
+    "dressing_slot": "interior",
+    "atlas": [
+      6,
+      7
+    ]
+  },
+  "funeral_candle_stubs": {
+    "source": 77,
+    "layer": "floor",
+    "flicker": false,
+    "category": "flat",
+    "size": 46,
+    "origin": "specific",
+    "dressing_slot": "interior",
+    "atlas": [
+      7,
+      7
+    ]
+  },
+  "urn_stopper_shards": {
+    "source": 78,
+    "layer": "floor",
+    "flicker": false,
+    "category": "flat",
+    "size": 46,
+    "origin": "specific",
+    "dressing_slot": "interior",
+    "atlas": [
+      8,
+      7
+    ]
+  },
+  "burial_plinth_fragment": {
+    "source": 79,
+    "layer": "floor",
+    "flicker": false,
+    "category": "flat",
+    "size": 72,
+    "origin": "specific",
+    "dressing_slot": "exterior",
+    "atlas": [
+      9,
+      7
+    ]
+  },
+  "wreath_root_remnant": {
+    "source": 80,
+    "layer": "floor",
+    "flicker": false,
+    "category": "flat",
+    "size": 72,
+    "origin": "specific",
+    "dressing_slot": "exterior",
+    "atlas": [
+      0,
+      8
+    ]
+  },
+  "collapsed_supply_stack": {
+    "source": 81,
+    "layer": "floor",
+    "flicker": false,
+    "category": "flat",
+    "size": 72,
+    "origin": "universal",
+    "dressing_slot": "interior",
+    "atlas": [
+      1,
+      8
+    ]
+  },
+  "masonry_brace_heap": {
+    "source": 82,
+    "layer": "floor",
+    "flicker": false,
+    "category": "flat",
+    "size": 72,
+    "origin": "universal",
+    "dressing_slot": "interior",
+    "atlas": [
+      2,
+      8
+    ]
+  },
+  "funerary_offering_heap": {
+    "source": 83,
+    "layer": "floor",
+    "flicker": false,
+    "category": "flat",
+    "size": 72,
+    "origin": "specific",
+    "dressing_slot": "interior",
+    "atlas": [
+      3,
+      8
+    ]
+  },
+  "broken_stoneware_heap": {
+    "source": 84,
+    "layer": "floor",
+    "flicker": false,
+    "category": "flat",
+    "size": 72,
+    "origin": "universal",
+    "dressing_slot": "interior",
+    "atlas": [
+      4,
+      8
+    ]
+  },
+  "_dungeon_light": [
+    30,
+    31,
+    32,
+    33
+  ],
+  "_dungeon_light_halo": [
+    1.0,
+    0.74,
+    0.4
+  ],
+  "_dressing": {
+    "interior": [
+      "funeral_candle_stubs",
+      "urn_stopper_shards"
+    ],
+    "exterior": [
+      "burial_plinth_fragment",
+      "wreath_root_remnant"
+    ],
+    "shared": [
+      "frayed_rope_coil",
+      "broken_wood_bucket",
+      "pottery_shard_fan",
+      "folded_torn_cloth",
+      "rope_unravelled",
+      "bucket_flat_remains",
+      "pottery_sparse",
+      "cloth_strip",
+      "dust_edge_wedge",
+      "damp_contact_stain",
+      "gravel_trail",
+      "mortar_chips"
+    ],
+    "exterior_shared": [
+      "foundation_pebble_bank",
+      "splintered_brace"
+    ],
+    "stacks": [
+      "funerary_offering_heap",
+      "funeral_candle_stubs",
+      "urn_stopper_shards",
+      "collapsed_supply_stack",
+      "masonry_brace_heap",
+      "broken_stoneware_heap"
+    ],
+    "wear": [
+      "dust_edge_wedge",
+      "damp_contact_stain",
+      "gravel_trail",
+      "mortar_chips"
+    ]
+  }
+}

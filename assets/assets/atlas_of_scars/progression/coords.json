@@ -1,0 +1,1469 @@
+{
+  "schema_version": 3,
+  "canvas_size": [
+    3600,
+    3600
+  ],
+  "root_id": "scar_root",
+  "center": [
+    1800,
+    1800
+  ],
+  "texture": "res://assets/atlas_of_scars/progression/graph.png",
+  "background_tiles": [
+    {
+      "texture": "res://assets/atlas_of_scars/progression/background.png",
+      "rect": [
+        0,
+        0,
+        3600,
+        3600
+      ]
+    }
+  ],
+  "nodes": {
+    "scar_root": {
+      "x": 1800,
+      "y": 1800,
+      "r": 160,
+      "kind": "origin",
+      "cluster": "origin"
+    },
+    "scar_possession_1": {
+      "x": 1792,
+      "y": 1330,
+      "r": 63,
+      "kind": "entry",
+      "cluster": "possession"
+    },
+    "scar_possession_2": {
+      "x": 1658,
+      "y": 1102,
+      "r": 57,
+      "kind": "minor",
+      "cluster": "possession"
+    },
+    "scar_possession_3": {
+      "x": 1937,
+      "y": 1077,
+      "r": 71,
+      "kind": "minor",
+      "cluster": "possession"
+    },
+    "scar_possession_4": {
+      "x": 1594,
+      "y": 863,
+      "r": 59,
+      "kind": "notable",
+      "cluster": "possession"
+    },
+    "scar_possession_5": {
+      "x": 1933,
+      "y": 818,
+      "r": 67,
+      "kind": "notable",
+      "cluster": "possession"
+    },
+    "scar_possession_6": {
+      "x": 1779,
+      "y": 610,
+      "r": 85,
+      "kind": "keystone",
+      "cluster": "possession"
+    },
+    "scar_elites_1": {
+      "x": 2102,
+      "y": 1440,
+      "r": 63,
+      "kind": "entry",
+      "cluster": "elites"
+    },
+    "scar_elites_2": {
+      "x": 2150,
+      "y": 1180,
+      "r": 57,
+      "kind": "minor",
+      "cluster": "elites"
+    },
+    "scar_elites_3": {
+      "x": 2378,
+      "y": 1345,
+      "r": 71,
+      "kind": "minor",
+      "cluster": "elites"
+    },
+    "scar_elites_4": {
+      "x": 2259,
+      "y": 958,
+      "r": 59,
+      "kind": "notable",
+      "cluster": "elites"
+    },
+    "scar_elites_5": {
+      "x": 2545,
+      "y": 1146,
+      "r": 67,
+      "kind": "notable",
+      "cluster": "elites"
+    },
+    "scar_elites_6": {
+      "x": 2565,
+      "y": 888,
+      "r": 85,
+      "kind": "keystone",
+      "cluster": "elites"
+    },
+    "scar_elite_rooms_1": {
+      "x": 2203,
+      "y": 2042,
+      "r": 63,
+      "kind": "entry",
+      "cluster": "elite_rooms"
+    },
+    "scar_elite_rooms_2": {
+      "x": 2467,
+      "y": 2049,
+      "r": 57,
+      "kind": "minor",
+      "cluster": "elite_rooms"
+    },
+    "scar_elite_rooms_3": {
+      "x": 2340,
+      "y": 2299,
+      "r": 71,
+      "kind": "minor",
+      "cluster": "elite_rooms"
+    },
+    "scar_elite_rooms_4": {
+      "x": 2704,
+      "y": 2121,
+      "r": 59,
+      "kind": "notable",
+      "cluster": "elite_rooms"
+    },
+    "scar_elite_rooms_5": {
+      "x": 2563,
+      "y": 2433,
+      "r": 67,
+      "kind": "notable",
+      "cluster": "elite_rooms"
+    },
+    "scar_elite_rooms_6": {
+      "x": 2820,
+      "y": 2413,
+      "r": 85,
+      "kind": "keystone",
+      "cluster": "elite_rooms"
+    },
+    "scar_keys_1": {
+      "x": 1953,
+      "y": 2244,
+      "r": 63,
+      "kind": "entry",
+      "cluster": "keys"
+    },
+    "scar_keys_2": {
+      "x": 2151,
+      "y": 2420,
+      "r": 57,
+      "kind": "minor",
+      "cluster": "keys"
+    },
+    "scar_keys_3": {
+      "x": 1893,
+      "y": 2530,
+      "r": 71,
+      "kind": "minor",
+      "cluster": "keys"
+    },
+    "scar_keys_4": {
+      "x": 2286,
+      "y": 2627,
+      "r": 59,
+      "kind": "notable",
+      "cluster": "keys"
+    },
+    "scar_keys_5": {
+      "x": 1977,
+      "y": 2775,
+      "r": 67,
+      "kind": "notable",
+      "cluster": "keys"
+    },
+    "scar_keys_6": {
+      "x": 2187,
+      "y": 2925,
+      "r": 85,
+      "kind": "keystone",
+      "cluster": "keys"
+    },
+    "scar_treasuries_1": {
+      "x": 1632,
+      "y": 2239,
+      "r": 63,
+      "kind": "entry",
+      "cluster": "treasuries"
+    },
+    "scar_treasuries_2": {
+      "x": 1671,
+      "y": 2500,
+      "r": 57,
+      "kind": "minor",
+      "cluster": "treasuries"
+    },
+    "scar_treasuries_3": {
+      "x": 1402,
+      "y": 2418,
+      "r": 71,
+      "kind": "minor",
+      "cluster": "treasuries"
+    },
+    "scar_treasuries_4": {
+      "x": 1641,
+      "y": 2746,
+      "r": 59,
+      "kind": "notable",
+      "cluster": "treasuries"
+    },
+    "scar_treasuries_5": {
+      "x": 1309,
+      "y": 2661,
+      "r": 67,
+      "kind": "notable",
+      "cluster": "treasuries"
+    },
+    "scar_treasuries_6": {
+      "x": 1374,
+      "y": 2911,
+      "r": 85,
+      "kind": "keystone",
+      "cluster": "treasuries"
+    },
+    "scar_bosses_1": {
+      "x": 1504,
+      "y": 1435,
+      "r": 63,
+      "kind": "entry",
+      "cluster": "bosses"
+    },
+    "scar_bosses_2": {
+      "x": 1258,
+      "y": 1338,
+      "r": 57,
+      "kind": "minor",
+      "cluster": "bosses"
+    },
+    "scar_bosses_3": {
+      "x": 1463,
+      "y": 1146,
+      "r": 71,
+      "kind": "minor",
+      "cluster": "bosses"
+    },
+    "scar_bosses_4": {
+      "x": 1061,
+      "y": 1189,
+      "r": 59,
+      "kind": "notable",
+      "cluster": "bosses"
+    },
+    "scar_bosses_5": {
+      "x": 1300,
+      "y": 944,
+      "r": 67,
+      "kind": "notable",
+      "cluster": "bosses"
+    },
+    "scar_bosses_6": {
+      "x": 1051,
+      "y": 875,
+      "r": 85,
+      "kind": "keystone",
+      "cluster": "bosses"
+    },
+    "scar_possession_7": {
+      "x": 1566,
+      "y": 444,
+      "r": 79,
+      "kind": "keystone",
+      "cluster": "possession"
+    },
+    "scar_packs_1": {
+      "x": 2263,
+      "y": 1718,
+      "r": 70,
+      "kind": "entry",
+      "cluster": "packs"
+    },
+    "scar_packs_2": {
+      "x": 2467,
+      "y": 1550,
+      "r": 66,
+      "kind": "minor",
+      "cluster": "packs"
+    },
+    "scar_packs_3": {
+      "x": 2535,
+      "y": 1823,
+      "r": 66,
+      "kind": "notable",
+      "cluster": "packs"
+    },
+    "scar_possession_8": {
+      "x": 1729,
+      "y": 291,
+      "r": 79,
+      "kind": "keystone",
+      "cluster": "possession"
+    },
+    "scar_packs_4": {
+      "x": 2693,
+      "y": 1450,
+      "r": 66,
+      "kind": "notable",
+      "cluster": "packs"
+    },
+    "scar_trophies_1": {
+      "x": 1389,
+      "y": 2028,
+      "r": 70,
+      "kind": "entry",
+      "cluster": "trophies"
+    },
+    "scar_trophies_2": {
+      "x": 1251,
+      "y": 2253,
+      "r": 66,
+      "kind": "notable",
+      "cluster": "trophies"
+    },
+    "scar_treasuries_7": {
+      "x": 1509,
+      "y": 3145,
+      "r": 79,
+      "kind": "keystone",
+      "cluster": "treasuries"
+    },
+    "scar_possession_9": {
+      "x": 2038,
+      "y": 546,
+      "r": 66,
+      "kind": "notable",
+      "cluster": "possession"
+    },
+    "scar_possession_10": {
+      "x": 2004,
+      "y": 316,
+      "r": 79,
+      "kind": "keystone",
+      "cluster": "possession"
+    },
+    "scar_trophies_3": {
+      "x": 1098,
+      "y": 2018,
+      "r": 66,
+      "kind": "minor",
+      "cluster": "trophies"
+    },
+    "scar_packs_5": {
+      "x": 2791,
+      "y": 1778,
+      "r": 66,
+      "kind": "notable",
+      "cluster": "packs"
+    },
+    "scar_packs_6": {
+      "x": 2972,
+      "y": 1593,
+      "r": 79,
+      "kind": "keystone",
+      "cluster": "packs"
+    },
+    "scar_elites_7": {
+      "x": 2513,
+      "y": 623,
+      "r": 79,
+      "kind": "keystone",
+      "cluster": "elites"
+    },
+    "scar_bosses_7": {
+      "x": 781,
+      "y": 875,
+      "r": 79,
+      "kind": "keystone",
+      "cluster": "bosses"
+    },
+    "scar_bosses_8": {
+      "x": 815,
+      "y": 655,
+      "r": 79,
+      "kind": "keystone",
+      "cluster": "bosses"
+    },
+    "scar_trophies_4": {
+      "x": 1070,
+      "y": 2422,
+      "r": 66,
+      "kind": "notable",
+      "cluster": "trophies"
+    },
+    "scar_trophies_5": {
+      "x": 870,
+      "y": 2144,
+      "r": 66,
+      "kind": "notable",
+      "cluster": "trophies"
+    },
+    "scar_trophies_6": {
+      "x": 759,
+      "y": 2377,
+      "r": 79,
+      "kind": "keystone",
+      "cluster": "trophies"
+    },
+    "scar_tempo_1": {
+      "x": 1339,
+      "y": 1710,
+      "r": 70,
+      "kind": "entry",
+      "cluster": "tempo"
+    },
+    "scar_tempo_2": {
+      "x": 1088,
+      "y": 1794,
+      "r": 66,
+      "kind": "notable",
+      "cluster": "tempo"
+    },
+    "scar_tempo_3": {
+      "x": 1122,
+      "y": 1515,
+      "r": 66,
+      "kind": "minor",
+      "cluster": "tempo"
+    },
+    "scar_tempo_4": {
+      "x": 841,
+      "y": 1807,
+      "r": 79,
+      "kind": "keystone",
+      "cluster": "tempo"
+    },
+    "scar_elites_8": {
+      "x": 2736,
+      "y": 614,
+      "r": 66,
+      "kind": "notable",
+      "cluster": "elites"
+    }
+  },
+  "edges": [
+    [
+      "scar_root",
+      "scar_possession_1",
+      [
+        1796,
+        1565
+      ]
+    ],
+    [
+      "scar_possession_1",
+      "scar_possession_2",
+      [
+        1725,
+        1216
+      ]
+    ],
+    [
+      "scar_possession_2",
+      "scar_possession_4",
+      [
+        1626,
+        982.5
+      ]
+    ],
+    [
+      "scar_possession_4",
+      "scar_possession_6",
+      [
+        1686.5,
+        736.5
+      ]
+    ],
+    [
+      "scar_possession_1",
+      "scar_possession_3",
+      [
+        1864.5,
+        1203.5
+      ]
+    ],
+    [
+      "scar_possession_3",
+      "scar_possession_5",
+      [
+        1935,
+        947.5
+      ]
+    ],
+    [
+      "scar_possession_5",
+      "scar_possession_6",
+      [
+        1856,
+        714
+      ]
+    ],
+    [
+      "scar_root",
+      "scar_elites_1",
+      [
+        1951,
+        1620
+      ]
+    ],
+    [
+      "scar_elites_1",
+      "scar_elites_2",
+      [
+        2126,
+        1310
+      ]
+    ],
+    [
+      "scar_elites_2",
+      "scar_elites_4",
+      [
+        2204.5,
+        1069
+      ]
+    ],
+    [
+      "scar_elites_4",
+      "scar_elites_6",
+      [
+        2412,
+        923
+      ]
+    ],
+    [
+      "scar_elites_1",
+      "scar_elites_3",
+      [
+        2240,
+        1392.5
+      ]
+    ],
+    [
+      "scar_elites_3",
+      "scar_elites_5",
+      [
+        2461.5,
+        1245.5
+      ]
+    ],
+    [
+      "scar_elites_5",
+      "scar_elites_6",
+      [
+        2555,
+        1017
+      ]
+    ],
+    [
+      "scar_root",
+      "scar_elite_rooms_1",
+      [
+        2001.5,
+        1921
+      ]
+    ],
+    [
+      "scar_elite_rooms_1",
+      "scar_elite_rooms_2",
+      [
+        2335,
+        2045.5
+      ]
+    ],
+    [
+      "scar_elite_rooms_2",
+      "scar_elite_rooms_4",
+      [
+        2585.5,
+        2085
+      ]
+    ],
+    [
+      "scar_elite_rooms_4",
+      "scar_elite_rooms_6",
+      [
+        2762,
+        2267
+      ]
+    ],
+    [
+      "scar_elite_rooms_1",
+      "scar_elite_rooms_3",
+      [
+        2271.5,
+        2170.5
+      ]
+    ],
+    [
+      "scar_elite_rooms_3",
+      "scar_elite_rooms_5",
+      [
+        2451.5,
+        2366
+      ]
+    ],
+    [
+      "scar_elite_rooms_5",
+      "scar_elite_rooms_6",
+      [
+        2691.5,
+        2423
+      ]
+    ],
+    [
+      "scar_root",
+      "scar_keys_1",
+      [
+        1876.5,
+        2022
+      ]
+    ],
+    [
+      "scar_keys_1",
+      "scar_keys_2",
+      [
+        2052,
+        2332
+      ]
+    ],
+    [
+      "scar_keys_2",
+      "scar_keys_4",
+      [
+        2218.5,
+        2523.5
+      ]
+    ],
+    [
+      "scar_keys_4",
+      "scar_keys_6",
+      [
+        2236.5,
+        2776
+      ]
+    ],
+    [
+      "scar_keys_1",
+      "scar_keys_3",
+      [
+        1923,
+        2387
+      ]
+    ],
+    [
+      "scar_keys_3",
+      "scar_keys_5",
+      [
+        1935,
+        2652.5
+      ]
+    ],
+    [
+      "scar_keys_5",
+      "scar_keys_6",
+      [
+        2082,
+        2850
+      ]
+    ],
+    [
+      "scar_root",
+      "scar_treasuries_1",
+      [
+        1716,
+        2019.5
+      ]
+    ],
+    [
+      "scar_treasuries_1",
+      "scar_treasuries_2",
+      [
+        1651.5,
+        2369.5
+      ]
+    ],
+    [
+      "scar_treasuries_2",
+      "scar_treasuries_4",
+      [
+        1656,
+        2623
+      ]
+    ],
+    [
+      "scar_treasuries_4",
+      "scar_treasuries_6",
+      [
+        1507.5,
+        2828.5
+      ]
+    ],
+    [
+      "scar_treasuries_1",
+      "scar_treasuries_3",
+      [
+        1517,
+        2328.5
+      ]
+    ],
+    [
+      "scar_treasuries_3",
+      "scar_treasuries_5",
+      [
+        1355.5,
+        2539.5
+      ]
+    ],
+    [
+      "scar_treasuries_5",
+      "scar_treasuries_6",
+      [
+        1341.5,
+        2786
+      ]
+    ],
+    [
+      "scar_root",
+      "scar_bosses_1",
+      [
+        1652,
+        1617.5
+      ]
+    ],
+    [
+      "scar_bosses_1",
+      "scar_bosses_2",
+      [
+        1381,
+        1386.5
+      ]
+    ],
+    [
+      "scar_bosses_2",
+      "scar_bosses_4",
+      [
+        1159.5,
+        1263.5
+      ]
+    ],
+    [
+      "scar_bosses_4",
+      "scar_bosses_6",
+      [
+        1056,
+        1032
+      ]
+    ],
+    [
+      "scar_bosses_1",
+      "scar_bosses_3",
+      [
+        1483.5,
+        1290.5
+      ]
+    ],
+    [
+      "scar_bosses_3",
+      "scar_bosses_5",
+      [
+        1381.5,
+        1045
+      ]
+    ],
+    [
+      "scar_bosses_5",
+      "scar_bosses_6",
+      [
+        1175.5,
+        909.5
+      ]
+    ],
+    [
+      "scar_possession_6",
+      "scar_possession_7",
+      [
+        1672.5,
+        527
+      ]
+    ],
+    [
+      "scar_possession_7",
+      "scar_possession_8",
+      [
+        1647.5,
+        367.5
+      ]
+    ],
+    [
+      "scar_treasuries_6",
+      "scar_treasuries_7",
+      [
+        1441.5,
+        3028
+      ]
+    ],
+    [
+      "scar_possession_5",
+      "scar_possession_9",
+      [
+        1985.5,
+        682
+      ]
+    ],
+    [
+      "scar_possession_9",
+      "scar_possession_10",
+      [
+        2021,
+        431
+      ]
+    ],
+    [
+      "scar_possession_8",
+      "scar_possession_10",
+      [
+        1866.5,
+        303.5
+      ]
+    ],
+    [
+      "scar_elites_4",
+      "scar_elites_7",
+      [
+        2386,
+        790.5
+      ]
+    ],
+    [
+      "scar_bosses_4",
+      "scar_bosses_7",
+      [
+        921,
+        1032
+      ]
+    ],
+    [
+      "scar_bosses_5",
+      "scar_bosses_8",
+      [
+        1230.9,
+        508.5
+      ]
+    ],
+    [
+      "scar_bosses_7",
+      "scar_bosses_8",
+      [
+        798,
+        765
+      ]
+    ],
+    [
+      "scar_elites_5",
+      "scar_elites_8",
+      [
+        2959.7,
+        994.6
+      ]
+    ],
+    [
+      "scar_elites_7",
+      "scar_elites_8",
+      [
+        2624.5,
+        618.5
+      ]
+    ],
+    [
+      "scar_root",
+      "scar_packs_1",
+      [
+        2031.5,
+        1759
+      ]
+    ],
+    [
+      "scar_packs_1",
+      "scar_packs_2",
+      [
+        2365,
+        1634
+      ]
+    ],
+    [
+      "scar_packs_1",
+      "scar_packs_3",
+      [
+        2399,
+        1770.5
+      ]
+    ],
+    [
+      "scar_packs_2",
+      "scar_packs_4",
+      [
+        2580,
+        1500
+      ]
+    ],
+    [
+      "scar_packs_3",
+      "scar_packs_5",
+      [
+        2663,
+        1800.5
+      ]
+    ],
+    [
+      "scar_packs_4",
+      "scar_packs_6",
+      [
+        2832.5,
+        1521.5
+      ]
+    ],
+    [
+      "scar_packs_5",
+      "scar_packs_6",
+      [
+        2881.5,
+        1685.5
+      ]
+    ],
+    [
+      "scar_root",
+      "scar_trophies_1",
+      [
+        1594.5,
+        1914
+      ]
+    ],
+    [
+      "scar_trophies_1",
+      "scar_trophies_2",
+      [
+        1320,
+        2140.5
+      ]
+    ],
+    [
+      "scar_trophies_1",
+      "scar_trophies_3",
+      [
+        1243.5,
+        2023
+      ]
+    ],
+    [
+      "scar_trophies_2",
+      "scar_trophies_4",
+      [
+        1160.5,
+        2337.5
+      ]
+    ],
+    [
+      "scar_trophies_3",
+      "scar_trophies_5",
+      [
+        984,
+        2081
+      ]
+    ],
+    [
+      "scar_trophies_4",
+      "scar_trophies_6",
+      [
+        914.5,
+        2399.5
+      ]
+    ],
+    [
+      "scar_trophies_5",
+      "scar_trophies_6",
+      [
+        814.5,
+        2260.5
+      ]
+    ],
+    [
+      "scar_root",
+      "scar_tempo_1",
+      [
+        1569.5,
+        1755
+      ]
+    ],
+    [
+      "scar_tempo_1",
+      "scar_tempo_2",
+      [
+        1213.5,
+        1752
+      ]
+    ],
+    [
+      "scar_tempo_1",
+      "scar_tempo_3",
+      [
+        1230.5,
+        1612.5
+      ]
+    ],
+    [
+      "scar_tempo_2",
+      "scar_tempo_4",
+      [
+        964.5,
+        1800.5
+      ]
+    ],
+    [
+      "scar_tempo_3",
+      "scar_tempo_4",
+      [
+        981.5,
+        1661
+      ]
+    ]
+  ],
+  "clusters": {
+    "possession": {
+      "name": "Possession",
+      "name_key": "content.scar_atlas.cluster.possession",
+      "centroid": [
+        1783,
+        800
+      ],
+      "caption": [
+        1770,
+        100
+      ],
+      "color": [
+        0.666667,
+        0.568627,
+        0.729412
+      ],
+      "node_ids": [
+        "scar_possession_1",
+        "scar_possession_2",
+        "scar_possession_3",
+        "scar_possession_4",
+        "scar_possession_5",
+        "scar_possession_6",
+        "scar_possession_7",
+        "scar_possession_8",
+        "scar_possession_9",
+        "scar_possession_10"
+      ],
+      "caption_font_size": 40
+    },
+    "elites": {
+      "name": "Elite Enemies",
+      "name_key": "content.scar_atlas.cluster.elites",
+      "centroid": [
+        2443,
+        1034
+      ],
+      "caption": [
+        2944,
+        436
+      ],
+      "color": [
+        0.784314,
+        0.647059,
+        0.415686
+      ],
+      "node_ids": [
+        "scar_elites_1",
+        "scar_elites_2",
+        "scar_elites_3",
+        "scar_elites_4",
+        "scar_elites_5",
+        "scar_elites_6",
+        "scar_elites_7",
+        "scar_elites_8"
+      ],
+      "caption_font_size": 40
+    },
+    "elite_rooms": {
+      "name": "Elite Rooms",
+      "name_key": "content.scar_atlas.cluster.elite_rooms",
+      "centroid": [
+        2657,
+        2315
+      ],
+      "caption": [
+        3197,
+        2640
+      ],
+      "color": [
+        0.560784,
+        0.631373,
+        0.698039
+      ],
+      "node_ids": [
+        "scar_elite_rooms_1",
+        "scar_elite_rooms_2",
+        "scar_elite_rooms_3",
+        "scar_elite_rooms_4",
+        "scar_elite_rooms_5",
+        "scar_elite_rooms_6"
+      ],
+      "caption_font_size": 40
+    },
+    "keys": {
+      "name": "Key Guardians",
+      "name_key": "content.scar_atlas.cluster.keys",
+      "centroid": [
+        2126,
+        2746
+      ],
+      "caption": [
+        2266,
+        3152
+      ],
+      "color": [
+        0.521569,
+        0.686275,
+        0.666667
+      ],
+      "node_ids": [
+        "scar_keys_1",
+        "scar_keys_2",
+        "scar_keys_3",
+        "scar_keys_4",
+        "scar_keys_5",
+        "scar_keys_6"
+      ],
+      "caption_font_size": 40
+    },
+    "treasuries": {
+      "name": "Treasuries",
+      "name_key": "content.scar_atlas.cluster.treasuries",
+      "centroid": [
+        1442,
+        2734
+      ],
+      "caption": [
+        1187,
+        3396
+      ],
+      "color": [
+        0.776471,
+        0.639216,
+        0.415686
+      ],
+      "node_ids": [
+        "scar_treasuries_1",
+        "scar_treasuries_2",
+        "scar_treasuries_3",
+        "scar_treasuries_4",
+        "scar_treasuries_5",
+        "scar_treasuries_6",
+        "scar_treasuries_7"
+      ],
+      "caption_font_size": 40
+    },
+    "bosses": {
+      "name": "Bosses",
+      "name_key": "content.scar_atlas.cluster.bosses",
+      "centroid": [
+        1171,
+        1023
+      ],
+      "caption": [
+        768,
+        525
+      ],
+      "color": [
+        0.717647,
+        0.552941,
+        0.47451
+      ],
+      "node_ids": [
+        "scar_bosses_1",
+        "scar_bosses_2",
+        "scar_bosses_3",
+        "scar_bosses_4",
+        "scar_bosses_5",
+        "scar_bosses_6",
+        "scar_bosses_7",
+        "scar_bosses_8"
+      ],
+      "caption_font_size": 40
+    },
+    "packs": {
+      "name": "Packs",
+      "name_key": "content.scar_atlas.cluster.packs",
+      "centroid": [
+        2785,
+        1626
+      ],
+      "caption": [
+        3208,
+        1552
+      ],
+      "color": [
+        0.662745,
+        0.65098,
+        0.580392
+      ],
+      "node_ids": [
+        "scar_packs_1",
+        "scar_packs_2",
+        "scar_packs_3",
+        "scar_packs_4",
+        "scar_packs_5",
+        "scar_packs_6"
+      ],
+      "caption_font_size": 40
+    },
+    "trophies": {
+      "name": "Trophies",
+      "name_key": "content.scar_atlas.cluster.trophies",
+      "centroid": [
+        925,
+        2285
+      ],
+      "caption": [
+        549,
+        2493
+      ],
+      "color": [
+        0.768627,
+        0.611765,
+        0.505882
+      ],
+      "node_ids": [
+        "scar_trophies_1",
+        "scar_trophies_2",
+        "scar_trophies_3",
+        "scar_trophies_4",
+        "scar_trophies_5",
+        "scar_trophies_6"
+      ],
+      "caption_font_size": 40
+    },
+    "tempo": {
+      "name": "Hunting Tempo",
+      "name_key": "content.scar_atlas.cluster.tempo",
+      "centroid": [
+        818,
+        1609
+      ],
+      "caption": [
+        632,
+        1573
+      ],
+      "color": [
+        0.639216,
+        0.721569,
+        0.666667
+      ],
+      "node_ids": [
+        "scar_tempo_1",
+        "scar_tempo_2",
+        "scar_tempo_3",
+        "scar_tempo_4"
+      ],
+      "caption_font_size": 40
+    }
+  },
+  "islands": [
+    {
+      "id": "possession-relief",
+      "cluster": "possession",
+      "node_ids": [
+        "scar_possession_1",
+        "scar_possession_2",
+        "scar_possession_3",
+        "scar_possession_4",
+        "scar_possession_5",
+        "scar_possession_6",
+        "scar_possession_7",
+        "scar_possession_8",
+        "scar_possession_9",
+        "scar_possession_10"
+      ],
+      "texture": "res://assets/atlas_of_scars/progression/island_possession-relief.png",
+      "rect": [
+        1526,
+        415.7823129251701,
+        520,
+        608.4353741496598
+      ]
+    },
+    {
+      "id": "elite-relief",
+      "cluster": "elites",
+      "node_ids": [
+        "scar_elites_1",
+        "scar_elites_2",
+        "scar_elites_3",
+        "scar_elites_4",
+        "scar_elites_5",
+        "scar_elites_6",
+        "scar_elites_7",
+        "scar_elites_8"
+      ],
+      "texture": "res://assets/atlas_of_scars/progression/island_elite-relief.png",
+      "rect": [
+        2215.1787148594376,
+        727,
+        535.6425702811244,
+        550
+      ]
+    },
+    {
+      "id": "packs-relief",
+      "cluster": "packs",
+      "node_ids": [
+        "scar_packs_1",
+        "scar_packs_2",
+        "scar_packs_3",
+        "scar_packs_4",
+        "scar_packs_5",
+        "scar_packs_6"
+      ],
+      "texture": "res://assets/atlas_of_scars/progression/island_packs-relief.png",
+      "rect": [
+        2515,
+        1451.0714285714287,
+        450,
+        417.85714285714283
+      ]
+    },
+    {
+      "id": "rooms-relief",
+      "cluster": "elite_rooms",
+      "node_ids": [
+        "scar_elite_rooms_1",
+        "scar_elite_rooms_2",
+        "scar_elite_rooms_3",
+        "scar_elite_rooms_4",
+        "scar_elite_rooms_5",
+        "scar_elite_rooms_6"
+      ],
+      "texture": "res://assets/atlas_of_scars/progression/island_rooms-relief.png",
+      "rect": [
+        2486,
+        2121,
+        410,
+        430
+      ]
+    },
+    {
+      "id": "keys-relief",
+      "cluster": "keys",
+      "node_ids": [
+        "scar_keys_1",
+        "scar_keys_2",
+        "scar_keys_3",
+        "scar_keys_4",
+        "scar_keys_5",
+        "scar_keys_6"
+      ],
+      "texture": "res://assets/atlas_of_scars/progression/island_keys-relief.png",
+      "rect": [
+        1869,
+        2459.7044025157234,
+        500.00000000000006,
+        534.5911949685535
+      ]
+    },
+    {
+      "id": "treasure-relief",
+      "cluster": "treasuries",
+      "node_ids": [
+        "scar_treasuries_1",
+        "scar_treasuries_2",
+        "scar_treasuries_3",
+        "scar_treasuries_4",
+        "scar_treasuries_5",
+        "scar_treasuries_6",
+        "scar_treasuries_7"
+      ],
+      "texture": "res://assets/atlas_of_scars/progression/island_treasure-relief.png",
+      "rect": [
+        1120,
+        2612.5096899224804,
+        550,
+        484.9806201550387
+      ]
+    },
+    {
+      "id": "trophies-relief",
+      "cluster": "trophies",
+      "node_ids": [
+        "scar_trophies_1",
+        "scar_trophies_2",
+        "scar_trophies_3",
+        "scar_trophies_4",
+        "scar_trophies_5",
+        "scar_trophies_6"
+      ],
+      "texture": "res://assets/atlas_of_scars/progression/island_trophies-relief.png",
+      "rect": [
+        714.6842105263158,
+        2000,
+        474.6315789473684,
+        540
+      ]
+    },
+    {
+      "id": "tempo-relief",
+      "cluster": "tempo",
+      "node_ids": [
+        "scar_tempo_1",
+        "scar_tempo_2",
+        "scar_tempo_3",
+        "scar_tempo_4"
+      ],
+      "texture": "res://assets/atlas_of_scars/progression/island_tempo-relief.png",
+      "rect": [
+        768,
+        1395.8736059479554,
+        420,
+        458.2527881040892
+      ]
+    },
+    {
+      "id": "boss-relief",
+      "cluster": "bosses",
+      "node_ids": [
+        "scar_bosses_1",
+        "scar_bosses_2",
+        "scar_bosses_3",
+        "scar_bosses_4",
+        "scar_bosses_5",
+        "scar_bosses_6",
+        "scar_bosses_7",
+        "scar_bosses_8"
+      ],
+      "texture": "res://assets/atlas_of_scars/progression/island_boss-relief.png",
+      "rect": [
+        826,
+        671.5714285714287,
+        560,
+        574.8571428571428
+      ]
+    }
+  ]
+}

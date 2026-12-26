@@ -1,0 +1,602 @@
+{
+  "version": 1,
+  "world_size": [
+    15872,
+    1536
+  ],
+  "gutter": 4,
+  "tiles": [
+    {
+      "texture": "res://content/ui/atlas_of_scars/map_00.png",
+      "rect": [
+        0,
+        0,
+        2048,
+        1536
+      ],
+      "source_rect": [
+        4,
+        4,
+        2048,
+        1536
+      ],
+      "sha256": "e58def9766750fe04e772f22d1469717e3754bd497e018d38be7e115c20ada4c"
+    },
+    {
+      "texture": "res://content/ui/atlas_of_scars/map_01.png",
+      "rect": [
+        2048,
+        0,
+        2048,
+        1536
+      ],
+      "source_rect": [
+        4,
+        4,
+        2048,
+        1536
+      ],
+      "sha256": "c8119b4afc8443659661cc7195dcfa95a359b7d99d8b9f116f35c5470bca3323"
+    },
+    {
+      "texture": "res://content/ui/atlas_of_scars/map_02.png",
+      "rect": [
+        4096,
+        0,
+        2048,
+        1536
+      ],
+      "source_rect": [
+        4,
+        4,
+        2048,
+        1536
+      ],
+      "sha256": "1092537f0e5bf0f4e361feec585e48a908f2d1c2f271fb00996c728ac601bff7"
+    },
+    {
+      "texture": "res://content/ui/atlas_of_scars/map_03.png",
+      "rect": [
+        6144,
+        0,
+        2048,
+        1536
+      ],
+      "source_rect": [
+        4,
+        4,
+        2048,
+        1536
+      ],
+      "sha256": "d7211bc1805ce5e887b6cb37af22f2e784553cf023cc6d41f18fef7d86bcb417"
+    },
+    {
+      "texture": "res://content/ui/atlas_of_scars/map_04.png",
+      "rect": [
+        8192,
+        0,
+        2048,
+        1536
+      ],
+      "source_rect": [
+        4,
+        4,
+        2048,
+        1536
+      ],
+      "sha256": "68690be734f13902d52f53b36e19ef6affadadb9a0f610b865f017b2a476d09d"
+    },
+    {
+      "texture": "res://content/ui/atlas_of_scars/map_05.png",
+      "rect": [
+        10240,
+        0,
+        2048,
+        1536
+      ],
+      "source_rect": [
+        4,
+        4,
+        2048,
+        1536
+      ],
+      "sha256": "1d20dce816c6065093137b184771819dba0b7b3973d1b1cd37fb26c16481609b"
+    },
+    {
+      "texture": "res://content/ui/atlas_of_scars/map_06.png",
+      "rect": [
+        12288,
+        0,
+        2048,
+        1536
+      ],
+      "source_rect": [
+        4,
+        4,
+        2048,
+        1536
+      ],
+      "sha256": "01fc175e1a95849adc8a58290b815f65476efbf6efd6a623a7fcde65f364f305"
+    },
+    {
+      "texture": "res://content/ui/atlas_of_scars/map_07.png",
+      "rect": [
+        14336,
+        0,
+        1536,
+        1536
+      ],
+      "source_rect": [
+        4,
+        4,
+        1536,
+        1536
+      ],
+      "sha256": "c3663d45609b0ac9dc7162952fc5bfb75bd062be733ceee501eace866e5b4cab"
+    }
+  ],
+  "hosts": [
+    {
+      "dungeon_id": "dungeon_rat_nest",
+      "position": [
+        500,
+        631
+      ],
+      "animation": {
+        "frames": "res://content/ui/atlas_of_scars/animations/dungeon_rat_nest.tres",
+        "world_rect": [
+          288,
+          416,
+          512,
+          512
+        ],
+        "frame_size": [
+          512,
+          512
+        ],
+        "fps": 4
+      }
+    },
+    {
+      "dungeon_id": "dungeon_tier1_gauntlet",
+      "position": [
+        1060,
+        551
+      ],
+      "animation": {
+        "frames": "res://content/ui/atlas_of_scars/animations/dungeon_tier1_gauntlet.tres",
+        "world_rect": [
+          768,
+          256,
+          768,
+          768
+        ],
+        "frame_size": [
+          512,
+          512
+        ],
+        "fps": 4
+      }
+    },
+    {
+      "dungeon_id": "dungeon_slime_pits",
+      "position": [
+        730,
+        1066
+      ],
+      "animation": {
+        "frames": "res://content/ui/atlas_of_scars/animations/dungeon_slime_pits.tres",
+        "world_rect": [
+          360,
+          512,
+          768,
+          768
+        ],
+        "frame_size": [
+          512,
+          512
+        ],
+        "fps": 4
+      }
+    },
+    {
+      "dungeon_id": "dungeon_crypt_entrance",
+      "position": [
+        2488,
+        576
+      ],
+      "animation": {
+        "frames": "res://content/ui/atlas_of_scars/animations/dungeon_crypt_entrance.tres",
+        "world_rect": [
+          2224,
+          368,
+          768,
+          768
+        ],
+        "frame_size": [
+          512,
+          512
+        ],
+        "fps": 4
+      }
+    },
+    {
+      "dungeon_id": "dungeon_flooded_catacombs",
+      "position": [
+        2798,
+        1006
+      ],
+      "animation": {
+        "frames": "res://content/ui/atlas_of_scars/animations/dungeon_flooded_catacombs.tres",
+        "world_rect": [
+          2400,
+          512,
+          768,
+          768
+        ],
+        "frame_size": [
+          512,
+          512
+        ],
+        "fps": 4
+      }
+    },
+    {
+      "dungeon_id": "dungeon_alchemists_wreckage",
+      "position": [
+        3298,
+        536
+      ],
+      "animation": {
+        "frames": "res://content/ui/atlas_of_scars/animations/dungeon_alchemists_wreckage.tres",
+        "world_rect": [
+          2816,
+          256,
+          768,
+          768
+        ],
+        "frame_size": [
+          512,
+          512
+        ],
+        "fps": 4
+      }
+    },
+    {
+      "dungeon_id": "dungeon_frostfallen_keep",
+      "position": [
+        4346,
+        856
+      ],
+      "animation": {
+        "frames": "res://content/ui/atlas_of_scars/animations/dungeon_frostfallen_keep.tres",
+        "world_rect": [
+          4096,
+          456,
+          768,
+          768
+        ],
+        "frame_size": [
+          512,
+          512
+        ],
+        "fps": 4
+      }
+    },
+    {
+      "dungeon_id": "dungeon_shadow_crypt",
+      "position": [
+        4901,
+        566
+      ],
+      "animation": {
+        "frames": "res://content/ui/atlas_of_scars/animations/dungeon_shadow_crypt.tres",
+        "world_rect": [
+          4656,
+          356,
+          512,
+          512
+        ],
+        "frame_size": [
+          512,
+          512
+        ],
+        "fps": 4
+      }
+    },
+    {
+      "dungeon_id": "dungeon_thunder_spire",
+      "position": [
+        5356,
+        846
+      ],
+      "animation": {
+        "frames": "res://content/ui/atlas_of_scars/animations/dungeon_thunder_spire.tres",
+        "world_rect": [
+          4864,
+          256,
+          768,
+          768
+        ],
+        "frame_size": [
+          512,
+          512
+        ],
+        "fps": 4
+      }
+    },
+    {
+      "dungeon_id": "dungeon_bone_cathedral",
+      "position": [
+        6514,
+        596
+      ],
+      "animation": {
+        "frames": "res://content/ui/atlas_of_scars/animations/dungeon_bone_cathedral.tres",
+        "world_rect": [
+          6224,
+          256,
+          768,
+          768
+        ],
+        "frame_size": [
+          512,
+          512
+        ],
+        "fps": 4
+      }
+    },
+    {
+      "dungeon_id": "dungeon_forsaken_halls",
+      "position": [
+        7284,
+        591
+      ],
+      "animation": {
+        "frames": "res://content/ui/atlas_of_scars/animations/dungeon_forsaken_halls.tres",
+        "world_rect": [
+          6912,
+          256,
+          768,
+          768
+        ],
+        "frame_size": [
+          512,
+          512
+        ],
+        "fps": 4
+      }
+    },
+    {
+      "dungeon_id": "dungeon_plague_crypts",
+      "position": [
+        6844,
+        1046
+      ],
+      "animation": {
+        "frames": "res://content/ui/atlas_of_scars/animations/dungeon_plague_crypts.tres",
+        "world_rect": [
+          6464,
+          512,
+          768,
+          768
+        ],
+        "frame_size": [
+          512,
+          512
+        ],
+        "fps": 4
+      }
+    },
+    {
+      "dungeon_id": "dungeon_cursed_depths",
+      "position": [
+        8537,
+        691
+      ],
+      "animation": {
+        "frames": "res://content/ui/atlas_of_scars/animations/dungeon_cursed_depths.tres",
+        "world_rect": [
+          8192,
+          336,
+          768,
+          768
+        ],
+        "frame_size": [
+          512,
+          512
+        ],
+        "fps": 4
+      }
+    },
+    {
+      "dungeon_id": "dungeon_plague_wastes",
+      "position": [
+        8947,
+        631
+      ],
+      "animation": {
+        "frames": "res://content/ui/atlas_of_scars/animations/dungeon_plague_wastes.tres",
+        "world_rect": [
+          8712,
+          406,
+          512,
+          512
+        ],
+        "frame_size": [
+          512,
+          512
+        ],
+        "fps": 4
+      }
+    },
+    {
+      "dungeon_id": "dungeon_shattered_forge",
+      "position": [
+        9292,
+        761
+      ],
+      "animation": {
+        "frames": "res://content/ui/atlas_of_scars/animations/dungeon_shattered_forge.tres",
+        "world_rect": [
+          8960,
+          256,
+          768,
+          768
+        ],
+        "frame_size": [
+          512,
+          512
+        ],
+        "fps": 4
+      }
+    },
+    {
+      "dungeon_id": "dungeon_corrupted_cathedral",
+      "position": [
+        10710,
+        601
+      ],
+      "animation": {
+        "frames": "res://content/ui/atlas_of_scars/animations/dungeon_corrupted_cathedral.tres",
+        "world_rect": [
+          10420,
+          256,
+          768,
+          768
+        ],
+        "frame_size": [
+          512,
+          512
+        ],
+        "fps": 4
+      }
+    },
+    {
+      "dungeon_id": "dungeon_shadow_lair",
+      "position": [
+        10955,
+        1046
+      ],
+      "animation": {
+        "frames": "res://content/ui/atlas_of_scars/animations/dungeon_shadow_lair.tres",
+        "world_rect": [
+          10704,
+          768,
+          512,
+          512
+        ],
+        "frame_size": [
+          512,
+          512
+        ],
+        "fps": 4
+      }
+    },
+    {
+      "dungeon_id": "dungeon_void_sanctum",
+      "position": [
+        11480,
+        546
+      ],
+      "animation": {
+        "frames": "res://content/ui/atlas_of_scars/animations/dungeon_void_sanctum.tres",
+        "world_rect": [
+          11264,
+          336,
+          512,
+          512
+        ],
+        "frame_size": [
+          512,
+          512
+        ],
+        "fps": 4
+      }
+    },
+    {
+      "dungeon_id": "dungeon_fallen_bastion",
+      "position": [
+        12513,
+        896
+      ],
+      "animation": {
+        "frames": "res://content/ui/atlas_of_scars/animations/dungeon_fallen_bastion.tres",
+        "world_rect": [
+          12288,
+          480,
+          768,
+          768
+        ],
+        "frame_size": [
+          512,
+          512
+        ],
+        "fps": 4
+      }
+    },
+    {
+      "dungeon_id": "dungeon_void_spire",
+      "position": [
+        12903,
+        496
+      ],
+      "animation": {
+        "frames": "res://content/ui/atlas_of_scars/animations/dungeon_void_spire.tres",
+        "world_rect": [
+          12672,
+          256,
+          512,
+          512
+        ],
+        "frame_size": [
+          512,
+          512
+        ],
+        "fps": 4
+      }
+    },
+    {
+      "dungeon_id": "dungeon_abyssal_citadel",
+      "position": [
+        13458,
+        661
+      ],
+      "animation": {
+        "frames": "res://content/ui/atlas_of_scars/animations/dungeon_abyssal_citadel.tres",
+        "world_rect": [
+          13056,
+          352,
+          768,
+          768
+        ],
+        "frame_size": [
+          512,
+          512
+        ],
+        "fps": 4
+      }
+    },
+    {
+      "dungeon_id": "dungeon_cosmic_throne",
+      "position": [
+        15346,
+        671
+      ],
+      "animation": {
+        "frames": "res://content/ui/atlas_of_scars/animations/dungeon_cosmic_throne.tres",
+        "world_rect": [
+          14336,
+          256,
+          1536,
+          1024
+        ],
+        "frame_size": [
+          768,
+          512
+        ],
+        "fps": 4
+      }
+    }
+  ]
+}

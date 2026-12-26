@@ -1,0 +1,89 @@
+{
+ "focus": [
+  0.51,
+  0.76
+ ],
+ "light_color": [
+  1.0,
+  0.62,
+  0.3
+ ],
+ "fog_color": [
+  0.52,
+  0.52,
+  0.56
+ ],
+ "fog_drift": [
+  4,
+  0
+ ],
+ "regions": {
+  "fog": [
+   [
+    0,
+    0.86,
+    1,
+    1,
+    0.4
+   ]
+  ],
+  "water": [],
+  "light": [
+   [
+    0.3,
+    0.78,
+    0.46,
+    0.9,
+    1.0
+   ],
+   [
+    0.64,
+    0.78,
+    0.8,
+    0.9,
+    1.0
+   ]
+  ],
+  "motes": [
+   [
+    0.15,
+    0.55,
+    0.85,
+    0.95,
+    1.0
+   ]
+  ]
+ },
+ "mask": "res://assets/textures/dungeons/live/dungeon_tier1_gauntlet_fx.png",
+ "fires": [
+  [
+   595,
+   1226,
+   30,
+   50
+  ],
+  [
+   262,
+   1237,
+   44,
+   44
+  ]
+ ],
+ "flame_sheet": "res://assets/textures/dungeons/live/dungeon_tier1_gauntlet_flame.png",
+ "motes": {
+  "color": [
+   1.0,
+   0.55,
+   0.22
+  ],
+  "drift": [
+   1,
+   -12
+  ],
+  "density": 0.2
+ },
+ "fire_depths": [
+  0.529,
+  0.529
+ ]
+}

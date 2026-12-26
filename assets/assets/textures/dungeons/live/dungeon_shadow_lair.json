@@ -1,0 +1,75 @@
+{
+ "focus": [
+  0.4,
+  0.68
+ ],
+ "light_color": [
+  1.0,
+  0.62,
+  0.3
+ ],
+ "fog_color": [
+  0.55,
+  0.62,
+  0.74
+ ],
+ "fog_drift": [
+  3,
+  0
+ ],
+ "regions": {
+  "fog": [
+   [
+    0.25,
+    0.4,
+    0.85,
+    0.75,
+    0.6
+   ]
+  ],
+  "water": [],
+  "light": [
+   [
+    0.24,
+    0.68,
+    0.38,
+    0.8,
+    1.0
+   ]
+  ],
+  "motes": [
+   [
+    0.05,
+    0.25,
+    0.95,
+    0.95,
+    1.0
+   ]
+  ]
+ },
+ "mask": "res://assets/textures/dungeons/live/dungeon_shadow_lair_fx.png",
+ "fires": [
+  [
+   252,
+   1112,
+   36,
+   52
+  ]
+ ],
+ "flame_sheet": "res://assets/textures/dungeons/live/dungeon_shadow_lair_flame.png",
+ "motes": {
+  "color": [
+   0.6,
+   0.7,
+   0.9
+  ],
+  "drift": [
+   3,
+   8
+  ],
+  "density": 0.2
+ },
+ "fire_depths": [
+  0.584
+ ]
+}

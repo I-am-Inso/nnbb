@@ -1,0 +1,698 @@
+{
+  "meta": {
+    "base_scale": 2048,
+    "world_scale": 800,
+    "zoom": 1.3990697674418604,
+    "pan": [
+      -0.0,
+      0
+    ],
+    "node_count": 45,
+    "edge_count": 36,
+    "bend_count": 0,
+    "mips": [
+      1024,
+      2048,
+      4096
+    ]
+  },
+  "nodes": {
+    "atlas_wrath_2_a": {
+      "x": 1024,
+      "y": 637.9,
+      "r": 35.8,
+      "kind": "ring2_forge",
+      "spoke": "wrath",
+      "glyph": "forge",
+      "name": "Edge of Cruelty",
+      "cost": 360,
+      "prerequisite": null
+    },
+    "atlas_wrath_2_b": {
+      "x": 955.5,
+      "y": 536.3,
+      "r": 35.8,
+      "kind": "ring2_forge",
+      "spoke": "wrath",
+      "glyph": "forge",
+      "name": "Bloodlust Engraving",
+      "cost": 425,
+      "prerequisite": "atlas_wrath_2_a"
+    },
+    "atlas_wrath_2_c": {
+      "x": 1092.5,
+      "y": 536.3,
+      "r": 35.8,
+      "kind": "ring2_pylon",
+      "spoke": "wrath",
+      "glyph": "pylon",
+      "name": "Wrath Pylon I",
+      "cost": 510,
+      "prerequisite": "atlas_wrath_2_a"
+    },
+    "atlas_wrath_2_d": {
+      "x": 909.7,
+      "y": 436.2,
+      "r": 35.8,
+      "kind": "ring2_quality",
+      "spoke": "wrath",
+      "glyph": "quality",
+      "name": "Sharper Whetstone",
+      "cost": 610,
+      "prerequisite": "atlas_wrath_2_b"
+    },
+    "atlas_wrath_3_a": {
+      "x": 1094.8,
+      "y": 350.6,
+      "r": 40.3,
+      "kind": "ring3_pylon",
+      "spoke": "wrath",
+      "glyph": "pylon",
+      "name": "Wrath Pylon II",
+      "cost": 1800,
+      "prerequisite": "atlas_wrath_2_c"
+    },
+    "atlas_wrath_3_keystone": {
+      "x": 1024,
+      "y": 229.3,
+      "r": 61.6,
+      "kind": "keystone",
+      "spoke": "wrath",
+      "glyph": "keystone",
+      "name": "Glass Atlas",
+      "cost": 8000,
+      "prerequisite": "atlas_wrath_3_a"
+    },
+    "atlas_greed_2_a": {
+      "x": 1358.4,
+      "y": 830.9,
+      "r": 35.8,
+      "kind": "ring2_forge",
+      "spoke": "greed",
+      "glyph": "forge",
+      "name": "Veiled Hoard",
+      "cost": 330,
+      "prerequisite": null
+    },
+    "atlas_greed_2_b": {
+      "x": 1412.1,
+      "y": 720.8,
+      "r": 35.8,
+      "kind": "ring2_forge",
+      "spoke": "greed",
+      "glyph": "forge",
+      "name": "Premium Caches",
+      "cost": 480,
+      "prerequisite": "atlas_greed_2_a"
+    },
+    "atlas_greed_2_c": {
+      "x": 1480.6,
+      "y": 839.5,
+      "r": 35.8,
+      "kind": "ring2_quality",
+      "spoke": "greed",
+      "glyph": "quality",
+      "name": "Lender's Discount",
+      "cost": 600,
+      "prerequisite": "atlas_greed_2_a"
+    },
+    "atlas_greed_3_a": {
+      "x": 1578.7,
+      "y": 635.6,
+      "r": 40.3,
+      "kind": "ring3_pylon",
+      "spoke": "greed",
+      "glyph": "pylon",
+      "name": "Greed Pylon",
+      "cost": 1500,
+      "prerequisite": "atlas_greed_2_b"
+    },
+    "atlas_greed_3_keystone": {
+      "x": 1712.2,
+      "y": 626.7,
+      "r": 61.6,
+      "kind": "keystone",
+      "spoke": "greed",
+      "glyph": "keystone",
+      "name": "Alchemist's Curse",
+      "cost": 8000,
+      "prerequisite": "atlas_greed_3_a"
+    },
+    "atlas_lore_2_a": {
+      "x": 1358.4,
+      "y": 1217.1,
+      "r": 35.8,
+      "kind": "ring2_forge",
+      "spoke": "lore",
+      "glyph": "forge",
+      "name": "Cartographer's Mark",
+      "cost": 330,
+      "prerequisite": null
+    },
+    "atlas_lore_2_b": {
+      "x": 1480.6,
+      "y": 1208.5,
+      "r": 35.8,
+      "kind": "ring2_forge",
+      "spoke": "lore",
+      "glyph": "forge",
+      "name": "Scholar's Mark",
+      "cost": 430,
+      "prerequisite": "atlas_lore_2_a"
+    },
+    "atlas_lore_2_c": {
+      "x": 1412.1,
+      "y": 1327.2,
+      "r": 35.8,
+      "kind": "ring2_pylon",
+      "spoke": "lore",
+      "glyph": "pylon",
+      "name": "Lore Pylon",
+      "cost": 750,
+      "prerequisite": "atlas_lore_2_a"
+    },
+    "atlas_lore_3_keystone": {
+      "x": 1712.2,
+      "y": 1421.3,
+      "r": 61.6,
+      "kind": "keystone",
+      "spoke": "lore",
+      "glyph": "keystone",
+      "name": "Eternal Pilgrim",
+      "cost": 8000,
+      "prerequisite": "atlas_lore_2_b"
+    },
+    "atlas_aegis_2_a": {
+      "x": 1024,
+      "y": 1410.1,
+      "r": 35.8,
+      "kind": "ring2_forge",
+      "spoke": "aegis",
+      "glyph": "forge",
+      "name": "Bulwark Inscription",
+      "cost": 360,
+      "prerequisite": null
+    },
+    "atlas_aegis_2_b": {
+      "x": 1092.5,
+      "y": 1511.7,
+      "r": 35.8,
+      "kind": "ring2_pylon",
+      "spoke": "aegis",
+      "glyph": "pylon",
+      "name": "Aegis Pylon I",
+      "cost": 500,
+      "prerequisite": "atlas_aegis_2_a"
+    },
+    "atlas_aegis_2_c": {
+      "x": 1138.3,
+      "y": 1611.8,
+      "r": 35.8,
+      "kind": "ring2_pylon",
+      "spoke": "aegis",
+      "glyph": "pylon",
+      "name": "Aegis Pylon II",
+      "cost": 900,
+      "prerequisite": "atlas_aegis_2_b"
+    },
+    "atlas_aegis_2_d": {
+      "x": 955.5,
+      "y": 1511.7,
+      "r": 35.8,
+      "kind": "ring2_quality",
+      "spoke": "aegis",
+      "glyph": "quality",
+      "name": "Reinforced Sigilcraft",
+      "cost": 600,
+      "prerequisite": "atlas_aegis_2_a"
+    },
+    "atlas_aegis_3_a": {
+      "x": 1094.8,
+      "y": 1697.4,
+      "r": 40.3,
+      "kind": "ring3_pylon",
+      "spoke": "aegis",
+      "glyph": "pylon",
+      "name": "Aegis Pylon III",
+      "cost": 1800,
+      "prerequisite": "atlas_aegis_2_c"
+    },
+    "atlas_aegis_3_keystone": {
+      "x": 1024,
+      "y": 1818.7,
+      "r": 61.6,
+      "kind": "keystone",
+      "spoke": "aegis",
+      "glyph": "keystone",
+      "name": "Immovable",
+      "cost": 8000,
+      "prerequisite": "atlas_aegis_3_a"
+    },
+    "atlas_abyss_2_reward": {
+      "x": 689.6,
+      "y": 1217.1,
+      "r": 35.8,
+      "kind": "ring2_forge",
+      "spoke": "abyss",
+      "glyph": "forge",
+      "name": "Abyssal Eye",
+      "cost": 420,
+      "prerequisite": null
+    },
+    "atlas_abyss_2_pylon": {
+      "x": 635.9,
+      "y": 1327.2,
+      "r": 35.8,
+      "kind": "ring2_pylon",
+      "spoke": "abyss",
+      "glyph": "pylon",
+      "name": "Abyss Pylon",
+      "cost": 800,
+      "prerequisite": "atlas_abyss_2_reward"
+    },
+    "atlas_abyss_2_gate": {
+      "x": 567.4,
+      "y": 1208.5,
+      "r": 35.8,
+      "kind": "ring2_quality",
+      "spoke": "abyss",
+      "glyph": "quality",
+      "name": "Sounded Depths",
+      "cost": 900,
+      "prerequisite": "atlas_abyss_2_reward"
+    },
+    "atlas_abyss_3_keystone": {
+      "x": 335.8,
+      "y": 1421.3,
+      "r": 61.6,
+      "kind": "keystone",
+      "spoke": "abyss",
+      "glyph": "keystone",
+      "name": "Abyssal Sight",
+      "cost": 8000,
+      "prerequisite": "atlas_abyss_2_gate"
+    },
+    "atlas_forge_2_orb_yield": {
+      "x": 689.6,
+      "y": 830.9,
+      "r": 35.8,
+      "kind": "ring2_forge",
+      "spoke": "forge",
+      "glyph": "forge",
+      "name": "Orbsmith's Hand",
+      "cost": 340,
+      "prerequisite": null
+    },
+    "atlas_forge_quality_affix_six": {
+      "x": 567.4,
+      "y": 839.5,
+      "r": 35.8,
+      "kind": "ring2_quality",
+      "spoke": "forge",
+      "glyph": "quality",
+      "name": "Sixfold Sigil",
+      "cost": 950,
+      "prerequisite": "atlas_forge_2_orb_yield"
+    },
+    "atlas_forge_2_pylon": {
+      "x": 635.9,
+      "y": 720.8,
+      "r": 35.8,
+      "kind": "ring2_pylon",
+      "spoke": "forge",
+      "glyph": "pylon",
+      "name": "Forge Pylon",
+      "cost": 700,
+      "prerequisite": "atlas_forge_2_orb_yield"
+    },
+    "atlas_forge_3_keystone": {
+      "x": 335.8,
+      "y": 626.7,
+      "r": 61.6,
+      "kind": "keystone",
+      "spoke": "forge",
+      "glyph": "keystone",
+      "name": "Forgemaster's Seal",
+      "cost": 8000,
+      "prerequisite": "atlas_forge_quality_affix_six"
+    },
+    "sigil_combat_1": {
+      "x": 1128.1,
+      "y": 1142.7,
+      "r": 29.1,
+      "kind": "ring1_bedrock",
+      "spoke": "bedrock",
+      "glyph": "bedrock",
+      "name": "Veteran's Edge",
+      "cost": 3,
+      "prerequisite": null
+    },
+    "sigil_combat_2": {
+      "x": 1130.5,
+      "y": 1166.6,
+      "r": 29.1,
+      "kind": "ring1_bedrock",
+      "spoke": "bedrock",
+      "glyph": "bedrock",
+      "name": "Battle Hardened",
+      "cost": 8,
+      "prerequisite": "sigil_combat_1"
+    },
+    "sigil_combat_3": {
+      "x": 1129.7,
+      "y": 1191.5,
+      "r": 29.1,
+      "kind": "ring1_bedrock",
+      "spoke": "bedrock",
+      "glyph": "bedrock",
+      "name": "Iron Bastion",
+      "cost": 15,
+      "prerequisite": "sigil_combat_2"
+    },
+    "sigil_combat_4": {
+      "x": 1125.6,
+      "y": 1217.2,
+      "r": 29.1,
+      "kind": "ring1_bedrock",
+      "spoke": "bedrock",
+      "glyph": "bedrock",
+      "name": "Apex Predator",
+      "cost": 25,
+      "prerequisite": "sigil_combat_3"
+    },
+    "sigil_combat_5": {
+      "x": 1118.1,
+      "y": 1243,
+      "r": 29.1,
+      "kind": "ring1_bedrock",
+      "spoke": "bedrock",
+      "glyph": "bedrock",
+      "name": "Warlord's Resolve",
+      "cost": 40,
+      "prerequisite": "sigil_combat_4"
+    },
+    "sigil_combat_6": {
+      "x": 1107.1,
+      "y": 1268.8,
+      "r": 29.1,
+      "kind": "ring1_bedrock",
+      "spoke": "bedrock",
+      "glyph": "bedrock",
+      "name": "Undying Conqueror",
+      "cost": 60,
+      "prerequisite": "sigil_combat_5"
+    },
+    "sigil_fortune_1": {
+      "x": 1080.6,
+      "y": 876.7,
+      "r": 29.1,
+      "kind": "ring1_bedrock",
+      "spoke": "bedrock",
+      "glyph": "bedrock",
+      "name": "Fortune's Favor",
+      "cost": 3,
+      "prerequisite": null
+    },
+    "sigil_fortune_2": {
+      "x": 1100.6,
+      "y": 863.4,
+      "r": 29.1,
+      "kind": "ring1_bedrock",
+      "spoke": "bedrock",
+      "glyph": "bedrock",
+      "name": "Golden Touch",
+      "cost": 8,
+      "prerequisite": "sigil_fortune_1"
+    },
+    "sigil_fortune_3": {
+      "x": 1123.1,
+      "y": 852.4,
+      "r": 29.1,
+      "kind": "ring1_bedrock",
+      "spoke": "bedrock",
+      "glyph": "bedrock",
+      "name": "Dragon's Hoard",
+      "cost": 15,
+      "prerequisite": "sigil_fortune_2"
+    },
+    "sigil_fortune_4": {
+      "x": 1147.6,
+      "y": 844.1,
+      "r": 29.1,
+      "kind": "ring1_bedrock",
+      "spoke": "bedrock",
+      "glyph": "bedrock",
+      "name": "Gilded Throne",
+      "cost": 40,
+      "prerequisite": "sigil_fortune_3"
+    },
+    "sigil_fortune_5": {
+      "x": 1174,
+      "y": 838.7,
+      "r": 29.1,
+      "kind": "ring1_bedrock",
+      "spoke": "bedrock",
+      "glyph": "bedrock",
+      "name": "Merchant King",
+      "cost": 60,
+      "prerequisite": "sigil_fortune_4"
+    },
+    "sigil_exploration_1": {
+      "x": 868.1,
+      "y": 1048.7,
+      "r": 29.1,
+      "kind": "ring1_bedrock",
+      "spoke": "bedrock",
+      "glyph": "bedrock",
+      "name": "Pathfinder",
+      "cost": 3,
+      "prerequisite": null
+    },
+    "sigil_exploration_2": {
+      "x": 846.6,
+      "y": 1038,
+      "r": 29.1,
+      "kind": "ring1_bedrock",
+      "spoke": "bedrock",
+      "glyph": "bedrock",
+      "name": "Wayfarer",
+      "cost": 8,
+      "prerequisite": "sigil_exploration_1"
+    },
+    "sigil_exploration_3": {
+      "x": 825.9,
+      "y": 1024,
+      "r": 29.1,
+      "kind": "ring1_bedrock",
+      "spoke": "bedrock",
+      "glyph": "bedrock",
+      "name": "Trailblazer",
+      "cost": 15,
+      "prerequisite": "sigil_exploration_2"
+    },
+    "sigil_exploration_4": {
+      "x": 806.4,
+      "y": 1006.9,
+      "r": 29.1,
+      "kind": "ring1_bedrock",
+      "spoke": "bedrock",
+      "glyph": "bedrock",
+      "name": "Relentless Rover",
+      "cost": 40,
+      "prerequisite": "sigil_exploration_3"
+    },
+    "sigil_exploration_5": {
+      "x": 788.5,
+      "y": 986.7,
+      "r": 29.1,
+      "kind": "ring1_bedrock",
+      "spoke": "bedrock",
+      "glyph": "bedrock",
+      "name": "Horizon Breaker",
+      "cost": 60,
+      "prerequisite": "sigil_exploration_4"
+    }
+  },
+  "edges": [
+    [
+      "atlas_wrath_2_a",
+      "atlas_wrath_2_b",
+      null
+    ],
+    [
+      "atlas_wrath_2_a",
+      "atlas_wrath_2_c",
+      null
+    ],
+    [
+      "atlas_wrath_2_b",
+      "atlas_wrath_2_d",
+      null
+    ],
+    [
+      "atlas_wrath_2_c",
+      "atlas_wrath_3_a",
+      null
+    ],
+    [
+      "atlas_wrath_3_a",
+      "atlas_wrath_3_keystone",
+      null
+    ],
+    [
+      "atlas_greed_2_a",
+      "atlas_greed_2_b",
+      null
+    ],
+    [
+      "atlas_greed_2_a",
+      "atlas_greed_2_c",
+      null
+    ],
+    [
+      "atlas_greed_2_b",
+      "atlas_greed_3_a",
+      null
+    ],
+    [
+      "atlas_greed_3_a",
+      "atlas_greed_3_keystone",
+      null
+    ],
+    [
+      "atlas_lore_2_a",
+      "atlas_lore_2_b",
+      null
+    ],
+    [
+      "atlas_lore_2_a",
+      "atlas_lore_2_c",
+      null
+    ],
+    [
+      "atlas_lore_2_b",
+      "atlas_lore_3_keystone",
+      null
+    ],
+    [
+      "atlas_aegis_2_a",
+      "atlas_aegis_2_b",
+      null
+    ],
+    [
+      "atlas_aegis_2_b",
+      "atlas_aegis_2_c",
+      null
+    ],
+    [
+      "atlas_aegis_2_a",
+      "atlas_aegis_2_d",
+      null
+    ],
+    [
+      "atlas_aegis_2_c",
+      "atlas_aegis_3_a",
+      null
+    ],
+    [
+      "atlas_aegis_3_a",
+      "atlas_aegis_3_keystone",
+      null
+    ],
+    [
+      "atlas_abyss_2_reward",
+      "atlas_abyss_2_pylon",
+      null
+    ],
+    [
+      "atlas_abyss_2_reward",
+      "atlas_abyss_2_gate",
+      null
+    ],
+    [
+      "atlas_abyss_2_gate",
+      "atlas_abyss_3_keystone",
+      null
+    ],
+    [
+      "atlas_forge_2_orb_yield",
+      "atlas_forge_quality_affix_six",
+      null
+    ],
+    [
+      "atlas_forge_2_orb_yield",
+      "atlas_forge_2_pylon",
+      null
+    ],
+    [
+      "atlas_forge_quality_affix_six",
+      "atlas_forge_3_keystone",
+      null
+    ],
+    [
+      "sigil_combat_1",
+      "sigil_combat_2",
+      null
+    ],
+    [
+      "sigil_combat_2",
+      "sigil_combat_3",
+      null
+    ],
+    [
+      "sigil_combat_3",
+      "sigil_combat_4",
+      null
+    ],
+    [
+      "sigil_combat_4",
+      "sigil_combat_5",
+      null
+    ],
+    [
+      "sigil_combat_5",
+      "sigil_combat_6",
+      null
+    ],
+    [
+      "sigil_fortune_1",
+      "sigil_fortune_2",
+      null
+    ],
+    [
+      "sigil_fortune_2",
+      "sigil_fortune_3",
+      null
+    ],
+    [
+      "sigil_fortune_3",
+      "sigil_fortune_4",
+      null
+    ],
+    [
+      "sigil_fortune_4",
+      "sigil_fortune_5",
+      null
+    ],
+    [
+      "sigil_exploration_1",
+      "sigil_exploration_2",
+      null
+    ],
+    [
+      "sigil_exploration_2",
+      "sigil_exploration_3",
+      null
+    ],
+    [
+      "sigil_exploration_3",
+      "sigil_exploration_4",
+      null
+    ],
+    [
+      "sigil_exploration_4",
+      "sigil_exploration_5",
+      null
+    ]
+  ]
+}

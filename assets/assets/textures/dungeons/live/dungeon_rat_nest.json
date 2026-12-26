@@ -1,0 +1,90 @@
+{
+ "focus": [
+  0.47,
+  0.55
+ ],
+ "light_color": [
+  1.0,
+  0.62,
+  0.3
+ ],
+ "fog_color": [
+  0.45,
+  0.52,
+  0.62
+ ],
+ "fog_drift": [
+  3,
+  0
+ ],
+ "regions": {
+  "fog": [
+   [
+    0.34,
+    0.42,
+    0.62,
+    0.78,
+    0.4
+   ]
+  ],
+  "water": [
+   [
+    0,
+    0.8,
+    1,
+    1,
+    1.0
+   ]
+  ],
+  "light": [
+   [
+    0.62,
+    0.48,
+    0.8,
+    0.62,
+    1.0
+   ],
+   [
+    0.6,
+    0.8,
+    0.82,
+    1.0,
+    0.6
+   ]
+  ],
+  "motes": [
+   [
+    0.1,
+    0.3,
+    0.9,
+    0.85,
+    1.0
+   ]
+  ]
+ },
+ "mask": "res://assets/textures/dungeons/live/dungeon_rat_nest_fx.png",
+ "fires": [
+  [
+   615,
+   847,
+   56,
+   90
+  ]
+ ],
+ "flame_sheet": "res://assets/textures/dungeons/live/dungeon_rat_nest_flame.png",
+ "motes": {
+  "color": [
+   0.55,
+   0.45,
+   0.3
+  ],
+  "drift": [
+   2,
+   4
+  ],
+  "density": 0.15
+ },
+ "fire_depths": [
+  0.588
+ ]
+}
