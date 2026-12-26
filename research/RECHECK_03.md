@@ -75,3 +75,20 @@ Therefore, as currently recovered, `room_type_weights` does not influence room-t
 | Whether the unused weight field is a live balance/config defect | NOT YET DETERMINED |
 
 Next: compare actual dungeon template JSON values with the generator, inspect callers of room-type and key payload fields, and trace AtlasTowerRun's segmented-map path separately from ordinary dungeons.
+
+
+## 7. Cross-check against the actual dungeon data
+
+The recovered `assets/ci/content_snapshot.json` parses successfully and contains 22 dungeon definitions. All 22 include a `meta_map_template.room_type_weights` object with the same early/mid/pre-boss probability tables. The decompiled source tree contains no call to `_sample_room_type` and no other reader of those weights outside the unused local assignment/helper. `RunController.start_run` passes the dungeon definition directly into `MetaMapGenerator.generate`, then stores the returned graph; no subsequent room-type-weight application appears in that start path.
+
+This strengthens the conclusion: the shipped content data contains nontrivial room probabilities, but the currently recovered runtime generator does not use them. The generator instead applies its quota placement rules. The likely explanation is stale or unfinished balancing code, but the original developer intent cannot be proven from static source alone.
+
+## 8. Pre-boss single-node edge case to verify
+
+The order in `generate()` is:
+1. `_enforce_pre_boss_constraints(...)`;
+2. `_assign_key_and_treasure_nodes(...)`.
+
+If the pre-boss layer has exactly one node, step 1 assigns that node `fountain` and returns. But for ordinary dungeon tiers 1+, `_key_treasure_budget` requests at least one pair, and `_assign_key_and_treasure_nodes` initially includes the pre-boss depth in `treasure_depths`. With a one-node pre-boss layer, the only node is then reassigned to `treasure`. Thus the single-node branch's fountain guarantee can be overwritten by the later key/treasure assignment.
+
+This is a real ordering interaction in the source, but whether it occurs in practical seeds depends on whether the graph generator can produce a one-node pre-boss layer with the shipped path/width settings. It is recorded as **POTENTIAL EDGE-CASE BUG — seed reproduction required**, not as a confirmed gameplay bug.
