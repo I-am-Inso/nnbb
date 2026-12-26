@@ -419,3 +419,21 @@ The directory name assets/ci is misleading for the main content file: ContentSer
 
 ### Важная коррекция
 DungeonFloorGenerator.pass_4_room_templates is currently an empty binding stub in recovered code. Actual template ID selection is in MetaMapGenerator._pick_template_id and room assembly in RunController.
+
+
+## Talent tree and built-in combat automation (2026-12-27)
+
+Подробности: [RECHECK_17.md](RECHECK_17.md).
+
+| Subsystem | Status | Findings / next step |
+|---|---|---|
+| Global talent tree | PARTIAL | 744 nodes, four class roots, world-map planner previews passive stats/keystones/point cost/PI delta. Map all node prerequisites. |
+| Talent unlock/refund | DONE (core rules) | Adjacency/requires/cross_path, travel stat choice, point currencies; regret_refund_v3 uses articulation graph to protect connectivity. |
+| Skill progression | PARTIAL | 3 active slots, skill points from clears/prestige, rank costs and subclass mastery. Trace full subclass flow. |
+| AUTO SKILLS | DONE (core path) | Player-facing combat toggle auto-casts eligible active skills based on cooldown/resource/effect/health/summon rules. |
+| AUTO FULL consumables | SUSPECTED MISMATCH | Mode writes HP threshold, but consumable attempt returns unless internal agent turbo; no ordinary setter caller found. Static finding only. |
+| Auto escape | QA PATH / NOT PLAYER UI | Config key exists; separate setter found only in QATestHarness, not ordinary gameplay UI. |
+| Build observer | HIGH VALUE | Skill tree snapshot already exposes nodes, levels, active loadout, automation state, points and refund eligibility. |
+
+### Важная оговорка
+Не предполагать, что AUTO FULL реально использует расходники. По статическому call graph эта ветка gated behind agent turbo; device verification is intentionally out of scope.
