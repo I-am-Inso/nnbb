@@ -330,3 +330,20 @@
 
 ### Важная коррекция
 ItemScorer не подтверждает наличие автоматического экипирования по score: единственный найденный внешний вызов score_fast — проверка higher gear для achievement evidence. Не строить auto-equip выводы на этом файле без отдельного caller trace.
+
+
+## Save/load, cloud, daily rewards and progression (2026-12-27)
+
+Подробности: [RECHECK_12.md](RECHECK_12.md).
+
+| Подсистема | Статус | Вывод / следующий шаг |
+|---|---|---|
+| SaveLoadService | PARTIAL | 10 slots, up to 3 backups, save v33, account v32, migration chain, HMAC integrity seal, staged writes, async stale-read guards. Разобрать account/stash transactions. |
+| CloudCharacterSaveService | PARTIAL | Background sync, owner/account context, retry/backoff, dirty slots, tombstones, conflict resolution. Server semantics не исследованы. |
+| CharacterTransferService | PARTIAL | Отдельный manual backup/restore flow с revision checks, preview/confirm, shared-bank settlement and import history. |
+| DailyRewardService | DONE (core flow) | 30-day streak, timezone-aware clock, monotonic clock checkpoint, anti-rollback, DST-aware minimum interval, transactional claim. Сверить reward JSON/UI. |
+| PrestigeService | PARTIAL | Общая progression/economy для Atlas/descent, sigils, forge, enemy power and rewards; tower pieces already covered in RECHECK_04..06. |
+| TalentMechanics | PARTIAL | Runtime status/effect engine actively used by CombatSimulator; status_snapshot can expose stacks and expiry. Связать с UI/logs. |
+
+### Важное для архитектуры будущего наблюдателя
+Не смешивать run/profile/account/calendar/cloud/transfer/progression/combat-runtime state. Они имеют разные источники истины и разные жизненные циклы.
