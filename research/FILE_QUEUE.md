@@ -243,3 +243,14 @@
 - can_escape_dungeon не блокирует retreat из-за pending statue/pick/blacksmith как таковых; но видимость/доступность кнопки поверх каждого modal отдельно не подтверждена.
 - Settlement: dust начисляется даже при defeat; orb cache не выдаётся при defeat. Generic defeat теряет run inventory, escape следует пути сохранения допустимых loot/XP.
 - Нужна проверка старых сохранений в pending UI состояниях на отсутствие дублирования наград/потери pending actions.
+
+
+### Обычный descent — ручной retreat, авто-retreat и terminal settlement (2026-12-27)
+
+Подробности: [RECHECK_06.md](RECHECK_06.md).
+
+- Ручной retreat: доступен в RUNNING/AWAITING_STAIRS, без боя сразу; в незавершённом бою — только после 180 секунд (или значения из economy).
+- Auto-retreat — отдельный выключенный по умолчанию механизм. Проверяется после победы в бою: слой >=2, HP ниже заданного порога (default 40%), прогноз PI героя / медианного PI врагов следующего слоя <1.5.
+- Флаг auto-retreat по восстановленному GDScript включается через QA/automation setter; обычного игрового вызова не найдено.
+- Terminal settlement защищён от повторного применения по run_id/status. Для prepared runs save failure откатывает профиль и загружает прежнее состояние забега.
+- Отмечен вопрос: fallback prediction ratio=1.0 при недоступных данных может вызвать auto-retreat при низком HP, если механизм включён. Намерение неизвестно.
