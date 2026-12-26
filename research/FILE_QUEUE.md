@@ -517,3 +517,15 @@ Preview is recomputed at commit; exact instance IDs, locked-item confirmation, s
 - 49 summon affixes are merged into ordinary affix pools; not a separate disconnected loot system.
 - Retinue slots are shared and allocation is order-dependent.
 - Allies do not intercept basic enemy attacks during boss pressure stage.
+
+
+---
+
+## RECHECK_21 — runtime talent graph (2026-12-27)
+
+| Приоритет | Материал | Статус | Следующий шаг |
+|---|---|---|---|
+| P0 | Effective talent graph | DONE | 759 nodes with summons enabled; merge, anchors, entry_origin and runtime consumers documented in RECHECK_21. |
+| P0 | Unlock / stat projection / refund / reset | DONE | Runtime paths verified; point payment and articulation behavior documented. |
+| P1 | 81 talent_effects + 148 passive stat keys | PARTIAL | Full effect consumer map during item/affix pass; include summon stat keys. |
+| P0 | 705 items + 5,389 affixes | NEXT | Trace item base → pool → tier/weight/range → stat projection → equipment consumers → crafting/salvage. |
