@@ -94,3 +94,39 @@
 На момент последней проверки в доступной истории нет подтверждения, что исходники GDScript из `.gdc` уже были получены. Файлы `.gdc` из GitHub не читаются как UTF-8 исходники. Это бинарные данные; случайные печатные последовательности внутри бинарного содержимого не являются декомпиляцией.
 
 Предложенный инструмент: [GDRETools/gdsdecomp](https://github.com/GDRETools/gdsdecomp). Следующий этап — восстановить проект/декомпилировать отдельные GDC и сохранить результаты отдельно от оригинальных файлов.
+
+## 8. Уточнение формата GDC по бинарным заголовкам
+
+### Подтверждено
+
+Проверены первые байты нескольких ключевых файлов `.gdc` (включая `DungeonFloorView.gdc`, `DungeonMinimap.gdc`, `Visibility.gdc`, `RoomBlueprints.gdc`, `AlgorithmRoomsAndMazes.gdc`, `ChestPresentation.gdc`, `TreasureDoorPresentation.gdc`). У всех просмотренных файлов начало имеет структуру:
+
+- ASCII-сигнатура `GDSC`;
+- байт версии/формата (в просмотренных файлах — `0x65`);
+- 4-байтовое поле размера;
+- сигнатура Zstandard frame `28 B5 2F FD`.
+
+Это подтверждает, что файлы упакованы в бинарный контейнер с Zstandard-сжатием. Это не читаемый исходник, но и оснований объявлять содержимое зашифрованным пока нет. Для восстановления нужен корректный парсер GDSC/Godot bytecode, а не простое открытие файла как текста.
+
+### Подтверждение исходных путей скриптов
+
+Файлы `.gd.remap` связывают имена исходных скриптов с соответствующими скомпилированными файлами, например:
+
+- `assets/scenes/DungeonFloorView.gd.remap` → `res://scenes/DungeonFloorView.gdc`;
+- `assets/scenes/DungeonMinimap.gd.remap` → `res://scenes/DungeonMinimap.gdc`;
+- `assets/scenes/ChestPresentation.gd.remap` → `res://scenes/ChestPresentation.gdc`;
+- `assets/scenes/TreasureDoorPresentation.gd.remap` → `res://scenes/TreasureDoorPresentation.gdc`.
+
+## 9. Текстуры дверей и сундуков
+
+Найдены исходные логические пути текстур и их Godot import metadata:
+
+- `assets/assets/textures/props/door_closed.png.import`;
+- `assets/assets/textures/props/door_locked.png.import`;
+- `assets/assets/textures/props/door_open.png.import`;
+- `assets/assets/textures/props/chest_closed.png.import`;
+- `assets/assets/textures/props/chest_opened.png.import`.
+
+Import-файлы указывают на импортированные ресурсы в `assets/.godot/imported/*.ctex`. Для нескольких дверных состояний также найдены отдельные dungeon-specific варианты: `door_closed`, `door_locked`, `door_open` внутри `assets/assets/textures/props/dungeon_<id>/`. Это подтверждает, что визуальные варианты дверей могут отличаться по подземельям.
+
+В дереве проверены соответствующие пути PNG: в текущем снимке репозитория видны `.import`-метаданные и сгенерированные `.ctex`, но не сами исходные PNG по этим путям. Для просмотра изображений потребуется извлечь/конвертировать импортированные CTEX или восстановить оригинальные ассеты из исходного пакета.
