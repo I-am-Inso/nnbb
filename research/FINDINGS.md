@@ -176,3 +176,35 @@ assets/.godot/exported/133200997/export-d3fb65d1e958d3fc2ccd329a3eabfa9d-ChestPr
 Import metadata для дверей задаёт тип CompressedTexture2D и платформенный путь path.etc2 в res://.godot/imported/*.etc2.ctex; метаданные перечисляют форматы s3tc_bptc и etc2_astc, а для дверей включён vram_texture=true. Вариант UI-сундука использует отдельный путь в res://.godot/imported/ и vram_texture=false.
 
 В дереве обнаружены три базовых варианта двери (closed/locked/open) и тематические варианты для 22 каталогов подземелий. Наличие .import подтверждает импортные ресурсы, но не гарантирует, что исходный PNG включён в текущий Git-экспорт. Для бота это пока каталог ассетов для будущей конвертации, а не готовые шаблоны распознавания.
+
+## 15. Точная версия GDSC и размеры распакованного потока
+
+На пяти ключевых файлах прочитан 12-байтовый заголовок. Все пять имеют сигнатуру GDSC, uint32 little-endian version=101, uint32 little-endian uncompressed_size и Zstandard frame с magic bytes 28 B5 2F FD по смещению 12.
+
+| Файл | Размер на диске | Версия | Размер после Zstd |
+|---|---:|---:|---:|
+| assets/scenes/DungeonMinimap.gdc | 9 864 B | 101 | 33 792 B |
+| assets/scenes/DungeonFloorView.gdc | 245 255 B | 101 | 797 236 B |
+| assets/scenes/DungeonFloorGenerator.gdc | 47 840 B | 101 | 181 180 B |
+| assets/scenes/DungeonFloorGenerator/Visibility.gdc | 3 011 B | 101 | 11 368 B |
+| assets/scenes/ChestPresentation.gdc | 22 873 B | 101 | 76 380 B |
+
+Сверка с таблицей версий GDRETools подтверждает, что GDSC tokenizer version 101 используется Godot 4.5. В таблице GDRETools версия 100 появляется в Godot 4.3, а 101 вводится в июне 2025 года и относится к ветке 4.5. Поэтому для декомпиляции выбран bytecode selector 4.5.0. Источник: GDRETools BYTECODE_HISTORY.md.
+
+Важное уточнение терминологии: GDSC v101 — сериализованный токенизированный поток GDScript, а не исполняемый VM bytecode. Внутри находятся таблицы идентификаторов/констант, карта строк/колонок и поток токенов. Поэтому исходный код можно реконструировать из токенов; комментарии и исходное форматирование не восстанавливаются полностью.
+
+## 16. Автоматизация декомпиляции в GitHub Actions
+
+Добавлен workflow:
+
+.github/workflows/research-decompile.yml
+
+Он:
+1. Загружает официальный Linux ZIP GDRETools v2.7.4.
+2. Запускает декомпиляцию 11 приоритетных скриптов с --bytecode=4.5.0.
+3. Сохраняет восстановленные .gd и журнал в artifact nnbb-priority-gdscript-recovery на 14 дней.
+4. Не меняет оригинальные GDC и не коммитит декомпилированный код в репозиторий автоматически.
+
+Первый запуск создан автоматически при добавлении workflow: run ID 51993498166. На момент записи статус был queued; результат ещё не проверен. Ссылка: https://github.com/I-am-Inso/nnbb/actions/runs/51993498166.
+
+Использование официального GDRETools CLI подтверждено README: --decompile, --bytecode=<COMMIT_OR_VERSION>, --output. Официальный релиз v2.7.4 предоставляет Linux ZIP. Источники: https://github.com/GDRETools/gdsdecomp и https://github.com/GDRETools/gdsdecomp/releases/tag/v2.7.4.
