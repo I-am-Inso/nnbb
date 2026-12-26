@@ -142,3 +142,37 @@ Import-файлы указывают на импортированные рес�
 ## 11. Новая рекомендация по восстановлению
 
 Для полного восстановления предпочтителен режим **Recover project** в GDRETools, а не только Extract. Документация проекта указывает, что полный recovery декомпилирует GDScript, восстанавливает проектный файл и конвертирует импортированные ресурсы в исходные форматы. В GUI это пункт `RE Tools → Recover project...`; в CLI — `gdre_tools --headless --recover=<APK|PCK|EXTRACTED_DIR>`. Для отдельной декомпиляции GDC CLI требует также указать версию bytecode через `--bytecode`. Источник: [GDRETools README](https://github.com/GDRETools/gdsdecomp).
+
+## 12. Дополнительный разбор ChestPresentation
+
+### Подтверждено
+
+В дереве найден экспортированный бинарный файл сцены презентации сундука:
+
+assets/.godot/exported/133200997/export-d3fb65d1e958d3fc2ccd329a3eabfa9d-ChestPresentation.scn
+
+Его размер — 5 339 байт. Заголовок начинается с RSRC, далее в строковых данных присутствуют PackedScene, Script, res://scenes/ChestPresentation.gd, Texture2D и ссылки на ресурсы:
+
+- res://assets/ui/chest_presentation/chest_stage_v2.png;
+- res://assets/ui/chest_presentation/chest_closed.png;
+- res://assets/ui/chest_presentation/chest_opened.png.
+
+Извлечённые имена нод сцены включают CanvasLayer, Surface, Scrim, Card, Stage, TitleRule, ContactShadow, Title, Artwork, Glow, Shockwave, Closed, Opened, InteriorLight, Rays, Shards, Motes, RewardScroll, Rows, Stored, Action. Также встречаются CPUParticles2D, TextureRect, Label, Button, ScrollContainer и VBoxContainer.
+
+### Интерпретация с ограничением
+
+Это сцена экранной презентации/открытия сундука с наградой, а не доказательство сцены сундука, размещённого в комнате. В её дереве есть закрытая/открытая иллюстрации и блоки наград/действия. Не использовать её напрямую как эталон распознавания сундука на игровом поле.
+
+Бинарная сцена не декодирована полностью: извлечены только печатные строковые данные. Полную иерархию свойств/связей нужно получить через GDRETools resource conversion или Godot editor.
+
+## 13. Уточнение по сценам мини-карты и этажа
+
+В рекурсивном дереве репозитория найдены DungeonFloorView.gdc, DungeonMinimap.gdc и их .gd.remap, но не найдены соответствующие DungeonFloorView.tscn.remap, DungeonMinimap.tscn.remap или отдельные экспортированные .scn сцены с такими именами. Поэтому сейчас подтверждено наличие скриптов, но не отдельной сцены мини-карты в доступном дереве. Возможно, узлы создаются/подключаются из другой сцены или кодом; это пока гипотеза.
+
+Файл ChestPresentation.tscn.remap ссылается на экспортированную бинарную сцену выше. Remap подтверждает связь исходного имени сцены и экспортированного ресурса.
+
+## 14. Уточнение по текстурам дверей
+
+Import metadata для дверей задаёт тип CompressedTexture2D и платформенный путь path.etc2 в res://.godot/imported/*.etc2.ctex; метаданные перечисляют форматы s3tc_bptc и etc2_astc, а для дверей включён vram_texture=true. Вариант UI-сундука использует отдельный путь в res://.godot/imported/ и vram_texture=false.
+
+В дереве обнаружены три базовых варианта двери (closed/locked/open) и тематические варианты для 22 каталогов подземелий. Наличие .import подтверждает импортные ресурсы, но не гарантирует, что исходный PNG включён в текущий Git-экспорт. Для бота это пока каталог ассетов для будущей конвертации, а не готовые шаблоны распознавания.
