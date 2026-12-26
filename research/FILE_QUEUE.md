@@ -402,3 +402,20 @@ Trap Lab — отдельная реальная puzzle activity с непрер
 
 ### Важная коррекция
 The directory name assets/ci is misleading for the main content file: ContentService explicitly loads content_snapshot.json and room_templates.json at runtime.
+
+
+## Room templates, dungeon bands and enemy skill graph (2026-12-27)
+
+Подробности: [RECHECK_16.md](RECHECK_16.md).
+
+| Data group | Status | Findings / next step |
+|---|---|---|
+| Room templates | DONE (core path) | 8 runtime templates; layout/legend define geometry and props; MetaMapGenerator picks ID, RunController builds room tiles. Blacksmith template is optional. |
+| Dungeon catalog | PARTIAL | 22 dungeons, tiers 1–8, 8–22 layers, floor-specific enemy bands, chest rates 0.20–0.42. Audit all progression/special room constraints. |
+| Enemy ability graph | DONE (reference matching) | All 159 enemies have abilities; 203 unique ability IDs all resolve to skill definitions. |
+| Enemy behavior_tags | DATA ONLY / consumer not found | Metadata includes aggressive/ranged_harass/support_caster etc.; no GDScript reader found. |
+| Enemy skill execution | PARTIAL | CombatSimulator checks status, cooldown, resource, telegraph and interruption; trace all boss rotations and exact skill effects. |
+| Hero skill catalog | PARTIAL | 384 skills across direct/AoE/buff/debuff/passive/heal/summon; map to UI loadouts and actual runtime use. |
+
+### Важная коррекция
+DungeonFloorGenerator.pass_4_room_templates is currently an empty binding stub in recovered code. Actual template ID selection is in MetaMapGenerator._pick_template_id and room assembly in RunController.
