@@ -230,3 +230,17 @@ RECHECK_03 отсутствует в текущем индексе; не при�
 - UI отображает retinue place pips, standing ally count и блокирует summon/command при отсутствии места/цели.
 
 Следующий этап скорректирован: полный аудит объединённого 759-node talent graph (prerequisites, unlock/refund, effect consumers, summon synergies), затем 705 items + 5,389 affixes. Сохранить read-only ограничения: не собирать APK, не менять Android-бота, не проводить телефонные тесты, не сливать PR #2.
+
+
+## 10. RECHECK_21 — полный runtime talent graph (2026-12-27)
+
+Отчёт: `RECHECK_21.md`.
+
+- Подтверждён эффективный размер дерева при включённых summons: 759 nodes (744 base + 15 appended).
+- Все IDs уникальны; adjacency references разрешаются; ContentService добавляет обратные рёбра к четырём base anchors. С учётом четырёх class `entry_origin` связей runtime graph целиком связен.
+- 16 `entry_origin` (по 4 на класс); текущий snapshot не использует `requires` и `cross_path`, хотя runtime код их поддерживает.
+- Runtime lookup, unlock, stat projection, keystone collection, refund Tarjan и full reset используют merged tree.
+- Важная деталь unlock payment: если unspent_talent_points >= cost, платятся они; если их 0, разрешены skill_points; частичный остаток меньше cost не дополняется skill_points.
+- Summon Necromantic Aegis node попадает в стандартный keystone collector; 14 других summon nodes используют обычный passive stat projection.
+
+Следующий этап: 705 items + 5,389 affixes — полная цепочка base item → slot/type → affix pool → tier/weight/range → stat projection → equipment consumer → craft/salvage.
