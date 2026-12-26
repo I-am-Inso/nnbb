@@ -58,3 +58,8 @@
 - Прочитать все 80 shaders и 72 JSON; для JSON установить, кто их загружает в runtime.
 - Сопоставить импортированные ресурсы с их владельцами и назначением.
 - В конце сделать матрицу покрытия: файл → подсистема → проверенные зависимости → статус анализа.
+
+
+## Дополнение после проверки ContentService (2026-12-27)
+
+Важная поправка к трактовке JSON: несмотря на каталог assets/ci, ContentService.SNAPSHOT_PATH указывает на res://ci/content_snapshot.json и загружает его в runtime. Также runtime отдельно загружает res://ci/room_templates.json и res://data/cosmetics.json. Поэтому content_snapshot и room_templates нельзя классифицировать как CI-only artifacts. См. [RECHECK_15.md](RECHECK_15.md) для полного аудита 72 JSON.
