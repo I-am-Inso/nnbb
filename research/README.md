@@ -60,3 +60,5 @@
 - [RECHECK_13.md](RECHECK_13.md) — event choices and chains, Trap Lab real-time puzzle, fountain commit, lore tablets and room props.
 
 - [RECHECK_14.md](RECHECK_14.md) — account/League Market, pets and passive bonuses, retinue summons, enemy possession and seasonal service status.
+
+- [RECHECK_15.md](RECHECK_15.md) — runtime ContentService snapshot, counts of gameplay data, 66 TrapLab layouts, Tetris/seasonal/challenge wiring status and all 72 JSON categories.
