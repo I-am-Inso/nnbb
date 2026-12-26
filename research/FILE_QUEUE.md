@@ -103,3 +103,19 @@
 Список в workflow: DungeonFloorView, DungeonMinimap, DungeonFloorGenerator, Visibility, AlgorithmRoomsAndMazes, RoomBlueprints, PostProcess, ChestPresentation, TreasureDoorPresentation, DungeonViewport, DungeonDepthPass.
 
 Решение по хранению: workflow пока публикует результат как временный Actions artifact на 14 дней и не коммитит декомпилированные скрипты в main. Это сохраняет оригинальные файлы нетронутыми и позволяет отдельно решить, где хранить восстановленный код.
+
+## Подтверждённые результаты по мини-карте
+
+| Материал | Статус | Вывод |
+|---|---|---|
+| DungeonFloorView.get_minimap_snapshot() | DONE | Возвращает структурированный RGBA8 snapshot с размером, identity, known rect, stairs и suppressed. |
+| Каналы RGBA | DONE | R=floor, G=wall, B=current sight, A=255 known / 110 sketch. |
+| Sketch rooms and exit stubs | DONE | Комната размечается после входа или при >= примерно 1/3 увиденных проходимых клеток; выходы распространяются до 3 клеток. |
+| Minimap tap snapping | DONE | Поиск ближайшего mapped floor в квадрате радиусом 2; фильтр принимает R>0.5,G<0.5 независимо от A/B. |
+| Door/chest/enemy markers | DONE | Получены точные условия отображения и кодировка normal/locked door. |
+| Visibility | DONE | Recursive shadowcasting по 8 октантам + BFS pruning по 4 сторонам. |
+| Tile click -> path handler | BLOCKED | Нужно декомпилировать RunController.gdc, RunLifecycleService.gdc и Main.gdc. Run 51993717358 выполняется. |
+
+### Важное для бота
+
+Неизвестные пиксели не являются допустимой целью. Sketched floor — отдельный класс с пониженной уверенностью; игра позволяет его выбрать, но это не равно фактически исследованному полу. Бот должен хранить как минимум четыре состояния: unknown, sketched_floor, known_floor, known_wall, а текущую видимость и двери/сундуки вести отдельными признаками.
