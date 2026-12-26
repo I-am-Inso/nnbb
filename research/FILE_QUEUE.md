@@ -142,3 +142,21 @@
 | RoomBlueprints.gd | PARTIAL | Наборы blueprint и методы floor/wall/validation обнаружены; полный каталог можно исследовать при необходимости. |
 | PostProcess.gd | PARTIAL | Найдены операции narrowing, dead-end pruning, orphan cleanup и pocket repair; пока достаточно для понимания назначения. |
 | research/GENERATION.md | CREATED | Зафиксированы pipeline, логика дверей, ключей и секретных ветвей. |
+
+
+---
+
+## Результаты перепроверки исходников (2026-12-26)
+
+- `DungeonDepthPass.gdc`: **RECLASSIFIED** — это визуальная геометрия depth walls/masonry, furnishing, debris и lighting occlusion, а не контроллер перехода между этажами. См. `RECHECK_01.md`.
+- `ChestPresentation.gdc`: **CONFIRMED PRESENTATION ONLY** — CanvasLayer с receipt/reward overlay; world chest logic находится в другом слое.
+- `TreasureDoorPresentation.gdc`: **CONFIRMED PRESENTATION ONLY** — receipt overlay, привязанный к комнате/клетке; door state/pathfinding этим файлом не подтверждается.
+- `DungeonViewport.gdc`: **CONFIRMED INPUT DISTINCTION** — отдельные `tile_clicked` и `tile_stationary_tapped`; анализировать подписчиков отдельно.
+- `Visibility.gdc`: **CONFIRMED CORE ALGORITHM** — recursive shadowcasting по 8 октантам; полный lifecycle exploration ещё проверяется.
+
+## Полная декомпиляция
+
+- Обнаружено 252 файла `.gdc` в assets tree.
+- Подготовлен полный инвентарь: `GDC_INVENTORY.md`.
+- Подготовлен workflow для пакетной декомпиляции всех GDC, включая `assets/scripts`, `assets/scenes`, `assets/config` и addons.
+- Следующий этап — восстановить весь массив скриптов и затем анализировать его группами, а не останавливаться на первых 14.
