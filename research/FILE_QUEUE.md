@@ -382,3 +382,23 @@ Trap Lab — отдельная реальная puzzle activity с непрер
 
 ### Важная поправка
 Пассивные pet bonuses агрегируются по всем unlocked pets, а не только по выбранному внешнему виду. В online League run источник бонусов другой — server-supplied pet_rewards.
+
+
+## Runtime content snapshot and 72 JSON audit (2026-12-27)
+
+Подробности: [RECHECK_15.md](RECHECK_15.md).
+
+| Data group | Status | Findings / next step |
+|---|---|---|
+| ContentService snapshot | DONE (runtime loading) | res://ci/content_snapshot.json is loaded by ContentService at runtime; 22 dungeons, 159 enemies, 705 items, 5,389 affixes, 384 skills, 96 events, etc. |
+| Room templates | PARTIAL | Separate runtime JSON at res://ci/room_templates.json; next: trace templates to MetaMapGenerator and room assembly. |
+| Trap layout pack | PARTIAL | 66 records, pack v1, generator v8; current generator and legacy fingerprint path are separate. |
+| Tetris minigame | CONTENT ONLY | Tetris config (10x20, 10 daily attempts, seven pieces) present, no GDScript controller or UI caller found. |
+| Seasonal events | DATA PRESENT / SERVICE UNWIRED | Four monthly events in snapshot; SeasonalEventService has no caller and ContentService lacks get_seasonal_events. |
+| Daily/weekly challenges | DATA + SERVICE / CALLER NOT FOUND | Pools 10/5; ChallengeService selects 3/2, but no GDScript caller found. |
+| Atlas/talent coordinates | PARTIAL | Coordinate/heading JSON are display graph data; compare to runtime tree and view logic. |
+| Visual metadata | CLASSIFIED | 10 hideout ambient, 4 class portrait animation, 22 dungeon live metadata, 23 decoration JSON; mostly presentation. |
+| Remaining gameplay data | TODO | Full consumers pass for dungeon/enemy/skill/item/affix/economy data. |
+
+### Важная коррекция
+The directory name assets/ci is misleading for the main content file: ContentService explicitly loads content_snapshot.json and room_templates.json at runtime.
