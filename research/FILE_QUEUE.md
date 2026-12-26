@@ -457,3 +457,18 @@ DungeonFloorGenerator.pass_4_room_templates is currently an empty binding stub i
 
 ### Важное для безопасной автоматизации
 Preview is recomputed at commit; exact instance IDs, locked-item confirmation, sealed status and death-loss warning must be checked before any future automated contract.
+
+
+## Точка остановки / следующий проход (2026-12-27)
+
+Полная сводка: [MASTER_RESEARCH_STATUS.md](MASTER_RESEARCH_STATUS.md).
+
+Последний завершённый тематический отчёт: RECHECK_18 — Atlas Tower Blacksmith. Следующая очередь:
+1. Все 384 skill definitions: эффекты, тип урона, cooldown, resource cost, telegraph, duration, target/status rules.
+2. Полная enemy → ability ID → skill запись (203 уникальные ссылки), таблица угроз по каждому врагу.
+3. BossEncounterRules: фазы, последовательности, телеграфы, прерывания, переходы.
+4. Реальные runtime consumers hero skills и summon auto_cast_rule.
+5. Затем 705 items + 5,389 affixes: schemas, generation, equip/stat calculations, rarity/rank, crafting/salvage.
+6. Затем полный TrapLab execution path и dungeon progression; после — 55 scenes, 80 shaders, remap/import/resource links.
+
+**Рабочие ограничения:** read-only; не собирать APK; не менять Android-бота; не тестировать на телефоне; PR #2 не сливать. Для каждого вывода маркировать CONFIRMED / PARTIAL / DATA ONLY / STATIC RISK / UNVERIFIED.
