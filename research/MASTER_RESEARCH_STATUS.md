@@ -244,3 +244,19 @@ RECHECK_03 отсутствует в текущем индексе; не при�
 - Summon Necromantic Aegis node попадает в стандартный keystone collector; 14 других summon nodes используют обычный passive stat projection.
 
 Следующий этап: 705 items + 5,389 affixes — полная цепочка base item → slot/type → affix pool → tier/weight/range → stat projection → equipment consumer → craft/salvage.
+
+
+## 11. RECHECK_22 — item/affix first pass (2026-12-27)
+
+Отчёт: `RECHECK_22.md`. Полные каталоги: `ITEM_CATALOG_705.md`, `AFFIX_CATALOG_RUNTIME_5480.md`.
+
+Ключевые уточнения:
+- 705 base items; 53 unique item definitions (52 enabled; 37 v3, 15 v2, 1 legacy base); 9 item sets; 16 item qualities.
+- 5,389 base affix definitions уже содержат 4,512 unique-affix definitions. 1,664 уникальных fixed-affix IDs из unique item definitions разрешаются без пропусков.
+- Runtime merge при включённых summons: +49 summon affixes +42 weapon outgoing-conversion affixes = **5,480 runtime affix definitions**. Проверено: 5,480 уникальных ID; все pool references разрешаются.
+- Weapon conversion overlay отдельно расширяет две существующие семьи (`phys_taken_elemental`, `phys_taken_magic`) на weapon item type и четыре weapon pools, не создавая новых definitions.
+- Rare roll: минимум 1 prefix + 1 suffix, guaranteed total 3, max 3 каждого side (при поддержке item/pool — до 6); common 0; uncommon guaranteed1, max1.
+- Unique drop conversion offline: базовый шанс 0.00036 × Atlas Tower unique loot factor × pet unique-find; online league conversion отключён.
+- ItemMath суммирует фактические `stat_bonuses`; отдельное `roll` поле не является дополнительным множителем статов.
+
+Следующий этап: полный stat consumer graph для 5,480 affix definitions, затем 53 unique item tuning mechanics и drop → inventory/auto-salvage path; после — craft/reforge/enhance/quality, Atlas scaling и item sets.
