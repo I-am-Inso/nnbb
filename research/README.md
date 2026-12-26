@@ -64,3 +64,5 @@
 - [RECHECK_15.md](RECHECK_15.md) — runtime ContentService snapshot, counts of gameplay data, 66 TrapLab layouts, Tetris/seasonal/challenge wiring status and all 72 JSON categories.
 
 - [RECHECK_16.md](RECHECK_16.md) — runtime room templates, floor-specific dungeon enemy pools, enemy ability-to-skill graph and telegraphed combat execution.
+
+- [RECHECK_17.md](RECHECK_17.md) — 744-node talent tree planner, graph-safe refunds, skill progression and player-facing AUTO SKILLS/AUTO FULL logic.
