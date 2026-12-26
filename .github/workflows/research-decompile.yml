@@ -2,6 +2,11 @@ name: Research - decompile all GDScript
 
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/research-decompile.yml"
+      - "assets/**/*.gdc"
+      - "assets/*.gdc"
   push:
     paths:
       - ".github/workflows/research-decompile.yml"
