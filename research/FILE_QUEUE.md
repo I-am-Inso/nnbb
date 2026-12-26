@@ -529,3 +529,18 @@ Preview is recomputed at commit; exact instance IDs, locked-item confirmation, s
 | P0 | Unlock / stat projection / refund / reset | DONE | Runtime paths verified; point payment and articulation behavior documented. |
 | P1 | 81 talent_effects + 148 passive stat keys | PARTIAL | Full effect consumer map during item/affix pass; include summon stat keys. |
 | P0 | 705 items + 5,389 affixes | NEXT | Trace item base → pool → tier/weight/range → stat projection → equipment consumers → crafting/salvage. |
+
+
+---
+
+## RECHECK_22 — items and affixes first pass (2026-12-27)
+
+| Приоритет | Материал | Статус | Следующий шаг |
+|---|---|---|---|
+| P0 | 705 base item catalog + 53 uniques | INVENTORY DONE | Full index in `ITEM_CATALOG_705.md`; next trace unique tuning and drop conversion. |
+| P0 | 5,389 base affixes + runtime overlays | INVENTORY DONE | Runtime catalog has 5,480 definitions with summons enabled; `AFFIX_CATALOG_RUNTIME_5480.md`. |
+| P0 | Affix candidate/roll pipeline | PARTIAL DONE | Pools, tier, side caps, weights, duplicate groups, roll ranges traced; map stat consumers next. |
+| P1 | 148 passive keys + 5,480 affix stat keys | TODO | Join stat key → ItemMath → RunController stats → combat consumer. |
+| P1 | Unique item tuning mechanics | TODO | 53 records, enabled/revision, unique_tuning and special consumer paths. |
+| P1 | Loot → unique conversion → inventory/auto-salvage | PARTIAL | Offline unique conversion chance and eligibility mapped; full path next. |
+| P2 | Craft/reforge/enhance/quality/item sets | TODO | Full action preconditions, costs, reroll odds, item locks and set bonuses. |
