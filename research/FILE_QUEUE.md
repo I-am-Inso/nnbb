@@ -437,3 +437,23 @@ DungeonFloorGenerator.pass_4_room_templates is currently an empty binding stub i
 
 ### Важная оговорка
 Не предполагать, что AUTO FULL реально использует расходники. По статическому call graph эта ветка gated behind agent turbo; device verification is intentionally out of scope.
+
+
+## Atlas Tower Blacksmith contracts (2026-12-27)
+
+Подробности: [RECHECK_18.md](RECHECK_18.md).
+
+| Subsystem | Status | Findings / next step |
+|---|---|---|
+| Blacksmith room | DONE (core flow) | Atlas Tower pending screen, 0.12/layer spawn, guaranteed layer 7, max 2/segment, one contract/visit. |
+| K1 Three Uniques | PARTIAL | 3 uniques above rank 8 → random host-dungeon unique at minimum input rank; online sealed. |
+| K2 Shared Affix | PARTIAL | 3 rares share family; promote selected base affix one rank, preserve relative value. |
+| K3 Isolate Affix | PARTIAL | 3 magic/rare same family + same rank → chosen item retains only that affix. |
+| K4 Clean Base | PARTIAL | 3 same base → clean common copy at max input rank. |
+| K5 Unique Reforge | PARTIAL | 1 unique + 2 rares same slot → reroll one variable value; online sealed. |
+| K6 Rank Reforge | PARTIAL | 3 same-slot non-unique → selected target gets one random unlocked affix rank change; online sealed. |
+| Blacksmith settlement | PARTIAL | Online K1/K5/K6 consume inputs and await server settlement; results lost on death per content. |
+| Salvage queue interaction | DONE (core dependency) | Auto-salvage queued items are eligible blacksmith inputs; execution consumes them from queue. |
+
+### Важное для безопасной автоматизации
+Preview is recomputed at commit; exact instance IDs, locked-item confirmation, sealed status and death-loss warning must be checked before any future automated contract.
