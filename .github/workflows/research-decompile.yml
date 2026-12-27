@@ -65,6 +65,7 @@ jobs:
             "assets/scenes/TreasureDoorPresentation.gdc"
             "assets/scenes/DungeonViewport.gdc"
             "assets/scenes/DungeonDepthPass.gdc"
+            "assets/scenes/SecretRoomConcealment.gdc"
             "assets/scenes/RunController.gdc"
             "assets/scenes/RunLifecycleService.gdc"
             "assets/scenes/Main.gdc"
