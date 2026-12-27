@@ -129,3 +129,38 @@ if not _architecture_known(tile):
 - [ ] Проверка на Android.
 
 До прохождения этих пунктов нельзя считать, что модифицированный APK собран или работает.
+
+
+## Повторное извлечение из Google Play — контрольная база (2026-12-27)
+
+Пользователь повторно установил игру из Google Play и извлёк установочные APK через ADB.
+
+- Package: `com.elsegate.nonamebelow`
+- Version name: `1.0.0`
+- Version code: `60`
+- minSdk: `24`
+- targetSdk: `36`
+- Получено 5 APK-компонентов: `base.apk`, `split_assetPackInstallTime.apk`, `split_config.arm64_v8a.apk`, `split_config.ru.apk`, `split_config.xxhdpi.apk`.
+- Папки `Android/obb/com.elsegate.nonamebelow` и `Android/data/com.elsegate.nonamebelow/files` пусты; `Android/media/com.elsegate.nonamebelow` отсутствует.
+- Распакованный install-time asset pack содержит 22 300 файлов суммарно около 1.52 GiB. Найдена структура Godot: `scenes`, `scripts`, `content`, `data`, `config`, `addons`; отдельный файл `assets/assets.sparsepck` размером 2,475,348 байт.
+- Найдены целевые скрипты в `assets/scenes/`; всего обнаружено 347 файлов `.gdc`.
+
+SHA-256 установочных APK:
+
+| Файл | SHA-256 |
+|---|---|
+| `base.apk` | `12091BD01215B914322B2548231C16F35FAA9B6B7A81571D7CE594C9F32B7606` |
+| `split_assetPackInstallTime.apk` | `707A9A4930D6552CABC59DBF743911D5C396836661735C93CEAE907940AA11EB` |
+| `split_config.arm64_v8a.apk` | `C2EFEE951127DC2DBCDAE89A29A192174F05CB08CECD80902643FA762305B917` |
+| `split_config.ru.apk` | `19876B5756C467B594A5FA23A85970DB4E003624223717CF8C6F71D73EA7BB24` |
+| `split_config.xxhdpi.apk` | `9B013364EE18EDFC8E2F3143DEE79B2A2946CAD5938E83D02F2C3C365B90B441` |
+
+SHA-256 ключевых GDC из новой распаковки:
+
+| Файл | SHA-256 |
+|---|---|
+| `DungeonFloorView.gdc` | `5851F1D52BA78B4160F4AF4F6AB40B01BD80DD4D076C879D09977F1BDE8A6F66` |
+| `DungeonMinimap.gdc` | `AEA7E40AEAFE64371BF39C2DFE259282BDF179AD8EE32CF1DD00FC475A62399E` |
+| `DungeonFloorGenerator.gdc` | `01951049D5C70FC19AB70A867C029DB27BB762DF843EBEE3894E4D62CE2CA1DB` |
+
+Примечание: это новая зафиксированная база извлечения. До сравнения бинарных SHA-256 с ранее сохранёнными файлами нельзя утверждать, что GDC совпадают с прежним снимком репозитория. ADB-команда версии выполнялась из каталога, где `adb` не был в PATH; повторный вызов через `C:\\platform-tools\\adb.exe` успешно вернул версию 1.0.0 / code 60.
