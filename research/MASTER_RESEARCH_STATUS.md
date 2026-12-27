@@ -307,3 +307,17 @@ RECHECK_03 отсутствует в текущем индексе; не при�
 - Existing slot in New Game requires two overwrite confirmations; Continue delete is also separate multi-step destructive flow.
 
 Следующий этап: full Main back-surface/modal inventory, RunController status transition matrix, opening tutorial stage machine, screen flow of special room types and interrupted-transition recovery.
+
+
+## 17. RECHECK_26 — run status, opening tutorial, Back and special room UI (2026-12-27)
+
+Отчёт: `RECHECK_26.md`.
+
+- RunController statuses: running, stairs_choice, completed, defeated, escaped, timed_out. `has_active_run()` true только для running/stairs_choice; pause не является run status.
+- Pending MetaMap emit, pending event outcome, fight overlay closing и simulation pause — отдельные состояния, не следует сводить их в один loading flag.
+- Opening tutorial — отдельный fixed-floor navigation mode; minimap intentionally suppressed, movement/actions gated by stage. Stages include arrival → kit → equip → enemy → transmute → secret/salvage/enhance (conditional) → talent → descend → meta_map → complete.
+- Back dispatcher уточнён: EventModal и Echo draft имеют empty action; MetaMap Back закрывает только confirmation (не саму карту); map close/Flee — отдельная кнопка и confirmation; Run Panel Back без overlay открывает retreat.
+- Special room paths: shop/fountain/treasure door pause run timer; trap replaces standard floor simulation with TrapLabNative view; boss/outro/finale may delay Results.
+- Terminal completed does not guarantee immediate Results; DungeonOutroCinematic/finale can intervene.
+
+Следующий этап: полный inventory pause owners/room-type entry-exit call chains, затем Main.tscn and 55 scenes UI anchors, app interruption/recovery during transitions.
