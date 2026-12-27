@@ -1,4 +1,4 @@
-name: Validate full-minimap source patch (no APK build) # fresh-baseline patcher
+name: Validate full-minimap source patch (no APK build) # fresh-baseline patcher + Godot syntax probe
 
 on:
   workflow_dispatch:
