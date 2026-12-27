@@ -1,4 +1,4 @@
-name: Validate full-minimap source patch (no APK build)
+name: Validate full-minimap source patch (no APK build) # fresh-baseline patcher
 
 on:
   workflow_dispatch:
