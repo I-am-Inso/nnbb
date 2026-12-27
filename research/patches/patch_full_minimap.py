@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Create a separate, fail-closed full-layout minimap source variant.
+"""Create an isolated minimap-only patch for the fresh No Name Below source.
 
-This patch changes only DungeonFloorView.get_minimap_snapshot(). It does not
-modify the original source file, world fog, enemy visibility, pathfinding,
-procedural generation, or secret-room concealment.
+The original source is never overwritten. The patch removes only the fog gate
+from the minimap snapshot, preserves secret-room interiors, masks secret-room
+perimeter walls while keeping cracked entrance seals visible, and optionally
+removes the tutorial-floor minimap suppression.
 """
 from __future__ import annotations
 
@@ -11,78 +12,138 @@ import argparse
 import difflib
 import hashlib
 from pathlib import Path
+import re
 import sys
 
-CONSTANT_ANCHOR = "const _MINIMAP_EXIT_STEPS: int = 3\n"
-CONSTANT_PATCH = CONSTANT_ANCHOR + "const _MINIMAP_REVEAL_ALL: bool = true\n"
-OLD_KNOWN_GUARD = "\t\t\tif not _architecture_known(tile):\n\t\t\t\tcontinue\n"
-NEW_KNOWN_GUARD = (
-    "\t\t\tif _secret_hidden.has(tile) or _secret_opening_cover.has(tile):\n"
-    "\t\t\t\tcontinue\n"
-    "\t\t\tif not _MINIMAP_REVEAL_ALL and not _architecture_known(tile):\n"
-    "\t\t\t\tcontinue\n"
-)
-OLD_STAIRS = "\tvar stairs_known: bool = _stairs_tile != Vector2i.ZERO and _architecture_known(_stairs_tile)\n"
-NEW_STAIRS = (
+SNAPSHOT = "func get_minimap_snapshot() -> Dictionary:\n"
+FOG_GUARD = "\t\t\tif x >= row_width or (x < fog_width and bool(fog_row[x])):\n\t\t\t\tcontinue\n"
+FOG_GUARD_PATCHED = "\t\t\tif x >= row_width:\n\t\t\t\tcontinue\n"
+SECRET_GUARD = "\t\t\tif sealed and (_secret_hidden.has(tile) or _secret_opening_cover.has(tile)):\n\t\t\t\tcontinue\n"
+SECRET_GUARD_PATCHED = "\t\t\tif sealed and (_secret_hidden.has(tile) or _secret_opening_cover.has(tile) or secret_boundary.has(tile)):\n\t\t\t\tcontinue\n"
+STAIRS_GUARD = "\tvar stairs_known: bool = _stairs_tile != Vector2i.ZERO and _architecture_known(_stairs_tile)\n"
+STAIRS_GUARD_PATCHED = (
     "\tvar stairs_known: bool = _stairs_tile != Vector2i.ZERO \\\n"
+    "\t\tand _stairs_tile.y >= 0 and _stairs_tile.y < height \\\n"
+    "\t\tand _stairs_tile.x >= 0 and _stairs_tile.x < (_tiles[_stairs_tile.y] as Array).size() \\\n"
     "\t\tand not _secret_hidden.has(_stairs_tile) \\\n"
     "\t\tand not _secret_opening_cover.has(_stairs_tile) \\\n"
-    "\t\tand (_MINIMAP_REVEAL_ALL or _architecture_known(_stairs_tile))\n"
+    "\t\tand not secret_boundary.has(_stairs_tile)\n"
 )
+SEALED_LINE = "\tvar sealed: bool = not _secret_hidden.is_empty() or not _secret_opening_cover.is_empty()\n"
+SEALED_LINE_PATCHED = SEALED_LINE + "\tvar secret_boundary: Dictionary = _minimap_secret_boundary()\n"
+SUPPRESSED_RE = re.compile(r'(?m)^\t\t"suppressed": _opening_floor,[ \t]*$')
+
+SECRET_BOUNDARY_HELPER = '''func _minimap_secret_boundary() -> Dictionary:
+\tvar hidden_boundary: Dictionary = {}
+\tif _secret_hidden.is_empty():
+\t\treturn hidden_boundary
+\tvar secret_seals: Dictionary = {}
+\tvar directions: Array[Vector2i] = [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]
+\tfor entry: Variant in _cracked_walls:
+\t\tif not entry is Array or (entry as Array).size() < 2:
+\t\t\tcontinue
+\t\tvar pair: Array = entry as Array
+\t\tvar seal: Vector2i = Vector2i(int(pair[0]), int(pair[1]))
+\t\tfor direction: Vector2i in directions:
+\t\t\tif _secret_hidden.has(seal + direction):
+\t\t\t\tsecret_seals[seal] = true
+\t\t\t\tbreak
+\tfor secret_tile: Vector2i in _secret_hidden:
+\t\tfor direction: Vector2i in directions:
+\t\t\tvar boundary: Vector2i = secret_tile + direction
+\t\t\tif boundary.y < 0 or boundary.y >= _tiles.size():
+\t\t\t\tcontinue
+\t\t\tif boundary.x < 0 or boundary.x >= (_tiles[boundary.y] as Array).size():
+\t\t\t\tcontinue
+\t\t\tif secret_seals.has(boundary):
+\t\t\t\tcontinue
+\t\t\tif _is_wall_at(boundary.x, boundary.y):
+\t\t\t\thidden_boundary[boundary] = true
+\treturn hidden_boundary
+
+
+'''
 
 
 def _snapshot_body(source: str) -> str:
-    marker = "func get_minimap_snapshot() -> Dictionary:"
-    if source.count(marker) != 1:
+    if source.count(SNAPSHOT) != 1:
         raise ValueError("Expected exactly one get_minimap_snapshot() function.")
-    start = source.index(marker)
-    next_func = source.find("\nfunc ", start + len(marker))
+    start = source.index(SNAPSHOT)
+    next_func = source.find("\nfunc ", start + len(SNAPSHOT))
     return source[start:] if next_func < 0 else source[start:next_func]
 
 
-def patch_source(source: str) -> str:
-    if "const _MINIMAP_REVEAL_ALL: bool = true" in source:
-        raise ValueError("Source already contains the patch; refusing to patch twice.")
+def _replace_in_snapshot(source: str, old: str, new: str) -> str:
+    start = source.index(SNAPSHOT)
+    next_func = source.find("\nfunc ", start + len(SNAPSHOT))
+    end = len(source) if next_func < 0 else next_func
+    body = source[start:end]
+    if body.count(old) != 1:
+        raise ValueError("Snapshot-local replacement anchor is missing or ambiguous.")
+    body = body.replace(old, new, 1)
+    return source[:start] + body + source[end:]
 
-    required_safety = (
-        "var _secret_hidden: Dictionary",
-        "var _secret_opening_cover: Dictionary",
+
+def patch_source(source: str, include_opening_tutorial: bool = False) -> str:
+    if "func _minimap_secret_boundary() -> Dictionary:" in source:
+        raise ValueError("Source already contains the patch; refusing to patch twice.")
+    required = (
+        "var _secret_hidden: Dictionary = {}",
+        "var _secret_opening_cover: Dictionary = {}",
+        "var _cracked_walls: Array = []",
+        "func _is_wall_at(x: int, y: int) -> bool:",
         "func _is_render_wall_at(x: int, y: int) -> bool:",
         "return _is_wall_at(x, y) or _secret_hidden.has(Vector2i(x, y)) or _secret_opening_cover.has(Vector2i(x, y))",
+        "_secret_hidden = _SecretConcealment.derive(_tiles, _meta_v as Dictionary, _hero_tile)",
     )
-    missing = [item for item in required_safety if item not in source]
+    missing = [item for item in required if item not in source]
     if missing:
-        raise ValueError("Secret-room safety preconditions missing: " + "; ".join(missing))
+        raise ValueError("Fresh-source safety preconditions missing: " + "; ".join(missing))
 
     body = _snapshot_body(source)
-    checks = {
-        "minimap constant anchor": source.count(CONSTANT_ANCHOR),
-        "snapshot known-cell guard": body.count(OLD_KNOWN_GUARD),
-        "stairs visibility guard": body.count(OLD_STAIRS),
+    anchors = {
+        "fog filter": body.count(FOG_GUARD),
+        "secret-cell guard": body.count(SECRET_GUARD),
+        "stairs guard": body.count(STAIRS_GUARD),
+        "secret-boundary insertion": body.count(SEALED_LINE),
     }
-    bad = {name: count for name, count in checks.items() if count != 1}
+    bad = {name: count for name, count in anchors.items() if count != 1}
     if bad:
-        details = ", ".join(f"{name}={count}" for name, count in bad.items())
-        raise ValueError(f"Expected exactly one occurrence of each patch anchor; found {details}.")
+        raise ValueError("Expected exactly one fresh-source anchor each: " + ", ".join(f"{k}={v}" for k, v in bad.items()))
+    if include_opening_tutorial and len(SUPPRESSED_RE.findall(body)) != 1:
+        raise ValueError("Tutorial suppression anchor is missing or ambiguous.")
 
-    patched = source.replace(CONSTANT_ANCHOR, CONSTANT_PATCH, 1)
-    patched = patched.replace(OLD_KNOWN_GUARD, NEW_KNOWN_GUARD, 1)
-    patched = patched.replace(OLD_STAIRS, NEW_STAIRS, 1)
+    patched = source.replace(SNAPSHOT, SECRET_BOUNDARY_HELPER + SNAPSHOT, 1)
+    patched = _replace_in_snapshot(patched, FOG_GUARD, FOG_GUARD_PATCHED)
+    patched = _replace_in_snapshot(patched, SECRET_GUARD, SECRET_GUARD_PATCHED)
+    patched = _replace_in_snapshot(patched, STAIRS_GUARD, STAIRS_GUARD_PATCHED)
+    patched = _replace_in_snapshot(patched, SEALED_LINE, SEALED_LINE_PATCHED)
+    if include_opening_tutorial:
+        patched, count = SUPPRESSED_RE.subn('\t\t"suppressed": false,', patched, count=1)
+        if count != 1:
+            raise ValueError("Tutorial suppression replacement failed.")
 
-    if patched.count("_MINIMAP_REVEAL_ALL") != 3:
-        raise ValueError("Patch self-check failed: expected exactly three flag references.")
-    if OLD_KNOWN_GUARD in patched or OLD_STAIRS in patched:
-        raise ValueError("Patch self-check failed: an original guard remains.")
-    patched_body = _snapshot_body(patched)
-    if "_secret_hidden.has(tile) or _secret_opening_cover.has(tile)" not in patched_body:
-        raise ValueError("Patch self-check failed: secret cells are not excluded from the snapshot.")
-    if "not _secret_hidden.has(_stairs_tile)" not in patched_body or "not _secret_opening_cover.has(_stairs_tile)" not in patched_body:
-        raise ValueError("Patch self-check failed: secret stair coordinates are not protected.")
-
-    diff = list(difflib.unified_diff(source.splitlines(), patched.splitlines(), lineterm=""))
-    changed = [line for line in diff if line.startswith(("+", "-")) and not line.startswith(("+++", "---"))]
-    if len(changed) != 10:
-        raise ValueError(f"Patch changed an unexpected number of lines: {len(changed)} (expected 10).")
+    pbody = _snapshot_body(patched)
+    required_patched = (
+        "if x >= row_width:",
+        "var secret_boundary: Dictionary = _minimap_secret_boundary()",
+        "secret_boundary.has(tile)",
+        "not _secret_hidden.has(_stairs_tile)",
+        "not _secret_opening_cover.has(_stairs_tile)",
+        "not secret_boundary.has(_stairs_tile)",
+        '"suppressed": false,' if include_opening_tutorial else '"suppressed": _opening_floor,',
+    )
+    absent = [item for item in required_patched if item not in pbody]
+    if absent:
+        raise ValueError("Patch self-check failed: " + "; ".join(absent))
+    if "bool(fog_row[x])" in pbody or "_architecture_known(_stairs_tile)" in pbody:
+        raise ValueError("Patch self-check failed: minimap fog/stairs gate remains.")
+    if "cells[offset + 2] = 255" not in pbody:
+        raise ValueError("Patch self-check failed: current-sight channel was unexpectedly changed.")
+    if "cells[offset + 3] = 255" not in pbody:
+        raise ValueError("Patch self-check failed: known-geometry alpha was unexpectedly changed.")
+    if patched.count("func _minimap_secret_boundary() -> Dictionary:") != 1:
+        raise ValueError("Patch self-check failed: secret-boundary helper count is not one.")
     return patched
 
 
@@ -92,40 +153,35 @@ def sha256(data: bytes) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("source", type=Path, help="Recovered DungeonFloorView.gd")
-    parser.add_argument("destination", type=Path, help="Separate output path; source is never overwritten")
-    parser.add_argument("--diff", action="store_true", help="Print unified diff")
+    parser.add_argument("source", type=Path)
+    parser.add_argument("destination", type=Path)
+    parser.add_argument("--diff", action="store_true")
+    parser.add_argument("--include-opening-tutorial", action="store_true")
     args = parser.parse_args()
-
     if not args.source.is_file():
         print(f"ERROR: source file does not exist: {args.source}", file=sys.stderr)
         return 2
     if args.source.resolve() == args.destination.resolve():
         print("ERROR: destination must differ from source; original source is protected.", file=sys.stderr)
         return 2
-
     raw = args.source.read_bytes()
     try:
         original = raw.decode("utf-8-sig")
-        patched = patch_source(original)
+        patched = patch_source(original, args.include_opening_tutorial)
     except (UnicodeDecodeError, ValueError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 3
-
     output = patched.encode("utf-8")
     args.destination.parent.mkdir(parents=True, exist_ok=True)
     args.destination.write_bytes(output)
     print(f"SOURCE_SHA256: {sha256(raw)}")
     print(f"PATCHED_SHA256: {sha256(output)}")
     print(f"PATCHED_SOURCE: {args.destination}")
-    print("CHANGES: minimap fog gate bypass; secret-cell and secret-stair exclusions retained.")
-    print("UNCHANGED: world fog, enemy visibility, generator, pathfinding, doors, combat, and original source file.")
-
+    print("CHANGES: minimap-only fog bypass; secret interiors and perimeter walls concealed; secret entrance seals remain walls; normal stairs visible.")
+    print("UNCHANGED: world fog, live visibility, enemy/chest markers, dungeon generation, pathfinding, movement, doors, combat, and original source.")
+    print(f"OPENING_TUTORIAL_MINIMAP: {'enabled' if args.include_opening_tutorial else 'preserved as original'}")
     if args.diff:
-        diff = difflib.unified_diff(
-            original.splitlines(), patched.splitlines(),
-            fromfile=str(args.source), tofile=str(args.destination), lineterm="",
-        )
+        diff = difflib.unified_diff(original.splitlines(), patched.splitlines(), fromfile=str(args.source), tofile=str(args.destination), lineterm="")
         print("\n".join(diff))
     return 0
 
