@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - "experiment/full-minimap"
+      - "experiment/minimap-open-on-entry"
     paths:
       - "research/patches/patch_full_minimap.py"
       - "research/patches/test_patch_full_minimap.py"
