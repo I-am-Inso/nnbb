@@ -1,0 +1,53 @@
+name: Research - inspect Godot Android runtime flags
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "experiment/tutorial-safe-patch"
+    paths:
+      - ".github/workflows/research-godot-android-runtime.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  inspect-runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout only ARM64 Godot runtime
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            lib/arm64-v8a/libgodot_android.so
+          sparse-checkout-cone-mode: false
+
+      - name: Inspect Android Godot runtime build configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          SO="lib/arm64-v8a/libgodot_android.so"
+          test -s "$SO"
+          sha256sum "$SO" | tee runtime-sha256.txt
+          strings -a "$SO" > runtime-strings.txt
+          {
+            echo "=== Godot version / build markers ==="
+            grep -iE 'Godot Engine v|4\.5\.|Godot v4' runtime-strings.txt | head -n 40 || true
+            echo
+            echo "=== main-pack and path-override markers ==="
+            grep -inE 'main-pack|disable_path_overrides|OVERRIDE_PATH_ENABLED|outside of the executable|path overrides' runtime-strings.txt | head -n 100 || true
+            echo
+            echo "=== command line / Android launcher markers ==="
+            grep -inE '_cl_|command_line_params|GodotAppLauncher|GodotActivity' runtime-strings.txt | head -n 60 || true
+          } | tee runtime-inspection.txt
+          test -s runtime-inspection.txt
+
+      - name: Upload runtime inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: godot-android-runtime-inspection
+          path: |
+            runtime-sha256.txt
+            runtime-inspection.txt
+          retention-days: 14
