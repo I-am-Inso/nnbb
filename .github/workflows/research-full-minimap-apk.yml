@@ -134,14 +134,27 @@ jobs:
           test -f assets/scenes/DungeonFloorView.gdc
           PCK="$GITHUB_WORKSPACE/assets/assets.sparsepck"
           if [ -f "$PCK" ]; then
-            "$GDRE_TOOL" --headless --list-files="$PCK" > "$RUNNER_TEMP/sparsepck-list.txt" 2>&1
+            if ! "$GDRE_TOOL" --headless --list-files="$PCK" > "$RUNNER_TEMP/sparsepck-list.txt" 2>&1; then
+              cat "$RUNNER_TEMP/sparsepck-list.txt"
+              exit 1
+            fi
             if grep -q 'DungeonFloorView.gdc' "$RUNNER_TEMP/sparsepck-list.txt"; then
               echo "Target script is listed in assets.sparsepck; patching pack as well as APK loose asset."
-              "$GDRE_TOOL" --headless --pck-patch="$PCK" \
+              if ! "$GDRE_TOOL" --headless --pck-patch="$PCK" \
                 --patch-file="$COMPILED_GDC=res://scenes/DungeonFloorView.gdc" \
-                --output="$RUNNER_TEMP/assets.sparsepck" > "$RUNNER_TEMP/pck-patch.log" 2>&1
-              "$GDRE_TOOL" --headless --list-files="$RUNNER_TEMP/assets.sparsepck" > "$RUNNER_TEMP/patched-sparsepck-list.txt" 2>&1
-              grep -q 'DungeonFloorView.gdc' "$RUNNER_TEMP/patched-sparsepck-list.txt"
+                --output="$RUNNER_TEMP/assets.sparsepck" > "$RUNNER_TEMP/pck-patch.log" 2>&1; then
+                cat "$RUNNER_TEMP/pck-patch.log"
+                exit 1
+              fi
+              if ! "$GDRE_TOOL" --headless --list-files="$RUNNER_TEMP/assets.sparsepck" > "$RUNNER_TEMP/patched-sparsepck-list.txt" 2>&1; then
+                cat "$RUNNER_TEMP/patched-sparsepck-list.txt"
+                exit 1
+              fi
+              if ! grep -q 'DungeonFloorView.gdc' "$RUNNER_TEMP/patched-sparsepck-list.txt"; then
+                echo "Patched PCK does not list DungeonFloorView.gdc."
+                cat "$RUNNER_TEMP/patched-sparsepck-list.txt"
+                exit 1
+              fi
               cp "$RUNNER_TEMP/assets.sparsepck" "$PCK"
             else
               echo "Target script is not listed in assets.sparsepck; using loose asset."
@@ -188,5 +201,8 @@ jobs:
             ${{ env.SIGNED_APK }}
             ${{ runner.temp }}/recover.log
             ${{ runner.temp }}/compile.log
+            ${{ runner.temp }}/sparsepck-list.txt
+            ${{ runner.temp }}/pck-patch.log
+            ${{ runner.temp }}/patched-sparsepck-list.txt
           if-no-files-found: warn
           retention-days: 7
