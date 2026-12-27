@@ -8,6 +8,7 @@ on:
     paths:
       - "research/patches/patch_full_minimap.py"
       - "research/patches/test_patch_full_minimap.py"
+      - "research/windows/prepare_full_minimap_source.ps1"
       - ".github/workflows/research-full-minimap-apk.yml"
 
 permissions:
@@ -28,3 +29,13 @@ jobs:
         run: python -m py_compile research/patches/patch_full_minimap.py research/patches/test_patch_full_minimap.py
       - name: Run patch safety tests
         run: python -m unittest discover -s research/patches -p 'test_patch_full_minimap.py' -v
+      - name: Validate Windows PowerShell syntax
+        shell: pwsh
+        run: |
+          $tokens = $null
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile("$PWD/research/windows/prepare_full_minimap_source.ps1", [ref]$tokens, [ref]$errors) | Out-Null
+          if ($errors.Count -gt 0) {
+            $errors | Format-List
+            exit 1
+          }
