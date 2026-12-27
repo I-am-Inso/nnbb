@@ -756,3 +756,16 @@ Detailed first-pass evidence: `RECHECK_24.md`.
 | P1 | Remaining exported gameplay PackedScenes | PARTIAL | Attached scripts and dynamic children |
 | P1 | IdlePicker / OfflineReport / Cosmetics | PARKED | Revisit only if scope expands |
 | P1 | 252 GDScript coverage audit | TODO | Confirm all navigation-critical scripts covered |
+
+
+## RECHECK_38 — remaining navigation-critical UI
+
+| Приоритет | Область | Статус | Следующий шаг |
+|---|---|---|---|
+| P0 | Settings pause/focus/Back | DONE | Keep run-settings pause distinct from menu settings |
+| P0 | EnemyRoster → EnemyInfo navigation | DONE | Info modal only; no run start |
+| P0 | SlotCard tap vs drag | DONE | Require same-pointer release <10 px |
+| P1 | StudioIntro / SubclassPick handoff | NEXT | Trace entry/exit and pause owners |
+| P1 | Remaining dynamic CanvasLayers | PARTIAL | Find any missing Back candidates and restore paths |
+| P1 | Full script/scene coverage audit | TODO | 252 GDScripts + 23 gameplay PackedScenes |
+| PARKED | IdlePicker / OfflineReport / Cosmetics / ActiveSkills | PAUSED BY SCOPE | Do not expand without request |

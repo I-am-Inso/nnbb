@@ -475,3 +475,15 @@ RECHECK_03 отсутствует в текущем индексе; не при�
 - Подтверждена инвентаризация 55 PackedScenes: 23 gameplay/UI + 32 hero looks; attached scripts and static-vs-dynamic scene complexity recorded.
 
 Следующий приоритет: remaining navigation-critical UI scripts and exported PackedScene coverage.
+
+
+## 29. RECHECK_38 — Settings, enemy roster and remaining UI roots (2026-12-27)
+
+Отчёт: RECHECK_38.md.
+
+- SettingsPanel dynamically builds language/audio/accessibility/tutorial/transfer controls. Only Run Settings pauses the active run; close flushes preferences, restores hidden combat layers if applicable and releases pause.
+- EnemyRosterPanel shows silhouettes until encountered/killed; clicking any non-empty enemy id opens EnemyInfoModal, not a dungeon action. In-run bestiary owns a separate pause flag.
+- SlotCard commits selection only on same-pointer release within 10 px and inside the card; drag/focus loss cancels; Delete is separate.
+- Classified remaining exported UI PackedScenes; IdlePicker/OfflineReport/Cosmetics/ActiveSkills/Subclass progression remain parked as scope requires.
+
+Следующий приоритет: remaining navigation-critical scene links and dynamic CanvasLayers, then full 252-script/23-gameplay-PackedScene coverage audit.
