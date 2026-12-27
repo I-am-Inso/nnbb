@@ -582,3 +582,18 @@ RECHECK_03 отсутствует в текущем индексе; не при�
 - No combat/skill mechanics, APK build, bot changes or phone tests.
 
 Следующий приоритет: continue navigation-critical coverage of remaining gameplay scripts/scenes, especially room-specific screens and state restoration; keep combat/skills parked.
+
+
+## 37. RECHECK_46 — DungeonDepthPass rendering/navigation boundary (2026-12-27)
+
+Отчёт: RECHECK_46.md.
+
+- DungeonDepthPass is a renderer: wall faces, ledges/rims, floor patches, SDF shading, foreground, debris, features and room-purpose furnishings.
+- It consumes a wall predicate and local render grid; it does not own the dungeon graph or call movement/pathfinding services.
+- Recovered script creates render nodes (Sprite2D/Node2D/SubViewport) and contains no physics bodies, collision shapes or navigation regions.
+- Reserved/furnished/cut cells are render metadata, not proof of blocked gameplay tiles.
+- DungeonFloorView separates base _is_wall_at from _is_render_wall_at; hidden secret and opening-cover tiles are included in render-wall geometry.
+- For the bot, visible wall faces, ledges, shadows and furnishings must not replace minimap/gameplay walkability evidence.
+- No combat/skill mechanics, APK build, bot changes or phone tests.
+
+Следующий приоритет: continue navigation-critical source/scene coverage, especially remaining room-specific transitions, observer-visible state and restore behavior; keep combat/skills parked.
