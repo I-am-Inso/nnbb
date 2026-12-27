@@ -391,3 +391,18 @@ RECHECK_03 отсутствует в текущем индексе; не при�
 - Results actions gated by reveal and league settlement; Run Again may route to Atlas/Sigils instead of Tier Select.
 
 Следующий этап: full modal confirmation/back map, topmost z-order, screen-arrived postconditions and online/league account flow.
+
+
+## 23. RECHECK_32 — Back dispatcher, modal precedence and CanvasLayer stack (2026-12-27)
+
+Отчёт: `RECHECK_32.md`.
+
+- Android `NOTIFICATION_WM_GO_BACK_REQUEST` и `ui_cancel` сходятся к `Main._handle_back_request()`, но входят разными путями; `UIConstants.route_back_input()` помечает событие handled и не повторяет echo.
+- Main выбирает верхнюю видимую back-surface динамически: CanvasLayer → accumulated z-index → порядок узлов в scene tree. Порядок массива кандидатов не является фиксированным приоритетом.
+- Пустое действие у EventModal, EchoDraftModal и ряда finale/reveal surfaces поглощает Back без закрытия; это не запускает fallback к нижнему экрану.
+- Escape confirmation Back только отменяет подтверждение; MetaMap Back закрывает только текущую confirmation; salvage/slot-delete confirmations вызывают cancel callbacks, не destructive confirm.
+- Зафиксирован первый статический inventory значимых CanvasLayer: room presentations 121, dungeon transition 122, slot transition 125, EnemyInfo 128, MainMenu cover 199 и др.
+- Swipe-to-dismiss — отдельный ограниченный канал с allowlist и геометрическими условиями.
+- Границы: одновременные runtime overlays, визуальное перекрытие и реальное поведение device Back не проверялись.
+
+**Текущий приоритет (заменяет старые очереди, связанные с боёвкой/скиллами):** продолжать исследование игрового UI и жизненного цикла подземелий — confirmation callback graph, online/league account flow, room-specific handoffs/recovery (shop/fountain/treasure/TrapLab/Atlas), затем portrait/landscape navigation matrix и screen observer pre/postconditions. Боёвку и скиллы не возобновлять без отдельного запроса.

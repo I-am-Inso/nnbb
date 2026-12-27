@@ -681,3 +681,15 @@ Detailed first-pass evidence: `RECHECK_24.md`.
 | P0 | Main Menu conditional visibility | DONE | League mode, age, remembered session, save/cloud state. |
 | P1 | Topmost z-order and Back precedence | PARTIAL | Full modal stack and screen-specific close callbacks. |
 | P1 | Online/league account screen flow | TODO | Login/create/continue/restore branches. |
+
+
+## RECHECK_32 — Back dispatcher and modal precedence
+
+| Приоритет | Область | Статус | Следующий шаг |
+|---|---|---|---|
+| P0 | Android Back / ui_cancel ingress | DONE | Keep system notification and action input as separate ingress paths |
+| P0 | Back surface candidate selection | DONE | CanvasLayer → accumulated z-index → scene-tree order |
+| P0 | Empty-action surfaces | DONE | Event/Echo/finale Back is consumed without fallback |
+| P0 | Confirmation cancel paths | FIRST PASS DONE | Full confirm/cancel callback graph and destructive flows |
+| P1 | CanvasLayer inventory | PARTIAL | Runtime combinations and additional dynamic layers |
+| P1 | Swipe-to-dismiss | FIRST PASS DONE | Verify remaining panel-specific gesture boundaries from source |
