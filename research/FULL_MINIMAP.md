@@ -194,3 +194,24 @@ SHA-256 ключевых GDC из новой распаковки:
 - [ ] Применить патч к свежему исходнику и проверить diff/SHA-256.
 - [ ] Скомпилировать изменённый скрипт и проверить заголовок GDSC.
 - [ ] Отдельно исследовать обновление loose asset / sparse PCK и корректную упаковку всех Android split APK.
+
+
+### Автоматизация подготовки на Windows
+
+Добавлен скрипт `research/windows/prepare_full_minimap_source.ps1`. Он:
+
+1. Проверяет SHA-256 свежего `DungeonFloorView.gdc` против зафиксированной базы Google Play.
+2. Проверяет наличие Python Launcher.
+3. Скачивает GDRETools v2.7.4 и сверяет SHA-256 архива.
+4. Декомпилирует только целевой GDC, а не весь asset pack.
+5. Скачивает зафиксированную версию проверенного патчера.
+6. Создаёт отдельную patched-копию исходника и отчёт с SHA-256.
+7. Проверяет, что восстановленный исходник остался неизменным.
+
+Команда запуска после скачивания скрипта:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File "D:\NNB_Extract\prepare_full_minimap_source.ps1"
+```
+
+Скрипт по умолчанию использует свежий asset pack в `D:\\NNB_Extract\\split_assetPackInstallTime` и пишет результат в отдельную папку `D:\\NNB_Extract\\NNB_Minimap_Patch_Preparation\\<timestamp>`. Он не изменяет APK, GDC, установленную игру или исходный восстановленный GDScript; не выполняет компиляцию и сборку APK.
