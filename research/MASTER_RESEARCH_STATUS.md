@@ -349,3 +349,16 @@ RECHECK_03 отсутствует в текущем индексе; не при�
 - Terminal run restores Results; transition animations themselves are ephemeral, underlying run state is checkpoint.
 
 Следующий этап: UI scaling/orientation/safe area, full dynamic control/anchor inventory and gesture input; then complete room-specific handoff/recovery paths.
+
+
+## 20. RECHECK_29 — UI geometry and touch coordinate stability (2026-12-27)
+
+Отчёт: `RECHECK_29.md`.
+
+- Base viewport 720×1280 portrait / 1280×720 landscape; UIScaleService derives scale 1.0–2.5 from DPI/resolution and font multiplier 1.0–2.0.
+- SafeAreaRoot converts physical Android/iOS display safe area into virtual viewport insets; recalculates on viewport resize; fallback margins if geometry invalid.
+- ThemeManager recalculates panel/card sizes and min touch targets; orientation/viewport/overlay confirmation changes actual button and map-node positions.
+- MetaMap portrait layout uses min size 672×892 and vertical scrolling; landscape has different sizing and reserves confirmation card width.
+- Slot/event/map/tutorial/trap child controls are created dynamically; absolute coordinates and button indexes are not stable identifiers.
+
+Следующий этап: Main scene + dynamic control tree, panel-by-panel semantic anchors, touch input routing and portrait/landscape comparison.

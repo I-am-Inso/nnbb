@@ -638,3 +638,17 @@ Detailed first-pass evidence: `RECHECK_24.md`.
 | P0 | Restore event/map/trap state | FIRST PASS DONE | Test static replay call chains for every special room and pending UI outcome. |
 | P1 | UI scale/orientation/safe area | NEXT | Map viewport scaling, safe-area changes and control anchors. |
 | P1 | Dynamic controls and gestures | PARTIAL | Build semantic control inventory across menu/run/map/modal screens. |
+
+
+---
+
+## RECHECK_29 — UI scale and safe-area coordinates (2026-12-27)
+
+| Приоритет | Область | Статус | Следующий шаг |
+|---|---|---|---|
+| P0 | Viewport scale/orientation | DONE | 720×1280 / 1280×720; scale and font multiplier documented. |
+| P0 | Android/iOS safe area | DONE | Physical safe rect → virtual viewport margins; resize recomputation. |
+| P0 | Responsive panel/tap target layout | FIRST PASS DONE | Recalculate after orientation, resize, modal and content changes. |
+| P1 | Main scene + runtime control tree | NEXT | Exact stable semantic anchors for every navigation screen. |
+| P1 | Touch routing/gesture competition | PARTIAL | Viewport, MetaMap, scroll, tutorial and overlay input priority. |
+| P1 | Portrait vs landscape screen matrix | TODO | Run, map, slot, event, tutorial, trap and results. |
