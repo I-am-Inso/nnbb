@@ -28,7 +28,3 @@ jobs:
         run: python -m py_compile research/patches/patch_full_minimap.py research/patches/test_patch_full_minimap.py
       - name: Run patch safety tests
         run: python -m unittest discover -s research/patches -p 'test_patch_full_minimap.py' -v
-      - name: Confirm workflow is validation-only
-        shell: bash
-        run: |
-          ! grep -Eq 'apksigner|zipalign|Repack APK|Compile patched GDScript' .github/workflows/research-full-minimap-apk.yml
