@@ -81,6 +81,7 @@
 - [RECHECK_44.md](RECHECK_44.md) — DungeonConditionOverlay, Tier/Atlas preparation host, read-only in-run inspection, pause release and nested Back/remove confirmation behavior.
 - [RECHECK_45.md](RECHECK_45.md) — Atlas of Scars dungeon picker, pending-sigil validation, offline/online run start, prepared rollback and transition run_id guard.
 - [RECHECK_46.md](RECHECK_46.md) — DungeonDepthPass render-only geometry, decoration metadata and base-wall vs render-wall distinction for secret walls.
+- [RECHECK_47.md](RECHECK_47.md) — DungeonViewport screen-to-tile transforms, 10 px gesture threshold, stationary special taps and Main routing for fountain/lore/secret/trap targets.
 
 
 ## Точка восстановления контекста
