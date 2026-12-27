@@ -6,9 +6,11 @@ on:
     branches:
       - "experiment/full-minimap"
     paths:
-      - ".github/workflows/research-full-minimap-apk.yml"
       - "research/patches/patch_full_minimap.py"
-      - "research/FULL_MINIMAP.md"
+
+concurrency:
+  group: full-minimap-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
