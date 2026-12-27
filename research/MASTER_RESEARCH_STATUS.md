@@ -512,3 +512,16 @@ RECHECK_03 отсутствует в текущем индексе; не при�
 - TutorialIndex closes independently; Settings remains underneath and retains any Run Settings pause owner.
 - RatePromptPanel is shown over Hub after settlement; local ui_cancel selects Later, but it is absent from Main Back candidates. STATIC RISK refined.
 - Next: final non-combat CanvasLayer/parent-owner audit; combat intro remains parked.
+
+
+## 32. RECHECK_41 — remaining CanvasLayer owners and narrative Back risks (2026-12-27)
+
+Отчёт: RECHECK_41.md.
+
+- HeroThoughtPresenter is an interactive CanvasLayer (lines, plate, skip, choice buttons) but is not a Main Back candidate. Choices auto-select first option after timeout_s (default 6 s).
+- Weigher flow uses HeroThoughtPresenter before ShopOverlay. Main Escape fallback does not check active Weigher choice; Back may open Retreat confirmation while choice timeout continues — STATIC RISK, no runtime test.
+- LoreBeatFlash and AchievementUnlockBanner are transient/passive presentation layers, not base navigation screens.
+- MainMenuPresentation and RatePromptPanel remain unregistered Back surfaces with local ui_cancel handlers and possible system Back fallthrough.
+- Owner audit classifies surfaces as explicit Back candidate, parent-owned, passive visual or intentional no-op.
+
+Следующий приоритет: final callable/owner audit of every Main Back candidate and all non-combat interactive CanvasLayers.

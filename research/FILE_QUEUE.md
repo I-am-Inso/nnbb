@@ -794,3 +794,16 @@ Detailed first-pass evidence: `RECHECK_24.md`.
 | P0 | RatePrompt system Back | STATIC RISK | Candidate registry correction proposal only if authorized |
 | P1 | Remaining non-combat CanvasLayers | NEXT | Final parent-owner and Back callable audit |
 | PARKED | Boss intro / combat presentation | OUT OF SCOPE | Do not resume |
+
+
+## RECHECK_41 — non-combat interactive CanvasLayer audit
+
+| Приоритет | Область | Статус | Следующий шаг |
+|---|---|---|---|
+| P0 | HeroThoughtPresenter / Weigher choice Back | STATIC RISK | Verify candidate/choice behavior source-only; no patch |
+| P0 | MainMenuPresentation / RatePrompt system Back | STATIC RISK | Keep separate from local ui_cancel |
+| P0 | LoreBeatFlash / Achievement banner classification | DONE | Passive/transient visual, not base screen |
+| P0 | Parent-owned overlays | FIRST PASS DONE | Verify all parent close semantics |
+| P1 | Every Back candidate callable audit | NEXT | Validate methods and visibility |
+| P1 | Full script/scene coverage audit | TODO | 252 GDScripts + 23 gameplay scenes |
+| PARKED | Combat/boss intro | OUT OF SCOPE | Do not resume |
