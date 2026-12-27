@@ -215,3 +215,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "D:\NNB_Extract\prepare_full
 ```
 
 Скрипт по умолчанию использует свежий asset pack в `D:\\NNB_Extract\\split_assetPackInstallTime` и пишет результат в отдельную папку `D:\\NNB_Extract\\NNB_Minimap_Patch_Preparation\\<timestamp>`. Он не изменяет APK, GDC, установленную игру или исходный восстановленный GDScript; не выполняет компиляцию и сборку APK.
+
+
+### CI-проверка подготовительных файлов — 2026-12-27
+
+- GitHub Actions run `52083709024`: **success** — Python patcher syntax and all five safety tests.
+- GitHub Actions run `52083874510`: **success** — те же проверки плюс PowerShell parser validation для Windows-скрипта.
+- Run `52083607613` был запущен автоматически на промежуточном коммите до замены старого workflow. На момент записи он ещё выполняет старую процедуру полного восстановления. Его возможные APK/артефакты не считать результатом текущего безопасного процесса и не использовать.
