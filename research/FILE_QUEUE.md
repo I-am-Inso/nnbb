@@ -821,3 +821,16 @@ Detailed first-pass evidence: `RECHECK_24.md`.
 | P1 | 252 GDScript coverage audit | NEXT | Trace navigation-critical unreviewed scripts |
 | P1 | 23 gameplay PackedScenes + imported UI | TODO | Link scenes, scripts and UI resources |
 | PARKED | SplitScreenIntro / boss intro | OUT OF SCOPE | Do not resume combat path |
+
+
+## RECHECK_43 — Hub navigation and profile
+
+| Приоритет | Область | Статус | Следующий шаг |
+|---|---|---|---|
+| P0 | Hub hero page navigation | DONE | Keep page switch distinct from base-screen change |
+| P0 | HubReferencePanel | DONE | Close returns to opener/host |
+| P0 | ProfilePanel nested Back | DONE | Unwind inner state before closing |
+| P0 | Hub fallback | DONE | Offline → ContinueGame; online → roster |
+| P1 | Profile furnishing transactions | PARTIAL | Audit placement/restore side effects |
+| P1 | Full script/scene coverage | NEXT | 252 GDScripts + 23 gameplay scenes |
+| PARKED | Skills mechanics | OUT OF SCOPE | Only page navigation covered |

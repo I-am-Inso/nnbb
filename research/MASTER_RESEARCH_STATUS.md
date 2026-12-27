@@ -539,3 +539,17 @@ RECHECK_03 отсутствует в текущем индексе; не при�
 - Никакой код игры/бота не изменялся.
 
 Следующий приоритет: full 252 GDScript + 23 gameplay PackedScene coverage audit, imported UI resources/shaders and consistency review.
+
+
+## 34. RECHECK_43 — Hub navigation and profile Back stack (2026-12-27)
+
+Отчёт: RECHECK_43.md.
+
+- HubUIController builds responsive hero page navigation across Inventory, Character and Skills; portrait icon-only, landscape icon+text; switching is guarded and animated.
+- HubReferencePanel is a parent-owned reference overlay with opener focus restoration; Back closes it without run pause.
+- ProfilePanel has a seven-step nested Back stack: furnishing detail → room picker → arranging → card → wall → hideout → showcase → close.
+- Main's Hub fallback opens ContinueGamePanel offline or League roster online; it is not app exit.
+- Hub popup reveal is owned by Main; Back closes the popup rather than reversing page history.
+- Skill mechanics remain parked; only the Hub page wrapper is documented.
+
+Следующий приоритет: remaining non-combat CanvasLayers and full 252-script/23-gameplay-scene coverage audit.
