@@ -95,9 +95,9 @@
 
 **Историческая запись:** на начало исследования 26 декабря исходники GDScript ещё не были получены. Этот статус впоследствии изменился.
 
-**Актуально на 27 декабря:** GDRETools v2.7.4 успешно декомпилировал 14 приоритетных скриптов в двух GitHub Actions runs. Восстановлены DungeonFloorView.gd, DungeonMinimap.gd, Visibility.gd, DungeonFloorGenerator.gd, AlgorithmRoomsAndMazes.gd, RoomBlueprints.gd, PostProcess.gd, DungeonViewport.gd, DungeonDepthPass.gd, ChestPresentation.gd, TreasureDoorPresentation.gd, Main.gd, RunController.gd и RunLifecycleService.gd.
+**Актуально на 27 декабря:** GDRETools v2.7.4 успешно декомпилировал 14 приоритетных скриптов в двух GitHub Actions runs. Восстановлены DungeonFloorView.gd, DungeonMinimap.gd, Visibility.gd, DungeonFloorGenerator.gd, AlgorithmRoomsAndMazes.gd, RoomBlueprints.gd, PostProcess.gd, DungeonViewport.gd, DungeonDepthPass.gd, ChestPresentation.gd, TreasureDoorPresentation.gd, Main.gd, RunController.gd, RunLifecycleService.gd и SecretRoomConcealment.gd.
 
-Артефакты: run 51993498166 / artifact 17928994454 и run 51993717358 / artifact 17930255089. Восстановленные исходники не закоммичены в публичную ветку; оригинальные GDC сохранены без изменений. Полное восстановление всего проекта и всех 252 GDC ещё не подтверждено.
+Артефакты: run 51993498166 / artifact 17928994454, run 51993717358 / artifact 17930255089 и run 52068613044 / artifact 17959696483. Восстановленные исходники не закоммичены в публичную ветку; оригинальные GDC сохранены без изменений. Полное восстановление всего проекта и всех 252 GDC ещё не подтверждено.
 
 ## 8. Уточнение формата GDC по бинарным заголовкам
 
