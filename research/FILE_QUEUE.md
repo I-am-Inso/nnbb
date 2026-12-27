@@ -781,3 +781,16 @@ Detailed first-pass evidence: `RECHECK_24.md`.
 | PARKED | SplitScreenIntroOverlay / boss intro | OUT OF SCOPE | Do not resume combat path |
 | P1 | StudioIntro / LoreCodex / Tutorial Index | NEXT | Non-combat interactive surface audit |
 | P1 | Full 252 GDScript / 23 gameplay scene coverage | TODO | Confirm no navigation-critical gaps |
+
+
+## RECHECK_40 — startup and nested non-combat Back
+
+| Приоритет | Область | Статус | Следующий шаг |
+|---|---|---|---|
+| P0 | StudioIntro → Main warmup | DONE | Keep boot and Main screen as separate states |
+| P0 | MainMenuPresentation interaction gate | FIRST PASS DONE | System Back candidate risk |
+| P0 | LoreCodex replay → close | DONE | Back skips nested replay first |
+| P0 | TutorialIndex nested in Settings | DONE | Parent Settings pause remains held |
+| P0 | RatePrompt system Back | STATIC RISK | Candidate registry correction proposal only if authorized |
+| P1 | Remaining non-combat CanvasLayers | NEXT | Final parent-owner and Back callable audit |
+| PARKED | Boss intro / combat presentation | OUT OF SCOPE | Do not resume |

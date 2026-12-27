@@ -500,3 +500,15 @@ RECHECK_03 отсутствует в текущем индексе; не при�
 - Passive visual CanvasLayers и deliberate no-op finale surfaces не следует автоматически считать пропущенными Back handlers.
 
 Следующий приоритет: remaining non-combat interactive surfaces (StudioIntro, LoreCodex, Tutorial Index, RatePrompt) and full Back candidate registry audit.
+
+
+## 31. RECHECK_40 — startup intro and non-combat nested Back paths (2026-12-27)
+
+Отчёт: RECHECK_40.md.
+
+- StudioIntro runs before Main; it prefetches content, loads Main asynchronously, waits for BootWarmup and supports touch/keyboard skip. MainMenuPresentation then owns a layer-199 cover and temporarily disables button input for its reveal.
+- MainMenuPresentation has local ui_cancel skip but is absent from Main Back candidates; system WM_GO_BACK notification may take Main's no-candidate fallback. STATIC RISK, no device test.
+- LoreCodex Back is two-stage during replay: first skip replay, second close Codex.
+- TutorialIndex closes independently; Settings remains underneath and retains any Run Settings pause owner.
+- RatePromptPanel is shown over Hub after settlement; local ui_cancel selects Later, but it is absent from Main Back candidates. STATIC RISK refined.
+- Next: final non-combat CanvasLayer/parent-owner audit; combat intro remains parked.
