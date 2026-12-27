@@ -311,3 +311,24 @@ Import metadata для дверей задаёт тип CompressedTexture2D и �
 - Это разные версии формата; для патча GDC сохраняем исходный bytecode 4.5.0, но фактический runtime игры — Godot 4.6.3.
 
 Вывод: внешний PCK через штатный Android `--main-pack` — не рабочий способ применить патч к уже установленной игре. Загрузка дополнительного PCK через GDScript возможна в Godot только если сам проект реализовал такую систему; наличие такой системы в игре пока не подтверждено.
+
+
+## 17. Проверка встроенных механизмов override (2026-12-27)
+
+Через GDRETools восстановлены три дополнительных скрипта-кандидата:
+- `assets/scripts/systems/AssetResolver.gdc`;
+- `assets/scripts/systems/BootWarmup.gdc`;
+- `assets/scenes/ContentService.gdc`.
+
+GitHub Actions run: [52100588014](https://github.com/I-am-Inso/nnbb/actions/runs/52100588014), artifact `runtime-pack-loader-inspection`.
+
+Результаты:
+- В этих трёх скриптах не найдено вызовов `ProjectSettings.load_resource_pack()`, загрузки PCK/ZIP или универсального script/resource pack loader.
+- `AssetResolver` действительно поддерживает `user://overrides`, но только для шести категорий PNG-текстур: heroes, enemies, items, tiles, UI и props. Он сначала пробует соответствующий файл PNG в user override path, затем штатный `res://` ресурс.
+- Этот механизм не загружает GDScript/GDC, сцены, шейдеры или произвольные resource packs.
+- `ContentService` использует фиксированный `res://ci/content_snapshot.json` по умолчанию. Его `reload_from_disk()` сразу возвращает false, если `OS.is_debug_build()` ложно. Установленная игра ранее подтверждена как release/non-debuggable.
+- `BootWarmup` занимается предварительной загрузкой ресурсов, а не установкой или подключением модов.
+
+Ограничение вывода: проверены три наиболее вероятных runtime loader/service скрипта и 15 ранее восстановленных приоритетных скриптов, а не все 252 GDC. Поэтому формулировка — «встроенный загрузчик модов не обнаружен», а не математическое доказательство его отсутствия во всём проекте.
+
+Практический вывод: найденный `user://overrides` — это узкая система замены текстур, не способ подменить `DungeonFloorView.gdc`. В сочетании с запретом внешнего `--main-pack`, отсутствием root и запретом записи в `/data/app` она не даёт рабочего rootless пути для нашего minimap-патча.
