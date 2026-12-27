@@ -67,8 +67,8 @@ class PatchTests(unittest.TestCase):
     def test_patch_removes_only_minimap_fog_gate(self):
         patched = patcher.patch_source(FIXTURE)
         body = patcher._snapshot_body(patched)
-        self.assertIn("if x >= row_width:", body)
-        self.assertIn("_opening_floor and x < fog_width and bool(fog_row[x])", body)
+        self.assertIn("if x >= row_width or (_opening_floor and x < fog_width and bool(fog_row[x])):", body)
+        self.assertNotIn("if x >= row_width or (x < fog_width and bool(fog_row[x])):", body)
         self.assertIn("if sight_ready and _fog_classes[y * width + x] == _FOG_CLASS_CURRENT:", body)
         self.assertIn("cells[offset + 2] = 255", body)
         self.assertIn("cells[offset + 3] = 255", body)
@@ -134,7 +134,7 @@ class PatchTests(unittest.TestCase):
         patched = patcher.patch_source(FIXTURE)
         probe = validator.make_probe(patched)
         self.assertIn("func _minimap_secret_boundary() -> Dictionary:", probe)
-        self.assertIn("if x >= row_width:", probe)
+        self.assertIn("if x >= row_width or (_opening_floor and x < fog_width and bool(fog_row[x])):", probe)
         self.assertIn("secret_boundary.has(tile)", probe)
         self.assertIn("not secret_boundary.has(_stairs_tile)", probe)
 
@@ -150,9 +150,10 @@ class PatchTests(unittest.TestCase):
 
     def test_refuses_missing_or_ambiguous_fresh_anchors(self):
         with self.assertRaises(ValueError):
-            patcher.patch_source(FIXTURE.replace("bool(fog_row[x])", "false"))
+            patcher.patch_source(FIXTURE.replace(patcher.FOG_GUARD, patcher.FOG_GUARD.replace("bool(fog_row[x])", "false")))
+        duplicated = FIXTURE.replace(patcher.FOG_GUARD, patcher.FOG_GUARD + patcher.FOG_GUARD)
         with self.assertRaises(ValueError):
-            patcher.patch_source(FIXTURE.replace("if x >= row_width or (x < fog_width and bool(fog_row[x])):", "if x >= row_width or (x < fog_width and bool(fog_row[x])):\n\t\t\tif x >= row_width or (x < fog_width and bool(fog_row[x])):"))
+            patcher.patch_source(duplicated)
 
 
 if __name__ == "__main__":
