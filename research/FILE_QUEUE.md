@@ -861,3 +861,15 @@ Detailed first-pass evidence: `RECHECK_24.md`.
 | P0 | Transition run_id revalidation | DONE | Do not assume original run survives transition |
 | P1 | Remaining room-specific screens and restore | NEXT | Continue navigation-critical coverage |
 | PARKED | Combat/skills mechanics | OUT OF SCOPE | Do not resume unless user changes priority |
+
+
+## RECHECK_46 — DungeonDepthPass rendering/navigation boundary
+
+| Приоритет | Область | Статус | Следующий шаг |
+|---|---|---|---|
+| P0 | DungeonDepthPass render-only responsibilities | DONE | Keep visual geometry separate from navigation |
+| P0 | Furnishing/reserved/cut metadata vs blocked tiles | DONE | Do not use renderer metadata as passability |
+| P0 | Base wall vs render wall during secret presentation | DONE | Respect secret interaction/transient state |
+| P1 | Pixel occlusion and device frame timing | UNVERIFIED | Only investigate if screenshot observer requires it |
+| P1 | Remaining room-specific transitions and restore | NEXT | Continue game-flow coverage |
+| PARKED | Combat/skills mechanics | OUT OF SCOPE | Do not resume unless user changes priority |
