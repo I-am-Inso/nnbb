@@ -89,9 +89,8 @@ jobs:
           set -euo pipefail
           SOURCE="$(find "$RECOVERED_PROJECT" -name DungeonFloorView.gd -type f -print -quit)"
           test -n "$SOURCE"
-          PATCHED="$RUNNER_TEMP/DungeonFloorView.full-minimap.gd"
-          python research/patches/patch_full_minimap.py "$SOURCE" "$PATCHED" --diff
-          echo "PATCHED_SOURCE=$PATCHED" >> "$GITHUB_ENV"
+          python research/patches/patch_full_minimap.py "$SOURCE" "$SOURCE" --diff
+          echo "PATCHED_SOURCE=$SOURCE" >> "$GITHUB_ENV"
 
       - name: Compile patched GDScript for Godot 4.5
         shell: bash
@@ -106,10 +105,8 @@ jobs:
           cat "$LOG"
           COMPILED="$(find "$RUNNER_TEMP/compiled" -type f -name 'DungeonFloorView.gdc' -print -quit)"
           if [ -z "$COMPILED" ]; then
-            COMPILED="$(find "$RUNNER_TEMP" -type f -name 'DungeonFloorView.gdc' -print -quit)"
-          fi
-          if [ -z "$COMPILED" ]; then
-            echo "ERROR: compiled DungeonFloorView.gdc not found."
+            echo "ERROR: compiled DungeonFloorView.gdc not found in compile output."
+            find "$RUNNER_TEMP/compiled" -maxdepth 3 -type f -printf '%p (%s bytes)\n'
             exit 1
           fi
           python - "$COMPILED" <<'PY'
