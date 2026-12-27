@@ -716,3 +716,16 @@ Detailed first-pass evidence: `RECHECK_24.md`.
 | P0 | Online create → character_load | DONE | Preserve server create and load as separate states |
 | P0 | Stale response / auth subject guards | DONE | Apply to room transitions and interrupted requests |
 | P1 | Room-specific handoffs/recovery | NEXT | Shop, fountain, treasure door, TrapLab, Atlas Tower |
+
+
+## RECHECK_35 — room handoffs / recovery
+
+| Приоритет | Область | Статус | Следующий шаг |
+|---|---|---|---|
+| P0 | Shop room open/close + run pause | FIRST PASS DONE | Complete purchase error and stale response postconditions |
+| P0 | Fountain commit/cancel | DONE | Keep commit boundary distinct from cinematic |
+| P0 | Treasure Door unlock/receipt/presentation | DONE | Keep unlock state distinct from animation |
+| P0 | TrapLab entry/simulation/settlement/Back | FIRST PASS DONE | Verify restore edge and retreat postcondition |
+| P0 | Atlas Tower pending screens and Back | FIRST PASS DONE | Verify all nested panel/confirm branches |
+| P1 | Portrait/landscape observer matrix | NEXT | Compare navigation-critical screens and anchors |
+| P1 | Screen observer pre/postconditions | NEXT | Define visible proof for each transition |

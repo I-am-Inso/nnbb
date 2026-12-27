@@ -434,3 +434,15 @@ RECHECK_03 отсутствует в текущем индексе; не при�
 - Смена auth subject во время активного героя вызывает безопасный выход из текущего hero и повторный вход в roster другого аккаунта.
 
 Следующий приоритет: room-specific handoffs/recovery для Shop, Fountain, Treasure Door, TrapLab и Atlas Tower.
+
+
+## 26. RECHECK_35 — room handoffs and recovery (2026-12-27)
+
+Отчёт: RECHECK_35.md.
+
+- Shop room: shop_overlay_open блокирует room clear; закрытие overlay снимает флаг и возобновляет run; online stock/buy использует scope guards и async response.
+- Fountain: отдельный commit point внутри ритуала (~4.22 s); до commit cancel не применяет эффект, после commit отменяется только presentation.
+- Treasure Door: ключ расходуется и дверь становится open до cinematic; receipt проверяет run/room/tile; Back/focus/resize отменяют только presentation.
+- TrapLab: отдельный simulation loop и сериализованный chamber state; settlement требует reward claimed или defeat HP<=0. TrapLab не имеет отдельного Back candidate; системный Back может открыть Retreat confirmation.
+- AtlasTowerFlow: pending statue/pick/blacksmith screens восстанавливаются из run state; Statue и обязательный in-run pick не закрываются обычным Back; Blacksmith Back сначала закрывает nested state, затем может выполнить Leave/clear node.
+- Следующий приоритет: portrait/landscape navigation matrix и screen observer pre/postconditions.
