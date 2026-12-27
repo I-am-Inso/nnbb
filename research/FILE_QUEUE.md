@@ -595,3 +595,18 @@ Detailed first-pass evidence: `RECHECK_24.md`.
 | P0 | Main back surfaces + RunController statuses | NEXT | Full modal stack/back dispatch and status transition matrix. |
 | P1 | Special room screen branches | TODO | shop/fountain/treasure/blacksmith/trap/event/boss as UI/state paths only. |
 | P1 | Transition interruption recovery | TODO | App close/focus loss during transition, modal and event outcome. |
+
+
+---
+
+## RECHECK_26 — run statuses, opening tutorial and special-room UI (2026-12-27)
+
+| Приоритет | Область | Статус | Следующий шаг |
+|---|---|---|---|
+| P0 | Six RunController statuses | DONE | Status semantics and has_active_run distinction documented. |
+| P0 | Opening tutorial navigation mode | FIRST PASS DONE | Fixed floor, hidden minimap, stage gates and stage transitions documented. |
+| P0 | Back dispatcher edge cases | DONE | Empty-action EventModal/Echo; MetaMap Back only dismisses confirmation; flee separate. |
+| P0 | Special room screen branches | FIRST PASS DONE | Shop/fountain/treasure/trap/boss/outro high-level paths documented. |
+| P0 | Pause owner inventory | NEXT | Find every pause start/release and cancellation/recovery pairing. |
+| P1 | 55 scene UI anchors | NEXT | Main.tscn → attached scenes/scripts → stable control paths/z-order. |
+| P1 | App interruption during transitions | TODO | Focus loss/pause/process recreation and stale overlay cleanup. |
