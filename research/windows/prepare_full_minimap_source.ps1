@@ -12,7 +12,7 @@ $ExpectedGdcSha256 = '5851F1D52BA78B4160F4AF4F6AB40B01BD80DD4D076C879D09977F1BDE
 $GdreVersion = 'v2.7.4'
 $GdreUrl = 'https://github.com/GDRETools/gdsdecomp/releases/download/v2.7.4/GDRE_tools-v2.7.4-windows.zip'
 $ExpectedGdreZipSha256 = 'AF24C563EEE501EFFB194D83595DE64696C32547B2246034DBFB891A24BFA0AD'
-$PatcherUrl = 'https://raw.githubusercontent.com/I-am-Inso/nnbb/42310e0d76b297c34274bdba655a9367cacc420f/research/patches/patch_full_minimap.py'
+$PatcherUrl = 'https://raw.githubusercontent.com/I-am-Inso/nnbb/c55cc02b9befbdfc2529c6e5db984ed42d20dd6c/research/patches/patch_full_minimap.py'
 
 function Write-Stage([string]$Message) {
     Write-Host "`n=== $Message ===" -ForegroundColor Cyan
@@ -64,7 +64,7 @@ try {
 
     Write-Stage 'Decompile only the target GDScript'
     $DecompileLog = Join-Path $WorkDir 'decompile.log'
-    & $GdreExe.FullName --headless "--decompile=$GdcPath" "--output=$RecoveredDir" *> $DecompileLog
+    & $GdreExe.FullName --headless "--decompile=$GdcPath" --bytecode=4.5.0 "--output=$RecoveredDir" *> $DecompileLog
     $DecompileExitCode = $LASTEXITCODE
     if ($DecompileExitCode -ne 0) {
         Get-Content -LiteralPath $DecompileLog -Tail 80 | Write-Host
