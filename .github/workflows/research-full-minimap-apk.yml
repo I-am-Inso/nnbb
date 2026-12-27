@@ -9,6 +9,7 @@ on:
     paths:
       - "research/patches/patch_full_minimap.py"
       - "research/patches/test_patch_full_minimap.py"
+      - "research/patches/validate_gdscript_patch.py"
       - "research/windows/prepare_full_minimap_source.ps1"
       - ".github/workflows/research-full-minimap-apk.yml"
 
@@ -27,7 +28,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Compile Python files
-        run: python -m py_compile research/patches/patch_full_minimap.py research/patches/test_patch_full_minimap.py
+        run: python -m py_compile research/patches/patch_full_minimap.py research/patches/test_patch_full_minimap.py research/patches/validate_gdscript_patch.py
       - name: Run patch safety tests
         run: python -m unittest discover -s research/patches -p 'test_patch_full_minimap.py' -v
       - name: Validate Windows PowerShell syntax
