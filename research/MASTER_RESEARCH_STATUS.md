@@ -419,3 +419,18 @@ RECHECK_03 отсутствует в текущем индексе; не при�
 - Generic styled Cancel button и Back могут иметь разные callback paths. Back на chest warning не descends; Back на condition-removal confirmation не снимает condition; League Run dialog Back использует отдельный title-navigation callback.
 
 Следующий приоритет: online/League account flow и room-specific handoffs/recovery.
+
+
+## 25. RECHECK_34 — online / League account and character lifecycle (2026-12-27)
+
+Отчёт: RECHECK_34.md.
+
+- Разделены league mode, auth state, awaiting-auth и active online hero; online roster не равен загруженному персонажу.
+- Main Menu age gate определяет видимость Login/Continue Online; Play Offline остаётся отдельным путём.
+- Login открывает PurchaseAccountPanel и после signed_in входит в online; Continue Online пытается восстановить remembered session; Play Offline запрещает League network и освобождает auth session.
+- Account response строит roster; Create идёт через Character Select → server character_create → roster append → отдельный character_load.
+- Character load проверяет selected character id и auth subject, распаковывает progression и учитывает kept-save revision/nonces.
+- LeagueClient проверяет network/auth/session epoch и отбрасывает stale responses; Main дополнительно отбрасывает left_online/left_character.
+- Смена auth subject во время активного героя вызывает безопасный выход из текущего hero и повторный вход в roster другого аккаунта.
+
+Следующий приоритет: room-specific handoffs/recovery для Shop, Fountain, Treasure Door, TrapLab и Atlas Tower.

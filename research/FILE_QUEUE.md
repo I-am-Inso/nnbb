@@ -704,3 +704,15 @@ Detailed first-pass evidence: `RECHECK_24.md`.
 | P0 | Salvage mark/preview/commit | DONE | Не смешивать offline и server-backed League paths |
 | P0 | Generic confirmation Back vs Cancel | FIRST PASS DONE | Проверить оставшиеся call sites и nested dialogs |
 | P1 | Descend chest warning | DONE | Проверять postcondition после route resolution |
+
+
+## RECHECK_34 — online / League account lifecycle
+
+| Приоритет | Область | Статус | Следующий шаг |
+|---|---|---|---|
+| P0 | Offline / Login / Continue Online / Back | DONE | Keep distinct entry paths and age gate |
+| P0 | Auth restore / email / social capability gates | FIRST PASS DONE | Account deletion, purchase restore and bank reconciliation details |
+| P0 | League account → roster | DONE | Verify room handoffs only after active hero |
+| P0 | Online create → character_load | DONE | Preserve server create and load as separate states |
+| P0 | Stale response / auth subject guards | DONE | Apply to room transitions and interrupted requests |
+| P1 | Room-specific handoffs/recovery | NEXT | Shop, fountain, treasure door, TrapLab, Atlas Tower |
