@@ -769,3 +769,15 @@ Detailed first-pass evidence: `RECHECK_24.md`.
 | P1 | Remaining dynamic CanvasLayers | PARTIAL | Find any missing Back candidates and restore paths |
 | P1 | Full script/scene coverage audit | TODO | 252 GDScripts + 23 gameplay PackedScenes |
 | PARKED | IdlePicker / OfflineReport / Cosmetics / ActiveSkills | PAUSED BY SCOPE | Do not expand without request |
+
+
+## RECHECK_39 — Back surface completeness
+
+| Приоритет | Область | Статус | Следующий шаг |
+|---|---|---|---|
+| P0 | CanvasLayer vs Back candidate inventory | FIRST PASS DONE | Final callable/visibility/parent-owner audit |
+| P0 | PetAdoptionReveal parent close semantics | DONE | Keep first close distinct from parent close |
+| P0 | RatePromptPanel system Back | STATIC RISK | Inspect safe source-level remediation; no edits |
+| PARKED | SplitScreenIntroOverlay / boss intro | OUT OF SCOPE | Do not resume combat path |
+| P1 | StudioIntro / LoreCodex / Tutorial Index | NEXT | Non-combat interactive surface audit |
+| P1 | Full 252 GDScript / 23 gameplay scene coverage | TODO | Confirm no navigation-critical gaps |

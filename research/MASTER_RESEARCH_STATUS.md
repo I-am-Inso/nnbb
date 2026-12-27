@@ -487,3 +487,16 @@ RECHECK_03 отсутствует в текущем индексе; не при�
 - Classified remaining exported UI PackedScenes; IdlePicker/OfflineReport/Cosmetics/ActiveSkills/Subclass progression remain parked as scope requires.
 
 Следующий приоритет: remaining navigation-critical scene links and dynamic CanvasLayers, then full 252-script/23-gameplay-PackedScene coverage audit.
+
+
+## 30. RECHECK_39 — Back-surface completeness and uncovered edge cases (2026-12-27)
+
+Отчёт: RECHECK_39.md.
+
+- Сопоставлены 35 CanvasLayer scripts с Main._back_surface_entries(); разделены interactive Back surfaces, parent-owned overlays, passive visuals и intentional no-op story surfaces.
+- PetAdoptionReveal управляется через CosmeticsPanel: первый Back закрывает reveal и сохраняет current/default name; при rename=true Back закрывает без named commit; следующий Back закрывает CosmeticsPanel.
+- RatePromptPanel layer 70 имеет локальный ui_cancel handler, но отсутствует в Main Back candidate list. При Android system notification и видимом Hub возможен fallback в _on_hub_characters_pressed() вместо Later — STATIC RISK, runtime не проверялся.
+- SplitScreenIntroOverlay отсутствует в Back list; boss intro/combat path parked per user priority, дальнейший анализ не выполнялся.
+- Passive visual CanvasLayers и deliberate no-op finale surfaces не следует автоматически считать пропущенными Back handlers.
+
+Следующий приоритет: remaining non-combat interactive surfaces (StudioIntro, LoreCodex, Tutorial Index, RatePrompt) and full Back candidate registry audit.
