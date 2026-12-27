@@ -10,6 +10,12 @@ patcher = importlib.util.module_from_spec(spec)
 assert spec and spec.loader
 spec.loader.exec_module(patcher)
 
+VALIDATOR_PATH = Path(__file__).with_name("validate_gdscript_patch.py")
+validator_spec = importlib.util.spec_from_file_location("validate_gdscript_patch", VALIDATOR_PATH)
+validator = importlib.util.module_from_spec(validator_spec)
+assert validator_spec and validator_spec.loader
+validator_spec.loader.exec_module(validator)
+
 FIXTURE = '''var _secret_hidden: Dictionary = {}
 var _secret_opening_cover: Dictionary = {}
 var _cracked_walls: Array = []
@@ -122,6 +128,14 @@ class PatchTests(unittest.TestCase):
         self.assertEqual(FIXTURE[end:], without_helper[pend:])
         self.assertIn("func _architecture_known(tile: Vector2i) -> bool:", without_helper)
         self.assertIn("return not _is_fogged(tile.x, tile.y)", without_helper)
+
+    def test_builds_godot_syntax_probe(self):
+        patched = patcher.patch_source(FIXTURE)
+        probe = validator.make_probe(patched)
+        self.assertIn("func _minimap_secret_boundary() -> Dictionary:", probe)
+        self.assertIn("if x >= row_width:", probe)
+        self.assertIn("secret_boundary.has(tile)", probe)
+        self.assertIn("not secret_boundary.has(_stairs_tile)", probe)
 
     def test_refuses_double_patch(self):
         patched = patcher.patch_source(FIXTURE)
