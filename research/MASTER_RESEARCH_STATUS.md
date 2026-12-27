@@ -362,3 +362,16 @@ RECHECK_03 отсутствует в текущем индексе; не при�
 - Slot/event/map/tutorial/trap child controls are created dynamically; absolute coordinates and button indexes are not stable identifiers.
 
 Следующий этап: Main scene + dynamic control tree, panel-by-panel semantic anchors, touch input routing and portrait/landscape comparison.
+
+
+## 21. RECHECK_30 — Main scene tree and dynamic navigation surfaces (2026-12-27)
+
+Отчёт: `RECHECK_30.md`.
+
+- Изучен Main PackedScene binary: единый UIRoot/SafeAreaRoot со статическими MainMenu, Hub, CharacterSelect, TierSelect, RunPanel, Results и modal/overlay surfaces.
+- RunPanel содержит DungeonViewport/WorldViewport/DungeonFloorView и nested FightOverlay; FightOverlay — под-состояние RunPanel, не отдельный top-level screen.
+- MetaMapSelectOverlay static children: ContentPanel, MapDimOverlay, StatusScrimTop, ContentBox, Header, DungeonNameLabel, LayerProgressLabel, MapMargin, MetaMapView, KeysHeldBar, CloseButton; confirm/escape panels динамические.
+- MetaMapView/EventModal/SlotPickerPanel/ContinueGamePanel PackedScenes являются thin root controls; карты/choices/slot cards/confirm controls строятся runtime.
+- SlotPickerPanel/ContinueGamePanel dynamically added under SafeAreaRoot; transient CanvasLayers include slot/dungeon transitions, new-game intro, dungeon outro, fountain/lore/treasure/elite presentations; TrapLabNative and AtlasTower screens instantiate on demand.
+
+Следующий этап: полный signal/callback map навигационных controls, динамические enabled/disabled условия, topmost CanvasLayer/z-order и portrait/landscape layouts.

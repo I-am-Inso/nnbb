@@ -652,3 +652,18 @@ Detailed first-pass evidence: `RECHECK_24.md`.
 | P1 | Main scene + runtime control tree | NEXT | Exact stable semantic anchors for every navigation screen. |
 | P1 | Touch routing/gesture competition | PARTIAL | Viewport, MetaMap, scroll, tutorial and overlay input priority. |
 | P1 | Portrait vs landscape screen matrix | TODO | Run, map, slot, event, tutorial, trap and results. |
+
+
+---
+
+## RECHECK_30 — Main scene tree and dynamic navigation surfaces (2026-12-27)
+
+| Приоритет | Область | Статус | Следующий шаг |
+|---|---|---|---|
+| P0 | Main PackedScene screen inventory | FIRST PASS DONE | Full navigation signal/callback map. |
+| P0 | RunPanel nested FightOverlay | CONFIRMED | Keep as hierarchical state, not independent screen. |
+| P0 | MetaMapSelectOverlay static/dynamic controls | DONE | Confirmation panels are dynamic. |
+| P0 | Event/slot/continue thin scenes | DONE | Runtime choices/cards/confirm controls built by scripts. |
+| P1 | Topmost CanvasLayer/z-order | NEXT | Modal precedence and back-surface map. |
+| P1 | Portrait/landscape control layout | TODO | Navigation-critical surfaces. |
+| P1 | Enabled/disabled conditions | TODO | Every primary screen transition control. |
