@@ -288,3 +288,26 @@ Import metadata для дверей задаёт тип CompressedTexture2D и �
 
 
 В заголовке этого файла дополнительно прочитаны `pack_flags=0` и `file_base=104`. Следовательно, расширение `.sparsepck` само по себе не доказывает, что внутри выставлен флаг Godot `PACK_SPARSE_BUNDLE`; при анализе и патчинге нужно ориентироваться на фактический заголовок и список файлов PCK, а не только на имя.
+
+
+## 16. Фактическая конфигурация Android Godot runtime (2026-12-27)
+
+Проверена не типовая сборка Godot, а библиотека из извлечённого ARM64 split APK:
+
+- Файл: `lib/arm64-v8a/libgodot_android.so`.
+- SHA-256: `b4085c7f15575246530474b1fa4291c70e4a8177173d2d6fc597300208cac282`.
+- GitHub Actions run: [52100395713](https://github.com/I-am-Inso/nnbb/actions/runs/52100395713), artifact `godot-android-runtime-inspection`.
+- В строках библиотеки указана версия **Godot Engine v4.6.3.stable.official**.
+- В библиотеке найдено сообщение движка: `--main-pack is attempting to load from outside of the executable, but this Godot binary was compiled without support for path overrides. Aborting.`
+- Там же указано, что для поддержки такого режима Godot нужно собирать с параметром SCons `disable_path_overrides=no`.
+
+Это прямое подтверждение конфигурации именно игрового Android runtime: передать ему путь к PCK в общей памяти или произвольном каталоге приложения через `--main-pack` нельзя. Для этого потребовалась бы другая сборка движка.
+
+Файл `assets/_cl_`, который Android Godot launcher читает как встроенные параметры командной строки, содержит только параметры режима XR, полноэкранного режима и цвета фона. Параметра внешнего PCK там нет.
+
+Важно различать версии:
+- PCK/project header указывает engine version 4.6.3.
+- GDScript bytecode, распознанный GDRETools, — 4.5.0-stable (GDSC header version 101).
+- Это разные версии формата; для патча GDC сохраняем исходный bytecode 4.5.0, но фактический runtime игры — Godot 4.6.3.
+
+Вывод: внешний PCK через штатный Android `--main-pack` — не рабочий способ применить патч к уже установленной игре. Загрузка дополнительного PCK через GDScript возможна в Godot только если сам проект реализовал такую систему; наличие такой системы в игре пока не подтверждено.
