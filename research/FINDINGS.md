@@ -285,3 +285,6 @@ Import metadata для дверей задаёт тип CompressedTexture2D и �
 - engine version fields: 4.6.3.
 
 При этом GDRETools в decompile log определяет bytecode скомпилированных GDScript как `ebc36a7 (4.5.0-stable)`, а GDC-заголовок имеет версию 101. Это не следует смешивать: версия PCK/engine и версия GDScript bytecode — разные поля. Для замены скрипта компиляция должна сохранять исходный bytecode 4.5.0 (version 101), а при обновлении `assets.sparsepck` нужно сохранить совместимость PCK format version 3.
+
+
+В заголовке этого файла дополнительно прочитаны `pack_flags=0` и `file_base=104`. Следовательно, расширение `.sparsepck` само по себе не доказывает, что внутри выставлен флаг Godot `PACK_SPARSE_BUNDLE`; при анализе и патчинге нужно ориентироваться на фактический заголовок и список файлов PCK, а не только на имя.
