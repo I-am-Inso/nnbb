@@ -552,4 +552,18 @@ RECHECK_03 отсутствует в текущем индексе; не при�
 - Hub popup reveal is owned by Main; Back closes the popup rather than reversing page history.
 - Skill mechanics remain parked; only the Hub page wrapper is documented.
 
-Следующий приоритет: remaining non-combat CanvasLayers and full 252-script/23-gameplay-scene coverage audit.
+Следующий приоритет: navigation-critical 252-script/23-gameplay-scene coverage, focusing on dungeon state, room handoffs, UI, pause and restore. Skills/combat mechanics remain parked.
+
+
+## 35. RECHECK_44 — Dungeon condition overlay lifecycle (2026-12-27)
+
+Отчёт: RECHECK_44.md.
+
+- Main owns one DungeonConditionOverlay/DungeonConditionCard and reparents it between Tier Select, Atlas and SafeAreaRoot; it is a host overlay, not a base screen or independent CanvasLayer.
+- Pre-run mode reads pending preparation state and permits Apply/Remove; in-run mode reads the active run snapshot, is read-only and pauses the run timer until closed.
+- RunPanel condition icons are the in-run entry point; a stationary character while this card is open is expected because simulation is paused.
+- Remove confirmation is nested under the overlay. Android Back closes the parent card and destroys the confirmation, but does not invoke the destructive remove callback.
+- Sequence guards and busy checks protect offline mutations; League tablet path is only statically traced.
+- No combat/skill mechanics, APK build, bot changes or phone tests.
+
+Следующий приоритет: continue the 252-script/23-scene audit on dungeon navigation, room-specific UI handoffs, pause ownership, restore and state transitions; keep skills/combat parked.
