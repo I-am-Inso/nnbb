@@ -68,7 +68,7 @@ class PatchTests(unittest.TestCase):
         patched = patcher.patch_source(FIXTURE)
         body = patcher._snapshot_body(patched)
         self.assertIn("if x >= row_width:", body)
-        self.assertNotIn("bool(fog_row[x])", body)
+        self.assertIn("_opening_floor and x < fog_width and bool(fog_row[x])", body)
         self.assertIn("if sight_ready and _fog_classes[y * width + x] == _FOG_CLASS_CURRENT:", body)
         self.assertIn("cells[offset + 2] = 255", body)
         self.assertIn("cells[offset + 3] = 255", body)
@@ -95,11 +95,12 @@ class PatchTests(unittest.TestCase):
         self.assertIn("not _secret_hidden.has(_stairs_tile)", body)
         self.assertIn("not _secret_opening_cover.has(_stairs_tile)", body)
         self.assertIn("not secret_boundary.has(_stairs_tile)", body)
-        self.assertNotIn("_architecture_known(_stairs_tile)", body)
+        self.assertIn("_architecture_known(_stairs_tile) if _opening_floor else (", body)
 
     def test_tutorial_suppression_is_preserved_by_default(self):
         body = patcher._snapshot_body(patcher.patch_source(FIXTURE))
         self.assertIn('"suppressed": _opening_floor', body)
+        self.assertIn("_opening_floor and x < fog_width", body)
 
     def test_optional_tutorial_enable(self):
         patched = patcher.patch_source(FIXTURE, include_opening_tutorial=True)
