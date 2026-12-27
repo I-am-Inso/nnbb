@@ -567,3 +567,18 @@ RECHECK_03 отсутствует в текущем индексе; не при�
 - No combat/skill mechanics, APK build, bot changes or phone tests.
 
 Следующий приоритет: continue the 252-script/23-scene audit on dungeon navigation, room-specific UI handoffs, pause ownership, restore and state transitions; keep skills/combat parked.
+
+
+## 36. RECHECK_45 — Atlas of Scars descent picker and run-start recovery (2026-12-27)
+
+Отчёт: RECHECK_45.md.
+
+- Atlas descent picker is a Main-owned CanvasLayer (layer 64); Main explicitly registers it as an Android Back candidate. Cancel/Back closes selection without consuming the pending sigil.
+- Picker validates the exact pending sigil and lists only dungeons returned as unlocked for that Atlas depth; selected profile dungeon is used when still available, otherwise first unlocked entry.
+- Offline descent revalidates the sigil and target dungeon in RunLifecycleService. Prepared descent has explicit rollback of profile, run state, RNG and bookkeeping if save fails.
+- Unprepared offline descent clears the pending sigil after in-memory run creation and then relies on Main's asynchronous autosave; crash consistency in that window remains unverified.
+- Online descent uses server run_start journal/retry/response validation before creating local League run state; no live account was exercised.
+- After transition cover, Main revalidates active run_id before rebuilding RunPanel.
+- No combat/skill mechanics, APK build, bot changes or phone tests.
+
+Следующий приоритет: continue navigation-critical coverage of remaining gameplay scripts/scenes, especially room-specific screens and state restoration; keep combat/skills parked.
