@@ -743,3 +743,16 @@ Detailed first-pass evidence: `RECHECK_24.md`.
 | P0 | Action pre/postconditions | FIRST PASS DONE | Final observer coverage audit |
 | P1 | Remaining imported UI resources and PackedScenes | NEXT | Link assets to screen states |
 | P1 | 252 GDScript + 55 PackedScene coverage audit | TODO | Confirm no navigation-critical gaps |
+
+
+## RECHECK_37 — chest receipts and remaining scene coverage
+
+| Приоритет | Область | Статус | Следующий шаг |
+|---|---|---|---|
+| P0 | Chest reward commit vs presentation | DONE | Keep run state authoritative |
+| P0 | Chest receipt queue / Back / pause | DONE | One Back may reveal; another closes |
+| P0 | RemoteControl internal event signal | DONE | Debug socket disabled does not imply signal disabled |
+| P1 | SettingsPanel / EnemyRosterPanel / DungeonConditionCard | NEXT | Navigation-critical states only |
+| P1 | Remaining exported gameplay PackedScenes | PARTIAL | Attached scripts and dynamic children |
+| P1 | IdlePicker / OfflineReport / Cosmetics | PARKED | Revisit only if scope expands |
+| P1 | 252 GDScript coverage audit | TODO | Confirm all navigation-critical scripts covered |

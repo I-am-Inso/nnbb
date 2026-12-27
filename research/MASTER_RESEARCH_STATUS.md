@@ -461,3 +461,17 @@ RECHECK_03 отсутствует в текущем индексе; не при�
 - Research remains incomplete: remaining imported UI resources/scenes and final coverage audit of 252 GDScripts + 55 PackedScenes.
 
 Следующий проход: remaining dynamic UI surfaces and imported screen resources, then full file coverage audit.
+
+
+## 28. RECHECK_37 — chest reward receipt and release event signal (2026-12-27)
+
+Отчёт: RECHECK_37.md.
+
+- Уточнено различие RemoteControl debug TCP server и внутреннего event_emitted signal: non-debug build выключает remote server, но emit_event() испускает signal до _enabled guard.
+- RunController сначала применяет chest rewards к state, затем создаёт immutable receipt с currency/item deltas; ChestPresentation показывает receipt, а не выдаёт loot.
+- ChestPresentation держит очередь receipts; Back во время opening раскрывает reward, следующий допустимый Back закрывает; следующая запись открывается без освобождения общего pause owner.
+- Main resumes run only after the whole chest receipt queue finishes, then drains deferred drops and may settle TrapLab.
+- Restore resets presentation UI/seen IDs; persisted reward state remains authoritative.
+- Подтверждена инвентаризация 55 PackedScenes: 23 gameplay/UI + 32 hero looks; attached scripts and static-vs-dynamic scene complexity recorded.
+
+Следующий приоритет: remaining navigation-critical UI scripts and exported PackedScene coverage.
