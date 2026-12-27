@@ -847,3 +847,17 @@ Detailed first-pass evidence: `RECHECK_24.md`.
 | P1 | 252 GDScript / 23 gameplay scenes | NEXT | Continue navigation-critical coverage |
 | P1 | Room-specific UI handoffs and restore | NEXT | Audit remaining non-combat paths |
 | PARKED | Skills/combat mechanics | OUT OF SCOPE | Do not resume unless user changes priority |
+
+
+## RECHECK_45 — Atlas of Scars descent picker and run-start recovery
+
+| Приоритет | Область | Статус | Следующий шаг |
+|---|---|---|---|
+| P0 | Picker validation, unlocked list and default selection | DONE | Keep sigil identity check before showing choices |
+| P0 | Cancel/Android Back leaves pending sigil intact | DONE | Keep explicit Main Back candidate |
+| P0 | Prepared descent rollback on save failure | CONFIRMED | Preserve as distinct transaction path |
+| P1 | Unprepared descent async autosave window | STATIC RISK | Crash consistency not yet runtime-verified |
+| P1 | Online run_start journal/retry/local commit | PARTIAL | Static path only; live server not exercised |
+| P0 | Transition run_id revalidation | DONE | Do not assume original run survives transition |
+| P1 | Remaining room-specific screens and restore | NEXT | Continue navigation-critical coverage |
+| PARKED | Combat/skills mechanics | OUT OF SCOPE | Do not resume unless user changes priority |
