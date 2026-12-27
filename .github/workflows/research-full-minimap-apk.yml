@@ -124,17 +124,34 @@ jobs:
           PY
           echo "COMPILED_GDC=$COMPILED" >> "$GITHUB_ENV"
 
-      - name: Replace one script in APK staging tree
+      - name: Patch sparse PCK or loose script
         shell: bash
         run: |
           set -euo pipefail
           test -f assets/scenes/DungeonFloorView.gdc
+          PCK="$GITHUB_WORKSPACE/assets/assets.sparsepck"
+          if [ -f "$PCK" ]; then
+            "$GDRE_TOOL" --headless --list-files="$PCK" > "$RUNNER_TEMP/sparsepck-list.txt" 2>&1
+            if grep -q 'DungeonFloorView.gdc' "$RUNNER_TEMP/sparsepck-list.txt"; then
+              echo "Target script is listed in assets.sparsepck; patching pack as well as APK loose asset."
+              "$GDRE_TOOL" --headless --pck-patch="$PCK" \
+                --patch-file="$COMPILED_GDC=res://scenes/DungeonFloorView.gdc" \
+                --output="$RUNNER_TEMP/assets.sparsepck" > "$RUNNER_TEMP/pck-patch.log" 2>&1
+              "$GDRE_TOOL" --headless --list-files="$RUNNER_TEMP/assets.sparsepck" > "$RUNNER_TEMP/patched-sparsepck-list.txt" 2>&1
+              grep -q 'DungeonFloorView.gdc' "$RUNNER_TEMP/patched-sparsepck-list.txt"
+              cp "$RUNNER_TEMP/assets.sparsepck" "$PCK"
+            else
+              echo "Target script is not listed in assets.sparsepck; using loose asset."
+            fi
+          else
+            echo "assets.sparsepck not found; using loose asset."
+          fi
           cp "$COMPILED_GDC" assets/scenes/DungeonFloorView.gdc
           # Old APK v1 signature metadata is invalid after re-signing.
           find META-INF -maxdepth 1 -type f \
             \( -iname '*.RSA' -o -iname '*.DSA' -o -iname '*.EC' -o -iname '*.SF' -o -iname 'MANIFEST.MF' \) \
             -delete 2>/dev/null || true
-          echo "Only assets/scenes/DungeonFloorView.gdc was replaced."
+          echo "Patched compiled script and, when needed, the sparse PCK.";
 
       - name: Repack APK
         shell: bash
