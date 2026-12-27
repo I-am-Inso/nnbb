@@ -375,3 +375,19 @@ RECHECK_03 отсутствует в текущем индексе; не при�
 - SlotPickerPanel/ContinueGamePanel dynamically added under SafeAreaRoot; transient CanvasLayers include slot/dungeon transitions, new-game intro, dungeon outro, fountain/lore/treasure/elite presentations; TrapLabNative and AtlasTower screens instantiate on demand.
 
 Следующий этап: полный signal/callback map навигационных controls, динамические enabled/disabled условия, topmost CanvasLayer/z-order и portrait/landscape layouts.
+
+
+## 22. RECHECK_31 — navigation callback graph and first-run path correction (2026-12-27)
+
+Отчёт: `RECHECK_31.md`.
+
+**Correction to RECHECK_24:** Character Select does not always lead to Tier Select. For a first-run profile (`ascendancy_completed=false`), Character Start bypasses Hub/Tier Select and starts the fixed `dungeon_rat_nest` T1 opening tutorial. Established profiles return to Hub, then use Dungeon CTA → Tier Select → run.
+
+- Mapped main navigation controls and callbacks: New Game, Continue, slot, Character Select, Tier Select, Descend, Escape, MetaMap Enter, Event choice/Continue, Results Back/Run Again.
+- Main Menu visibility depends on league mode, age eligibility and remembered online session; Continue disabled when no filled slots or cloud restore pending.
+- Tier Start gate: preparation busy, condition overlay, locked state, duplicate start tap; paywall-locked option can still be enabled to open paywall.
+- Descend requires stairs_choice or room_clear_descend_armed, no transition/overweight; unclaimed chest creates separate confirmation; resolve_stairs_choice can own transition.
+- Escape requires can_escape, confirmation and successful end_run save; save failure leaves run active.
+- Results actions gated by reveal and league settlement; Run Again may route to Atlas/Sigils instead of Tier Select.
+
+Следующий этап: full modal confirmation/back map, topmost z-order, screen-arrived postconditions and online/league account flow.

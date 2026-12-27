@@ -667,3 +667,17 @@ Detailed first-pass evidence: `RECHECK_24.md`.
 | P1 | Topmost CanvasLayer/z-order | NEXT | Modal precedence and back-surface map. |
 | P1 | Portrait/landscape control layout | TODO | Navigation-critical surfaces. |
 | P1 | Enabled/disabled conditions | TODO | Every primary screen transition control. |
+
+
+---
+
+## RECHECK_31 — navigation callback graph and first-run correction (2026-12-27)
+
+| Приоритет | Область | Статус | Следующий шаг |
+|---|---|---|---|
+| P0 | New Game / Continue / slot / character / tier callbacks | FIRST PASS DONE | Complete modal confirmation/back routes. |
+| P0 | First-run vs established profile flow | DONE | First-run Character Start directly enters Rat Nest T1 tutorial; established profile returns Hub. |
+| P0 | Descend / Escape / Results gates | DONE | Include chest warning, save failure, reveal and league settlement. |
+| P0 | Main Menu conditional visibility | DONE | League mode, age, remembered session, save/cloud state. |
+| P1 | Topmost z-order and Back precedence | PARTIAL | Full modal stack and screen-specific close callbacks. |
+| P1 | Online/league account screen flow | TODO | Login/create/continue/restore branches. |
