@@ -610,3 +610,17 @@ Detailed first-pass evidence: `RECHECK_24.md`.
 | P0 | Pause owner inventory | NEXT | Find every pause start/release and cancellation/recovery pairing. |
 | P1 | 55 scene UI anchors | NEXT | Main.tscn → attached scenes/scripts → stable control paths/z-order. |
 | P1 | App interruption during transitions | TODO | Focus loss/pause/process recreation and stale overlay cleanup. |
+
+
+---
+
+## RECHECK_27 — pause owners and screen observer anchors (2026-12-27)
+
+| Приоритет | Область | Статус | Следующий шаг |
+|---|---|---|---|
+| P0 | Pause owner inventory | FIRST PASS DONE | Verify overlap/cleanup order and every force-resume caller. |
+| P0 | Main/RunPanel semantic anchors | FIRST PASS DONE | Map runtime-created children and exact visibility/disabled conditions. |
+| P0 | Gesture cancellation on pause/focus loss | CONFIRMED | Include in input transaction recovery. |
+| P0 | App interruption during transitions | NEXT | Trace each overlay/presentation focus-out and process recreation. |
+| P1 | Main scene + dynamic UI controls | PARTIAL | Static scene tree plus script-created children and z-order. |
+| P1 | Special-room scope/recovery | PARTIAL | Verify run/node/floor identity for all overlays and handoffs. |

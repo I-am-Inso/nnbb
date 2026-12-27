@@ -321,3 +321,16 @@ RECHECK_03 отсутствует в текущем индексе; не при�
 - Terminal completed does not guarantee immediate Results; DungeonOutroCinematic/finale can intervene.
 
 Следующий этап: полный inventory pause owners/room-type entry-exit call chains, затем Main.tscn and 55 scenes UI anchors, app interruption/recovery during transitions.
+
+
+## 18. RECHECK_27 — pause ownership and screen observer anchors (2026-12-27)
+
+Отчёт: `RECHECK_27.md`.
+
+- Полная первая карта pause owners: MetaMap, inventory, talent overlay, hub popup, shop, achievements, sigils, run settings, bestiary, active skills, escape confirm, condition details, fountain, lore, chest, treasure door, secret wall, fight journal, Atlas Tower screens.
+- Main имеет три разных слоя блокировки: pause depth, process guards и special presentation/view instances. TrapLab заменяет normal room simulation; tutorial reading может останавливать tick без pause depth.
+- `_resume_run_timer_if_needed()` уменьшает depth; `_force_resume_run_timer()` сбрасывает depth в ноль и закрывает run reference panels. Возможное пересечение owners отмечено STATIC RISK, не подтверждённый runtime bug.
+- Найдены устойчивые semantic paths для главного меню и Run Panel. Часть сцен — thin roots, дочерние controls/cards создаются динамически; статический scene tree недостаточен для всех экранов.
+- MetaMap touch gesture отменяется при focus loss/app pause; pause acquisition очищает незавершённые tile/prop gestures.
+
+Следующий этап: overlap/cleanup matrix для pause owners; все runtime-created controls; app interruption during transitions; room-type handoff scopes.

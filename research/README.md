@@ -77,7 +77,7 @@
 - [RECHECK_22.md](RECHECK_22.md) — item/affix inventory, runtime overlays, affix roll pipeline and unique drop conversion.
 - [ITEM_CATALOG_705.md](ITEM_CATALOG_705.md) — full 705-item and 53-unique-item index.
 - [AFFIX_CATALOG_RUNTIME_5480.md](AFFIX_CATALOG_RUNTIME_5480.md) — merged runtime affix catalog with 5,480 definitions.
-- [RECHECK_23.md](RECHECK_23.md) — weapon/defensive physical conversion, skill-level affixes and stat projection.\n- [RECHECK_24.md](RECHECK_24.md) — game screen flow, dungeon exploration state machine, Meta Map, transitions, Back handling, save/pause behavior and debug-only RemoteControl.\n- [RECHECK_25.md](RECHECK_25.md) — MetaMap hit-testing and pan, event modal/chains, tutorial blockers and slot overwrite confirmations.\n- [RECHECK_26.md](RECHECK_26.md) — six run statuses, opening tutorial navigation mode, Back edge cases and special-room UI branches.
+- [RECHECK_23.md](RECHECK_23.md) — weapon/defensive physical conversion, skill-level affixes and stat projection.\n- [RECHECK_24.md](RECHECK_24.md) — game screen flow, dungeon exploration state machine, Meta Map, transitions, Back handling, save/pause behavior and debug-only RemoteControl.\n- [RECHECK_25.md](RECHECK_25.md) — MetaMap hit-testing and pan, event modal/chains, tutorial blockers and slot overwrite confirmations.\n- [RECHECK_26.md](RECHECK_26.md) — six run statuses, opening tutorial navigation mode, Back edge cases and special-room UI branches.\n- [RECHECK_27.md](RECHECK_27.md) — pause owner inventory, simulation blocking layers, semantic UI anchors and gesture cancellation.
 
 
 ## Точка восстановления контекста
