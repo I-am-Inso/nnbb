@@ -274,3 +274,23 @@ RECHECK_03 отсутствует в текущем индексе; не при�
 - Four minion stats are gated by SUMMONS_ENABLED and flow to retinue, not ordinary hero DPS.
 
 Следующий этап: 53 unique item tuning mechanics and their per-ID consumers; then close full 82-key stat consumer map and craft/reforge/quality.
+
+
+## 15. RECHECK_24 — смена приоритета на game flow / dungeon exploration (2026-12-27)
+
+Отчёт: `RECHECK_24.md`.
+
+**Новое указание пользователя имеет приоритет над прежней очередью:** временно не исследовать skills, combat mechanics, damage, talents, builds, items/affixes. Сосредоточиться на том, как игра работает как автомат состояний для будущей screen-based автоматизации: переходы между экранами, меню/слоты/персонаж/выбор подземелья, вход/выход, Meta Map, исследование комнат, minimap/viewport, модальные окна, пауза, сохранения и восстановление.
+
+Подтверждения RECHECK_24:
+- Main — единый root/controller с переключением видимости панелей; экраны не являются независимыми сценами. Поверхности и modal/transition states нужно распознавать отдельно.
+- Новый run flow: Main Menu → Slot Picker → Character Select → Tier Select → Dungeon Transition → Run Panel. Continue flow: async save read → slot transition → restore → hub/run/results depending on run_state/status.
+- Подземелье — граф комнат: MetaMap node → floor state → исследование комнаты → stairs/descend → available children → MetaMap → выбор следующего node.
+- MetaMap selection — двухэтапная (выбор узла → confirm Enter → Main повторно валидирует и создаёт следующий floor); event nodes идут отдельным Event Modal path.
+- AWAITING_STAIRS — только готовность выхода; сама карта появляется после descend action/room-clear flow. Не путать status и открытый экран.
+- DungeonTransition и SlotTransition — реальные блокирующие состояния с cover/commit/reveal; фиксированные sleep-задержки ненадёжны.
+- Android Back обрабатывается центральным topmost-surface dispatcher; во время run без overlay может открыть retreat confirmation.
+- Save v33: run_state/profile/account; async read guard against stale slot/file/owner context; tmp+backup rotation. Autosave не гарантирован во время active combat/pending rewards, даже при app pause; подтверждать completion.
+- Найден debug-only RemoteControl: loopback 127.0.0.1:9876, debug build only, screenshot/tap/scene tree/UI describe/events/asserts/watches/clip. Не считать доступным в release и не строить на нём основной бот.
+
+**Текущий рабочий приоритет:** P0 — полная матрица screen/modal states и входов/выходов; MetaMapView graph presentation; event modal choices; RunController status transition matrix; app pause/resume/save recovery. P1 — 55 scenes UI anchors, input/gesture map, все 252 scripts классифицировать по screen/controller/service/presentation. Навыки/бой/предметы отложены.
