@@ -14,7 +14,7 @@ import sys
 CONSTANT_ANCHOR = "const _MINIMAP_EXIT_STEPS: int = 3\n"
 CONSTANT_PATCH = CONSTANT_ANCHOR + "const _MINIMAP_REVEAL_ALL: bool = true\n"
 OLD_KNOWN_GUARD = "\t\t\tif not _architecture_known(tile):\n\t\t\t\tcontinue\n"
-NEW_KNOWN_GUARD = "\t\t\tif not _MINIMAP_REVEAL_ALL and not _architecture_known(tile):\n\t\t\t\tcontinue\n"
+NEW_KNOWN_GUARD = "\t\t\tif _secret_hidden.has(tile) or _secret_opening_cover.has(tile):\n\t\t\t\tcontinue\n\t\t\tif not _MINIMAP_REVEAL_ALL and not _architecture_known(tile):\n\t\t\t\tcontinue\n"
 OLD_STAIRS = "\tvar stairs_known: bool = _stairs_tile != Vector2i.ZERO and _architecture_known(_stairs_tile)\n"
 NEW_STAIRS = "\tvar stairs_known: bool = _stairs_tile != Vector2i.ZERO and (_MINIMAP_REVEAL_ALL or _architecture_known(_stairs_tile))\n"
 
