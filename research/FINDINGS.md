@@ -274,3 +274,14 @@ Import metadata для дверей задаёт тип CompressedTexture2D и �
 - pass_7_solvability выполняет BFS от spawn до stairs.
 
 Подробности: research/GENERATION.md.
+
+
+## 10. Версии PCK и GDScript bytecode — разные значения
+
+По первым 64 байтам `assets/assets.sparsepck` подтверждён заголовок:
+
+- magic: `GDPC`;
+- PCK format version: 3;
+- engine version fields: 4.6.3.
+
+При этом GDRETools в decompile log определяет bytecode скомпилированных GDScript как `ebc36a7 (4.5.0-stable)`, а GDC-заголовок имеет версию 101. Это не следует смешивать: версия PCK/engine и версия GDScript bytecode — разные поля. Для замены скрипта компиляция должна сохранять исходный bytecode 4.5.0 (version 101), а при обновлении `assets.sparsepck` нужно сохранить совместимость PCK format version 3.
