@@ -96,8 +96,18 @@ class PatchTests(unittest.TestCase):
         self.assertIn('"suppressed": _opening_floor', body)
 
     def test_optional_tutorial_enable(self):
-        body = patcher._snapshot_body(patcher.patch_source(FIXTURE, include_opening_tutorial=True))
+        patched = patcher.patch_source(FIXTURE, include_opening_tutorial=True)
+        body = patcher._snapshot_body(patched)
         self.assertIn('"suppressed": false', body)
+        without_helper = patched.replace(patcher.SECRET_BOUNDARY_HELPER, "", 1)
+        start = FIXTURE.index(patcher.SNAPSHOT)
+        next_func = FIXTURE.find("\nfunc ", start + len(patcher.SNAPSHOT))
+        end = len(FIXTURE) if next_func < 0 else next_func
+        pstart = without_helper.index(patcher.SNAPSHOT)
+        pnext = without_helper.find("\nfunc ", pstart + len(patcher.SNAPSHOT))
+        pend = len(without_helper) if pnext < 0 else pnext
+        self.assertEqual(FIXTURE[:start], without_helper[:pstart])
+        self.assertEqual(FIXTURE[end:], without_helper[pend:])
 
     def test_changes_are_confined_to_snapshot_and_new_secret_mask_helper(self):
         patched = patcher.patch_source(FIXTURE)
