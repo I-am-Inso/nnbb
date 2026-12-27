@@ -1,4 +1,4 @@
-name: Experiment - full minimap APK
+name: Validate full-minimap source patch (no APK build)
 
 on:
   workflow_dispatch:
@@ -7,220 +7,28 @@ on:
       - "experiment/full-minimap"
     paths:
       - "research/patches/patch_full_minimap.py"
-
-concurrency:
-  group: full-minimap-${{ github.ref }}
-  cancel-in-progress: true
+      - "research/patches/test_patch_full_minimap.py"
+      - ".github/workflows/research-full-minimap-apk.yml"
 
 permissions:
   contents: read
 
 jobs:
-  build:
+  validate-patcher:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 5
     steps:
-      - name: Checkout extracted APK
+      - name: Checkout repository
         uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
-          fetch-depth: 1
-
-      - name: Prepare Java and Android build tools
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "17"
-
-      - name: Install Android SDK build tools
-        uses: android-actions/setup-android@v3
-        with:
-          packages: "build-tools;35.0.0"
-
-      - name: Add zipalign and apksigner to PATH
+          python-version: "3.12"
+      - name: Compile Python files
+        run: python -m py_compile research/patches/patch_full_minimap.py research/patches/test_patch_full_minimap.py
+      - name: Run patch safety tests
+        run: python -m unittest discover -s research/patches -p 'test_patch_full_minimap.py' -v
+      - name: Confirm workflow is validation-only
         shell: bash
         run: |
-          set -euo pipefail
-          echo "$ANDROID_HOME/build-tools/35.0.0" >> "$GITHUB_PATH"
-
-      - name: Download GDRETools
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/gdre"
-          curl -fL --retry 3 \
-            "https://github.com/GDRETools/gdsdecomp/releases/download/v2.7.4/GDRE_tools-v2.7.4-linux.zip" \
-            -o "$RUNNER_TEMP/gdre-tools.zip"
-          unzip -q "$RUNNER_TEMP/gdre-tools.zip" -d "$RUNNER_TEMP/gdre"
-          TOOL="$(find "$RUNNER_TEMP/gdre" -type f -iname 'gdre_tools*' -perm -u+x -print -quit)"
-          test -n "$TOOL"
-          echo "GDRE_TOOL=$TOOL" >> "$GITHUB_ENV"
-          "$TOOL" --version || true
-
-      - name: Recover editable Godot project
-        shell: bash
-        run: |
-          set -uo pipefail
-          OUT="$RUNNER_TEMP/recovered"
-          LOG="$RUNNER_TEMP/recover.log"
-          rm -rf "$OUT"
-          mkdir -p "$OUT"
-          recovered=""
-          for input in "$GITHUB_WORKSPACE/assets" "$GITHUB_WORKSPACE"; do
-            echo "Trying recovery input: $input" | tee -a "$LOG"
-            rm -rf "$OUT"
-            mkdir -p "$OUT"
-            if "$GDRE_TOOL" --headless --recover="$input" --output="$OUT" >> "$LOG" 2>&1; then
-              project_file="$(find "$OUT" -name project.godot -type f -print -quit)"
-              if [ -n "$project_file" ]; then
-                recovered="$(dirname "$project_file")"
-                break
-              fi
-            fi
-          done
-          if [ -z "$recovered" ]; then
-            echo "ERROR: GDRETools did not produce project.godot." | tee -a "$LOG"
-            tail -n 160 "$LOG"
-            exit 1
-          fi
-          echo "RECOVERED_PROJECT=$recovered" >> "$GITHUB_ENV"
-          echo "Recovered project: $recovered" | tee -a "$LOG"
-          find "$recovered" -name DungeonFloorView.gd -type f -print
-
-      - name: Apply isolated minimap patch
-        shell: bash
-        run: |
-          set -euo pipefail
-          SOURCE="$(find "$RECOVERED_PROJECT" -name DungeonFloorView.gd -type f -print -quit)"
-          test -n "$SOURCE"
-          python research/patches/patch_full_minimap.py "$SOURCE" "$SOURCE" --diff
-          echo "PATCHED_SOURCE=$SOURCE" >> "$GITHUB_ENV"
-
-      - name: Compile patched GDScript for Godot 4.5
-        shell: bash
-        run: |
-          set -uo pipefail
-          mkdir -p "$RUNNER_TEMP/compiled"
-          LOG="$RUNNER_TEMP/compile.log"
-          if ! "$GDRE_TOOL" --headless --compile="$PATCHED_SOURCE" --bytecode=4.5.0 --output="$RUNNER_TEMP/compiled" > "$LOG" 2>&1; then
-            cat "$LOG"
-            exit 1
-          fi
-          cat "$LOG"
-          COMPILED="$(find "$RUNNER_TEMP/compiled" -type f -name 'DungeonFloorView.gdc' -print -quit)"
-          if [ -z "$COMPILED" ]; then
-            echo "ERROR: compiled DungeonFloorView.gdc not found in compile output."
-            find "$RUNNER_TEMP/compiled" -maxdepth 3 -type f -printf '%p (%s bytes)\n'
-            exit 1
-          fi
-          python - "$COMPILED" <<'PY'
-          import pathlib, struct, sys
-          p = pathlib.Path(sys.argv[1])
-          data = p.read_bytes()
-          if len(data) < 16 or data[:4] != b"GDSC":
-              raise SystemExit(f"Invalid GDSC output: {p}, size={len(data)}")
-          version, raw_size = struct.unpack_from("<II", data, 4)
-          if version != 101:
-              raise SystemExit(f"Expected Godot 4.5 GDSC v101, got {version}")
-          if data[12:16] != bytes.fromhex("28b52ffd"):
-              raise SystemExit("Missing Zstandard frame after GDSC header")
-          print(f"VALID GDSC: {p} size={len(data)} version={version} raw_size={raw_size}")
-          PY
-          echo "COMPILED_GDC=$COMPILED" >> "$GITHUB_ENV"
-
-      - name: Patch sparse PCK or loose script
-        shell: bash
-        run: |
-          set -euo pipefail
-          test -f assets/scenes/DungeonFloorView.gdc
-          PCK="$GITHUB_WORKSPACE/assets/assets.sparsepck"
-          if [ -f "$PCK" ]; then
-            if ! "$GDRE_TOOL" --headless --list-files="$PCK" > "$RUNNER_TEMP/sparsepck-list.txt" 2>&1; then
-              cat "$RUNNER_TEMP/sparsepck-list.txt"
-              exit 1
-            fi
-            if grep -q 'DungeonFloorView.gdc' "$RUNNER_TEMP/sparsepck-list.txt"; then
-              echo "Target script is listed in assets.sparsepck; patching pack as well as APK loose asset."
-              if ! "$GDRE_TOOL" --headless --pck-patch="$PCK" \
-                --patch-file="$COMPILED_GDC=res://scenes/DungeonFloorView.gdc" \
-                --output="$RUNNER_TEMP/assets.sparsepck" > "$RUNNER_TEMP/pck-patch.log" 2>&1; then
-                cat "$RUNNER_TEMP/pck-patch.log"
-                exit 1
-              fi
-              if ! "$GDRE_TOOL" --headless --list-files="$RUNNER_TEMP/assets.sparsepck" > "$RUNNER_TEMP/patched-sparsepck-list.txt" 2>&1; then
-                cat "$RUNNER_TEMP/patched-sparsepck-list.txt"
-                exit 1
-              fi
-              if ! grep -q 'DungeonFloorView.gdc' "$RUNNER_TEMP/patched-sparsepck-list.txt"; then
-                echo "Patched PCK does not list DungeonFloorView.gdc."
-                cat "$RUNNER_TEMP/patched-sparsepck-list.txt"
-                exit 1
-              fi
-              python - "$PCK" "$RUNNER_TEMP/assets.sparsepck" <<'PY'
-          import pathlib, struct, sys
-          for name in sys.argv[1:]:
-              data = pathlib.Path(name).read_bytes()
-              if len(data) < 40 or data[:4] != b"GDPC":
-                  raise SystemExit(f"Invalid PCK header: {name}")
-              fmt, major, minor, patch, flags = struct.unpack_from("<IIIII", data, 4)
-              if (fmt, major, minor, patch) != (3, 4, 6, 3):
-                  raise SystemExit(f"Unexpected PCK version in {name}: {(fmt, major, minor, patch)}")
-              if (flags & 0x6) != 0x6:
-                  raise SystemExit(f"Sparse/relative flags not preserved in {name}: flags={flags}")
-              print(f"VALID SPARSE PCK: {name} format={fmt} engine={major}.{minor}.{patch} flags={flags}")
-          PY
-              cp "$RUNNER_TEMP/assets.sparsepck" "$PCK"
-            else
-              echo "Target script is not listed in assets.sparsepck; using loose asset."
-            fi
-          else
-            echo "assets.sparsepck not found; using loose asset."
-          fi
-          cp "$COMPILED_GDC" assets/scenes/DungeonFloorView.gdc
-          # Old APK v1 signature metadata is invalid after re-signing.
-          find META-INF -maxdepth 1 -type f \
-            \( -iname '*.RSA' -o -iname '*.DSA' -o -iname '*.EC' -o -iname '*.SF' -o -iname 'MANIFEST.MF' \) \
-            -delete 2>/dev/null || true
-          echo "Patched compiled script and, when needed, the sparse PCK.";
-
-      - name: Repack APK
-        shell: bash
-        run: |
-          set -euo pipefail
-          UNSIGNED="$RUNNER_TEMP/NoNameBelow-full-minimap-unsigned.apk"
-          ALIGNED="$RUNNER_TEMP/NoNameBelow-full-minimap-aligned.apk"
-          SIGNED="$RUNNER_TEMP/NoNameBelow-full-minimap-debug.apk"
-          cd "$GITHUB_WORKSPACE"
-          mapfile -d '' roots < <(find . -mindepth 1 -maxdepth 1 \
-            ! -name '.git' ! -name '.github' ! -name 'research' ! -name '.gitignore' \
-            ! -name 'lib' ! -name 'resources.arsc' ! -name 'AndroidManifest.xml' \
-            -printf '%f\0' | sort -z)
-          zip -X -r -1 "$UNSIGNED" "${roots[@]}"
-          # Keep native libraries, the resource table, and manifest uncompressed.
-          zip -X -0 "$UNSIGNED" AndroidManifest.xml resources.arsc
-          if [ -d lib ]; then zip -X -r -0 "$UNSIGNED" lib; fi
-          zipalign -f -p 4 "$UNSIGNED" "$ALIGNED"
-          zipalign -c -v 4 "$ALIGNED"
-          keytool -genkeypair -v -keystore "$RUNNER_TEMP/debug.keystore" \
-            -storepass android -alias androiddebugkey -keypass android \
-            -keyalg RSA -keysize 2048 -validity 10000 \
-            -dname "CN=NoNameBelow Experimental,O=Local Test,C=US"
-          apksigner sign --ks "$RUNNER_TEMP/debug.keystore" \
-            --ks-key-alias androiddebugkey --ks-pass pass:android --key-pass pass:android \
-            --out "$SIGNED" "$ALIGNED"
-          apksigner verify --verbose "$SIGNED"
-          echo "SIGNED_APK=$SIGNED" >> "$GITHUB_ENV"
-
-      - name: Upload experimental APK and diagnostics
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: nnbb-full-minimap-experimental-apk
-          path: |
-            ${{ env.SIGNED_APK }}
-            ${{ runner.temp }}/recover.log
-            ${{ runner.temp }}/compile.log
-            ${{ runner.temp }}/sparsepck-list.txt
-            ${{ runner.temp }}/pck-patch.log
-            ${{ runner.temp }}/patched-sparsepck-list.txt
-          if-no-files-found: warn
-          retention-days: 7
+          ! grep -Eq 'apksigner|zipalign|Repack APK|Compile patched GDScript' .github/workflows/research-full-minimap-apk.yml
