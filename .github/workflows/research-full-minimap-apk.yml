@@ -179,9 +179,14 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           mapfile -d '' roots < <(find . -mindepth 1 -maxdepth 1 \
             ! -name '.git' ! -name '.github' ! -name 'research' ! -name '.gitignore' \
+            ! -name 'lib' ! -name 'resources.arsc' ! -name 'AndroidManifest.xml' \
             -printf '%f\0' | sort -z)
           zip -X -r -1 "$UNSIGNED" "${roots[@]}"
+          # Keep native libraries, the resource table, and manifest uncompressed.
+          zip -X -0 "$UNSIGNED" AndroidManifest.xml resources.arsc
+          if [ -d lib ]; then zip -X -r -0 "$UNSIGNED" lib; fi
           zipalign -f -p 4 "$UNSIGNED" "$ALIGNED"
+          zipalign -c -v 4 "$ALIGNED"
           keytool -genkeypair -v -keystore "$RUNNER_TEMP/debug.keystore" \
             -storepass android -alias androiddebugkey -keypass android \
             -keyalg RSA -keysize 2048 -validity 10000 \
