@@ -729,3 +729,17 @@ Detailed first-pass evidence: `RECHECK_24.md`.
 | P0 | Atlas Tower pending screens and Back | FIRST PASS DONE | Verify all nested panel/confirm branches |
 | P1 | Portrait/landscape observer matrix | NEXT | Compare navigation-critical screens and anchors |
 | P1 | Screen observer pre/postconditions | NEXT | Define visible proof for each transition |
+
+
+## RECHECK_36 — responsive navigation and observer
+
+| Приоритет | Область | Статус | Следующий шаг |
+|---|---|---|---|
+| P0 | Logical orientation / safe area | FIRST PASS DONE | No device measurements; source-only |
+| P0 | Character Select / Tier Select / MetaMap layouts | FIRST PASS DONE | Remaining dynamic UI surfaces |
+| P0 | Inventory / Shop layouts | FIRST PASS DONE | Reacquire targets after reparent/layout |
+| P0 | Base screen vs overlay model | DONE | Keep overlay stack separate from base screen |
+| P0 | Screen-change event coverage | DONE | Results and transient overlays need visibility/state checks |
+| P0 | Action pre/postconditions | FIRST PASS DONE | Final observer coverage audit |
+| P1 | Remaining imported UI resources and PackedScenes | NEXT | Link assets to screen states |
+| P1 | 252 GDScript + 55 PackedScene coverage audit | TODO | Confirm no navigation-critical gaps |

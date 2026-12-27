@@ -446,3 +446,18 @@ RECHECK_03 отсутствует в текущем индексе; не при�
 - TrapLab: отдельный simulation loop и сериализованный chamber state; settlement требует reward claimed или defeat HP<=0. TrapLab не имеет отдельного Back candidate; системный Back может открыть Retreat confirmation.
 - AtlasTowerFlow: pending statue/pick/blacksmith screens восстанавливаются из run state; Statue и обязательный in-run pick не закрываются обычным Back; Blacksmith Back сначала закрывает nested state, затем может выполнить Leave/clear node.
 - Следующий приоритет: portrait/landscape navigation matrix и screen observer pre/postconditions.
+
+
+## 27. RECHECK_36 — responsive navigation matrix and screen observer model (2026-12-27)
+
+Отчёт: RECHECK_36.md.
+
+- Logical viewport switches between portrait 720×1280 and landscape 1280×720; SafeAreaRoot converts Android/iOS display safe area; UI scale/touch targets are recomputed.
+- Documented orientation differences for Character Select, Character Sheet, Tier Select, MetaMap, Inventory, Shop and Hub popup.
+- Base screen and overlays must be tracked separately; RunPanel may remain visible beneath MetaMap/Event/Shop/TrapLab/Atlas/presentations.
+- Main screen_changed events cover main_menu, game_menu, character_select, run_panel and training, but not ResultsPanel and most overlays.
+- Defined observer cues from panel visibility, run status, room/node, modal stack, transaction state and semantic controls.
+- Added action preconditions/postconditions and coordinate invalidation rules for orientation, safe area, keyboard and dynamic panel re-layout.
+- Research remains incomplete: remaining imported UI resources/scenes and final coverage audit of 252 GDScripts + 55 PackedScenes.
+
+Следующий проход: remaining dynamic UI surfaces and imported screen resources, then full file coverage audit.
