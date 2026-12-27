@@ -294,3 +294,16 @@ RECHECK_03 отсутствует в текущем индексе; не при�
 - Найден debug-only RemoteControl: loopback 127.0.0.1:9876, debug build only, screenshot/tap/scene tree/UI describe/events/asserts/watches/clip. Не считать доступным в release и не строить на нём основной бот.
 
 **Текущий рабочий приоритет:** P0 — полная матрица screen/modal states и входов/выходов; MetaMapView graph presentation; event modal choices; RunController status transition matrix; app pause/resume/save recovery. P1 — 55 scenes UI anchors, input/gesture map, все 252 scripts классифицировать по screen/controller/service/presentation. Навыки/бой/предметы отложены.
+
+
+## 16. RECHECK_25 — MetaMap input, event lifecycle, tutorial and slot confirmation (2026-12-27)
+
+Отчёт: `RECHECK_25.md`.
+
+- MetaMapView показывает весь graph, но hit-test принимает только `available_children` либо валидный return node. Touch selection требует press/release на одном узле и drag <8px; vertical drag/pan/wheel скроллит.
+- Выбор узла Meta Map — hit → confirmation panel → Enter; один tap по node не начинает room.
+- Event node может auto-resolve без modal, если choices пусты. Обычный event: choices → одна выбранная кнопка (все disabled) → outcome → Continue → finalize. Chained event может снова открыть modal без очистки текущего node; только после chain completion node clears.
+- TutorialDirector state и opening tutorial state — два разных persistence layers. Reading guide pauses simulation; non-reading/opening guide may not pause but still overlays input.
+- Existing slot in New Game requires two overwrite confirmations; Continue delete is also separate multi-step destructive flow.
+
+Следующий этап: full Main back-surface/modal inventory, RunController status transition matrix, opening tutorial stage machine, screen flow of special room types and interrupted-transition recovery.
