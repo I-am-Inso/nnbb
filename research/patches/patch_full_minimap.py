@@ -17,17 +17,12 @@ import sys
 
 SNAPSHOT = "func get_minimap_snapshot() -> Dictionary:\n"
 FOG_GUARD = "\t\t\tif x >= row_width or (x < fog_width and bool(fog_row[x])):\n\t\t\t\tcontinue\n"
-FOG_GUARD_PATCHED = "\t\t\tif x >= row_width:\n\t\t\t\tcontinue\n"
+FOG_GUARD_PATCHED = "\t\t\tif x >= row_width or (_opening_floor and x < fog_width and bool(fog_row[x])):\n\t\t\t\tcontinue\n"
 SECRET_GUARD = "\t\t\tif sealed and (_secret_hidden.has(tile) or _secret_opening_cover.has(tile)):\n\t\t\t\tcontinue\n"
 SECRET_GUARD_PATCHED = "\t\t\tif sealed and (_secret_hidden.has(tile) or _secret_opening_cover.has(tile) or secret_boundary.has(tile)):\n\t\t\t\tcontinue\n"
 STAIRS_GUARD = "\tvar stairs_known: bool = _stairs_tile != Vector2i.ZERO and _architecture_known(_stairs_tile)\n"
 STAIRS_GUARD_PATCHED = (
-    "\tvar stairs_known: bool = _stairs_tile != Vector2i.ZERO \\\n"
-    "\t\tand _stairs_tile.y >= 0 and _stairs_tile.y < height \\\n"
-    "\t\tand _stairs_tile.x >= 0 and _stairs_tile.x < (_tiles[_stairs_tile.y] as Array).size() \\\n"
-    "\t\tand not _secret_hidden.has(_stairs_tile) \\\n"
-    "\t\tand not _secret_opening_cover.has(_stairs_tile) \\\n"
-    "\t\tand not secret_boundary.has(_stairs_tile)\n"
+    "\tvar stairs_known: bool = _stairs_tile != Vector2i.ZERO and (_architecture_known(_stairs_tile) if _opening_floor else (_stairs_tile.y >= 0 and _stairs_tile.y < height and _stairs_tile.x >= 0 and _stairs_tile.x < (_tiles[_stairs_tile.y] as Array).size() and not _secret_hidden.has(_stairs_tile) and not _secret_opening_cover.has(_stairs_tile) and not secret_boundary.has(_stairs_tile)))\n"
 )
 SEALED_LINE = "\tvar sealed: bool = not _secret_hidden.is_empty() or not _secret_opening_cover.is_empty()\n"
 SEALED_LINE_PATCHED = SEALED_LINE + "\tvar secret_boundary: Dictionary = _minimap_secret_boundary()\n"
@@ -134,7 +129,7 @@ def patch_source(source: str, include_opening_tutorial: bool = False) -> str:
 
     pbody = _snapshot_body(patched)
     required_patched = (
-        "if x >= row_width:",
+        "if x >= row_width or (_opening_floor and x < fog_width and bool(fog_row[x])):",
         "var secret_boundary: Dictionary = _minimap_secret_boundary()",
         "secret_boundary.has(tile)",
         "not _secret_hidden.has(_stairs_tile)",
@@ -145,8 +140,10 @@ def patch_source(source: str, include_opening_tutorial: bool = False) -> str:
     absent = [item for item in required_patched if item not in pbody]
     if absent:
         raise ValueError("Patch self-check failed: " + "; ".join(absent))
-    if "bool(fog_row[x])" in pbody or "_architecture_known(_stairs_tile)" in pbody:
-        raise ValueError("Patch self-check failed: minimap fog/stairs gate remains.")
+    if "_opening_floor and x < fog_width and bool(fog_row[x])" not in pbody:
+        raise ValueError("Patch self-check failed: tutorial-floor fog behavior is not preserved.")
+    if "_architecture_known(_stairs_tile) if _opening_floor else (" not in pbody:
+        raise ValueError("Patch self-check failed: tutorial-floor stairs behavior is not preserved.")
     if "cells[offset + 2] = 255" not in pbody:
         raise ValueError("Patch self-check failed: current-sight channel was unexpectedly changed.")
     if "cells[offset + 3] = 255" not in pbody:
