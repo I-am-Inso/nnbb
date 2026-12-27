@@ -834,3 +834,16 @@ Detailed first-pass evidence: `RECHECK_24.md`.
 | P1 | Profile furnishing transactions | PARTIAL | Audit placement/restore side effects |
 | P1 | Full script/scene coverage | NEXT | 252 GDScripts + 23 gameplay scenes |
 | PARKED | Skills mechanics | OUT OF SCOPE | Only page navigation covered |
+
+
+## RECHECK_44 — Dungeon condition overlay lifecycle
+
+| Приоритет | Область | Статус | Следующий шаг |
+|---|---|---|---|
+| P0 | Tier/Atlas condition details host ownership | DONE | Keep as host overlay, not base screen |
+| P0 | In-run condition inspection and pause release | DONE | Treat stationary run as intentional pause |
+| P0 | Nested Remove confirmation + Android Back | DONE / STATIC RISK | Back closes parent card; never infer removal |
+| P1 | League tablet async host/sequence behavior | PARTIAL | Static path traced; live online path unverified |
+| P1 | 252 GDScript / 23 gameplay scenes | NEXT | Continue navigation-critical coverage |
+| P1 | Room-specific UI handoffs and restore | NEXT | Audit remaining non-combat paths |
+| PARKED | Skills/combat mechanics | OUT OF SCOPE | Do not resume unless user changes priority |
