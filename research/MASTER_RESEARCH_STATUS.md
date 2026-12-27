@@ -597,3 +597,18 @@ RECHECK_03 отсутствует в текущем индексе; не при�
 - No combat/skill mechanics, APK build, bot changes or phone tests.
 
 Следующий приоритет: continue navigation-critical source/scene coverage, especially remaining room-specific transitions, observer-visible state and restore behavior; keep combat/skills parked.
+
+
+## 38. RECHECK_47 — DungeonViewport touch-to-tile pipeline (2026-12-27)
+
+Отчёт: RECHECK_47.md.
+
+- Physical touch passes through DungeonViewport → WorldContainer/SubViewport scale → SubViewport canvas transform inverse → FloorLayer.local_to_map; a room-exit hitbox can override the ordinary tile lookup when stairs architecture is known.
+- TouchScrollManager uses a 10 px drag threshold. Touch movement, pan, pinch and stationary taps are distinct paths; focus/app pause/visibility changes cancel gestures.
+- Touch tile_clicked uses the original pressed tile; tile_stationary_tapped requires release to map to the same tile. Small drift can preserve movement but suppress special interaction.
+- Main routes normal movement, tutorial hotspots, trap interactions, fountain/lore-tablet approach and cracked-wall approach through separate handlers.
+- Special taps require an active, unpaused run and no visible modal/back surface; pending actions are guarded by current meta-map room ID.
+- Screen-to-cell conversion is dynamic; never assume a fixed physical-pixel-to-tile ratio.
+- No combat/skill mechanics, APK build, bot changes or phone tests.
+
+Следующий приоритет: continue remaining navigation-critical script/scene coverage, especially room-specific interaction states and app-restore transitions; keep combat/skills parked.
