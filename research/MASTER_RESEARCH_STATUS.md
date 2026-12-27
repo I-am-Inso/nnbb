@@ -334,3 +334,18 @@ RECHECK_03 отсутствует в текущем индексе; не при�
 - MetaMap touch gesture отменяется при focus loss/app pause; pause acquisition очищает незавершённые tile/prop gestures.
 
 Следующий этап: overlap/cleanup matrix для pause owners; все runtime-created controls; app interruption during transitions; room-type handoff scopes.
+
+
+## 19. RECHECK_28 — interruption and restore matrix (2026-12-27)
+
+Отчёт: `RECHECK_28.md`.
+
+- Main обрабатывает focus out, app pause/resume и window close отдельно; focus out/application pause очищают gestures, simulation debt, flush preferences and pending saves.
+- SlotTransition cancels before commit on app pause; for Continue this also cancels async save read. After commit it continues/reveals on resume.
+- DungeonTransition does not cancel on app pause; PROCESS_MODE_ALWAYS and cover → mutate state → reveal model means transition can continue after resume.
+- Fountain, lore reveal, treasure door, secret wall and EliteEcho presentations cancel on pause/focus loss and release their owned pause via completion signals.
+- Continue read has layered stale-context validation (job cancelled, active slot, orb owner/access, file signature/path, pending write, UI selected/pending slot).
+- Restore reconstructs UI from persistent run state: current event is re-presented, pending MetaMap is replayed, TrapLabNative view recreated from saved trap state/scope; transient chest/treasure/shop/fight-closing UI flags are reset/cancelled.
+- Terminal run restores Results; transition animations themselves are ephemeral, underlying run state is checkpoint.
+
+Следующий этап: UI scaling/orientation/safe area, full dynamic control/anchor inventory and gesture input; then complete room-specific handoff/recovery paths.

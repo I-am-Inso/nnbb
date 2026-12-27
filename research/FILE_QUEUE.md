@@ -624,3 +624,17 @@ Detailed first-pass evidence: `RECHECK_24.md`.
 | P0 | App interruption during transitions | NEXT | Trace each overlay/presentation focus-out and process recreation. |
 | P1 | Main scene + dynamic UI controls | PARTIAL | Static scene tree plus script-created children and z-order. |
 | P1 | Special-room scope/recovery | PARTIAL | Verify run/node/floor identity for all overlays and handoffs. |
+
+
+---
+
+## RECHECK_28 — interruption and restore matrix (2026-12-27)
+
+| Приоритет | Область | Статус | Следующий шаг |
+|---|---|---|---|
+| P0 | App pause/focus out/close | FIRST PASS DONE | Verify remaining overlay-specific recovery and Android process-death edge cases. |
+| P0 | Slot vs dungeon transition interruption | DONE | Slot pre-commit cancels; dungeon transition remains covered/reveals after resume. |
+| P0 | Async Continue read cancellation | DONE | Context/signature/slot/owner checks documented. |
+| P0 | Restore event/map/trap state | FIRST PASS DONE | Test static replay call chains for every special room and pending UI outcome. |
+| P1 | UI scale/orientation/safe area | NEXT | Map viewport scaling, safe-area changes and control anchors. |
+| P1 | Dynamic controls and gestures | PARTIAL | Build semantic control inventory across menu/run/map/modal screens. |
