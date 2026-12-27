@@ -873,3 +873,16 @@ Detailed first-pass evidence: `RECHECK_24.md`.
 | P1 | Pixel occlusion and device frame timing | UNVERIFIED | Only investigate if screenshot observer requires it |
 | P1 | Remaining room-specific transitions and restore | NEXT | Continue game-flow coverage |
 | PARKED | Combat/skills mechanics | OUT OF SCOPE | Do not resume unless user changes priority |
+
+
+## RECHECK_47 — DungeonViewport touch-to-tile pipeline
+
+| Приоритет | Область | Статус | Следующий шаг |
+|---|---|---|---|
+| P0 | Screen/container/SubViewport/camera coordinate transforms | DONE | Recompute after resize, pan or zoom |
+| P0 | 10 px tap-vs-drag threshold and touch/mouse signal timing | DONE | Preserve stationary-tap requirement |
+| P0 | Normal movement vs special-object stationary tap | DONE | Treat as separate action paths |
+| P0 | Room/modal/pause guards for special interactions | DONE | Re-check active room and overlay state |
+| P1 | Physical Android coordinate calibration | UNVERIFIED | Device measurement only if later authorized |
+| P1 | Remaining room-specific interaction and restore paths | NEXT | Continue source/scene audit |
+| PARKED | Combat/skills mechanics | OUT OF SCOPE | Do not resume unless user changes priority |
