@@ -55,6 +55,18 @@ AlgorithmRoomsAndMazes.generate() возвращает, среди прочег�
 
 Для blueprint-наборов RoomBlueprints содержит локальные схемы стен; площадь-планировщик использует AREA_PER_ROOM=120. В остальных случаях профиль рассчитывает площадь на комнату иначе.
 
+### 4.1. Runtime blueprints и CI JSON — не одно и то же
+
+Проверка исходников уточнила важное различие:
+
+- Runtime-генератор в `pass_3_space_graph()` вызывает `RoomBlueprints.for_set(layout_profile.room_blueprints)` и передаёт полученные схемы в `AlgorithmRoomsAndMazes.generate()`.
+- Реальные наборы blueprints находятся в `RoomBlueprints.gd` (встроенный словарь `SETS`).
+- `pass_4_room_templates()` в текущей реализации лишь создаёт пустые привязки ID и не загружает `assets/ci/room_templates.json`.
+- `pass_5_corridors()` также не меняет геометрию: коридоры уже сформированы на этапе 3.
+- Поэтому `assets/ci/room_templates.json` нельзя считать источником живой геометрии этажа или местом, где надо менять форму комнат для этого эксперимента. Для мини-карты важен итоговый `tiles` в `pass_10_emit()`.
+
+`assets/ci/content_snapshot.json` предоставляет конфигурацию подземелий и их `layout_profile`, но не координаты текущего этажа. Профиль выбирает набор runtime-blueprints и параметры генерации; координатная матрица создаётся позднее.
+
 ## 5. Как появляются двери
 
 DungeonFloorGenerator._doors_from_corridor_edges():
