@@ -84,6 +84,17 @@ def _replace_in_snapshot(source: str, old: str, new: str) -> str:
     return source[:start] + body + source[end:]
 
 
+def _replace_tutorial_suppression_in_snapshot(source: str) -> str:
+    start = source.index(SNAPSHOT)
+    next_func = source.find("\nfunc ", start + len(SNAPSHOT))
+    end = len(source) if next_func < 0 else next_func
+    body = source[start:end]
+    body, count = SUPPRESSED_RE.subn('\t\t"suppressed": false,', body, count=1)
+    if count != 1:
+        raise ValueError("Tutorial suppression replacement failed.")
+    return source[:start] + body + source[end:]
+
+
 def patch_source(source: str, include_opening_tutorial: bool = False) -> str:
     if "func _minimap_secret_boundary() -> Dictionary:" in source:
         raise ValueError("Source already contains the patch; refusing to patch twice.")
@@ -119,9 +130,7 @@ def patch_source(source: str, include_opening_tutorial: bool = False) -> str:
     patched = _replace_in_snapshot(patched, STAIRS_GUARD, STAIRS_GUARD_PATCHED)
     patched = _replace_in_snapshot(patched, SEALED_LINE, SEALED_LINE_PATCHED)
     if include_opening_tutorial:
-        patched, count = SUPPRESSED_RE.subn('\t\t"suppressed": false,', patched, count=1)
-        if count != 1:
-            raise ValueError("Tutorial suppression replacement failed.")
+        patched = _replace_tutorial_suppression_in_snapshot(patched)
 
     pbody = _snapshot_body(patched)
     required_patched = (
