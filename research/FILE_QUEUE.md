@@ -693,3 +693,14 @@ Detailed first-pass evidence: `RECHECK_24.md`.
 | P0 | Confirmation cancel paths | FIRST PASS DONE | Full confirm/cancel callback graph and destructive flows |
 | P1 | CanvasLayer inventory | PARTIAL | Runtime combinations and additional dynamic layers |
 | P1 | Swipe-to-dismiss | FIRST PASS DONE | Verify remaining panel-specific gesture boundaries from source |
+
+
+## RECHECK_33 — confirmation transaction paths
+
+| Приоритет | Область | Статус | Следующий шаг |
+|---|---|---|---|
+| P0 | Slot overwrite 2-step flow | DONE | Character Start — реальный postcondition reset |
+| P0 | Offline / League character deletion | FIRST PASS DONE | Остальные auth/refusal/restore edges в online flow |
+| P0 | Salvage mark/preview/commit | DONE | Не смешивать offline и server-backed League paths |
+| P0 | Generic confirmation Back vs Cancel | FIRST PASS DONE | Проверить оставшиеся call sites и nested dialogs |
+| P1 | Descend chest warning | DONE | Проверять postcondition после route resolution |

@@ -406,3 +406,16 @@ RECHECK_03 отсутствует в текущем индексе; не при�
 - Границы: одновременные runtime overlays, визуальное перекрытие и реальное поведение device Back не проверялись.
 
 **Текущий приоритет (заменяет старые очереди, связанные с боёвкой/скиллами):** продолжать исследование игрового UI и жизненного цикла подземелий — confirmation callback graph, online/league account flow, room-specific handoffs/recovery (shop/fountain/treasure/TrapLab/Atlas), затем portrait/landscape navigation matrix и screen observer pre/postconditions. Боёвку и скиллы не возобновлять без отдельного запроса.
+
+
+## 24. RECHECK_33 — destructive confirmations and transaction commit paths (2026-12-27)
+
+Отчёт: `RECHECK_33.md`.
+
+- Slot overwrite требует два подтверждения, затем Slot Transition → Character Select; фактический `reset_profile_for_new_game()` происходит только после Character Start.
+- Character delete тоже двухэтапный: offline удаляет локальный save после второго Confirm, League отправляет асинхронный server request с busy/refusal/success paths.
+- Salvage: mark → preview → confirmation → commit. Back в confirmation сохраняет marked set; footer Cancel отдельно выходит из salvage mode и очищает отметки.
+- Offline salvage повторно проверяет gates и выполняет RunService commit; online salvage разделяет eligible batches, pending/unsettled items и server responses.
+- Generic styled Cancel button и Back могут иметь разные callback paths. Back на chest warning не descends; Back на condition-removal confirmation не снимает condition; League Run dialog Back использует отдельный title-navigation callback.
+
+Следующий приоритет: online/League account flow и room-specific handoffs/recovery.
