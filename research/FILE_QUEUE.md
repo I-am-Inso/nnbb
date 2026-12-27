@@ -580,3 +580,18 @@ Preview is recomputed at commit; exact instance IDs, locked-item confirmation, s
 | PAUSED | Skills/combat/talents/items/affixes | DEFERRED | Resume only when user asks to switch focus back. |
 
 Detailed first-pass evidence: `RECHECK_24.md`.
+
+
+---
+
+## RECHECK_25 — MetaMap, events, tutorial and slot dialogs (2026-12-27)
+
+| Приоритет | Область | Статус | Следующий шаг |
+|---|---|---|---|
+| P0 | MetaMap hit-test / pan / available-node gate | DONE | Tap vs pan, available_children and confirmation semantics documented. |
+| P0 | Event modal lifecycle | PARTIAL DONE | Choice/outcome/continue/chains and auto-resolve no-choice path documented; inspect all event close/recovery edge cases. |
+| P0 | Tutorial overlay blockers | PARTIAL | Separate persistent director vs opening tutorial; reading pause behavior documented; opening stage machine next. |
+| P0 | Slot overwrite / Continue delete confirmations | DONE | Existing slot requires double overwrite confirmation; delete is destructive separate flow. |
+| P0 | Main back surfaces + RunController statuses | NEXT | Full modal stack/back dispatch and status transition matrix. |
+| P1 | Special room screen branches | TODO | shop/fountain/treasure/blacksmith/trap/event/boss as UI/state paths only. |
+| P1 | Transition interruption recovery | TODO | App close/focus loss during transition, modal and event outcome. |
