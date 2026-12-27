@@ -558,3 +558,25 @@ Preview is recomputed at commit; exact instance IDs, locked-item confirmation, s
 | P1 | 53 unique item tuning mechanics | NEXT | Trace each unique ID/tuning keys to ItemView/RunController/CombatSimulator and unique_runtime. |
 | P1 | Full 82-key stat consumer map | PARTIAL | Finish all direct/dynamic consumers with source references. |
 | P2 | Craft/reforge/enhance/quality/item sets | TODO | Full action and economy graph. |
+
+
+---
+
+## RECHECK_24 — focus shift to game flow and dungeon exploration (2026-12-27)
+
+**User priority update:** temporarily suspend skills, combat analysis, damage, talents, builds, items and affixes. Research how the game itself works from the perspective of screen-based dungeon automation.
+
+| Priority | Research area | Status | Next action |
+|---|---|---|---|
+| P0 | Main screen/state architecture | FIRST PASS DONE | Complete every top-level screen and modal surface entry/exit matrix. |
+| P0 | New Game / Continue / slot transitions | FIRST PASS DONE | Verify edge cases, cancellation, stale async load and transition skip paths. |
+| P0 | Room exploration → stairs → Meta Map → next node | FIRST PASS DONE | Audit MetaMapView visual graph, map scroll/selection and all room/event return paths. |
+| P0 | RunController status transition matrix | PARTIAL | Trace RUNNING/AWAITING_STAIRS/terminal statuses and all causes. |
+| P0 | Event modal → choice → node clear → map | TODO | Full call chain and confirmation/close states. |
+| P0 | App pause/resume/focus loss and save recovery | PARTIAL | Corrupt save, backups, cloud restore pending, async read cancel, interrupted autosave. |
+| P1 | 55 scene resources and UI anchors | TODO | Link Main.tscn and attached scripts to stable buttons/panels/overlays. |
+| P1 | Input/gesture map | PARTIAL | Touch, tap, swipe, pinch, viewport/minimap and hardware Back. |
+| P1 | 252 scripts classification | TODO | Screen/controller/service/presentation call graph; exclude combat domain. |
+| PAUSED | Skills/combat/talents/items/affixes | DEFERRED | Resume only when user asks to switch focus back. |
+
+Detailed first-pass evidence: `RECHECK_24.md`.
