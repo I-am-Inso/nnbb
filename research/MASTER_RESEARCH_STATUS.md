@@ -525,3 +525,17 @@ RECHECK_03 отсутствует в текущем индексе; не при�
 - Owner audit classifies surfaces as explicit Back candidate, parent-owned, passive visual or intentional no-op.
 
 Следующий приоритет: final callable/owner audit of every Main Back candidate and all non-combat interactive CanvasLayers.
+
+
+## 33. RECHECK_42 — Main Back candidate audit and fallback safety (2026-12-27)
+
+Отчёт: RECHECK_42.md.
+
+- Сведён полный source-level Back fallback: без кандидата Back может открыть Hub Characters/Continue flow, Escape confirmation, Results Back, League Back или quit.
+- Main Back candidate inventory классифицирован по presentation, tutorial/lore, account/store, inventory, dungeon, Atlas, base overlays, Results/training и base navigation.
+- Parent-owned PetAdoptionReveal не является пропуском: CosmeticsPanel закрывает child первым; adoption close может сохранить current/default name.
+- STATIC RISKS: RatePromptPanel (system Back может уйти в Hub fallback), MainMenuPresentation (может уйти в quit/mode fallback), HeroThoughtPresenter/Weigher choice (таймер выбора продолжает auto-pick при возможном Retreat confirmation).
+- SplitScreenIntroOverlay остаётся PARKED как combat/boss intro.
+- Никакой код игры/бота не изменялся.
+
+Следующий приоритет: full 252 GDScript + 23 gameplay PackedScene coverage audit, imported UI resources/shaders and consistency review.

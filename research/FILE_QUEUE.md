@@ -807,3 +807,17 @@ Detailed first-pass evidence: `RECHECK_24.md`.
 | P1 | Every Back candidate callable audit | NEXT | Validate methods and visibility |
 | P1 | Full script/scene coverage audit | TODO | 252 GDScripts + 23 gameplay scenes |
 | PARKED | Combat/boss intro | OUT OF SCOPE | Do not resume |
+
+
+## RECHECK_42 — final Back fallback safety
+
+| Приоритет | Область | Статус | Следующий шаг |
+|---|---|---|---|
+| P0 | Main Back candidate list | SOURCE INVENTORY DONE | Runtime combinations remain unverified |
+| P0 | Base-screen fallback routes | DONE | Keep distinct Hub/Run/Results/Menu outcomes |
+| P0 | RatePrompt / MainMenuPresentation | STATIC RISK | Patch proposal only if explicitly authorized |
+| P0 | HeroThoughtPresenter / Weigher choice | STATIC RISK | Decide intended Back policy; no code change |
+| P0 | PetAdoptionReveal parent owner | DONE | Keep parent-first close semantics |
+| P1 | 252 GDScript coverage audit | NEXT | Trace navigation-critical unreviewed scripts |
+| P1 | 23 gameplay PackedScenes + imported UI | TODO | Link scenes, scripts and UI resources |
+| PARKED | SplitScreenIntro / boss intro | OUT OF SCOPE | Do not resume combat path |
