@@ -155,6 +155,19 @@ jobs:
                 cat "$RUNNER_TEMP/patched-sparsepck-list.txt"
                 exit 1
               fi
+              python - "$PCK" "$RUNNER_TEMP/assets.sparsepck" <<'PY'
+              import pathlib, struct, sys
+              for name in sys.argv[1:]:
+                  data = pathlib.Path(name).read_bytes()
+                  if len(data) < 40 or data[:4] != b"GDPC":
+                      raise SystemExit(f"Invalid PCK header: {name}")
+                  fmt, major, minor, patch, flags = struct.unpack_from("<IIIII", data, 4)
+                  if (fmt, major, minor, patch) != (3, 4, 6, 3):
+                      raise SystemExit(f"Unexpected PCK version in {name}: {(fmt, major, minor, patch)}")
+                  if (flags & 0x6) != 0x6:
+                      raise SystemExit(f"Sparse/relative flags not preserved in {name}: flags={flags}")
+                  print(f"VALID SPARSE PCK: {name} format={fmt} engine={major}.{minor}.{patch} flags={flags}")
+              PY
               cp "$RUNNER_TEMP/assets.sparsepck" "$PCK"
             else
               echo "Target script is not listed in assets.sparsepck; using loose asset."
