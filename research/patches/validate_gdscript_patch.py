@@ -25,7 +25,7 @@ def make_probe(source: str) -> str:
             raise ValueError(f"Patched snapshot is missing expected {label} fragment.")
         return fragment
 
-    fog_guard = require("\t\t\tif x >= row_width:\n\t\t\t\tcontinue", "fog bypass")
+    fog_guard = require("\t\t\tif x >= row_width or (_opening_floor and x < fog_width and bool(fog_row[x])):\n\t\t\t\tcontinue", "tutorial-preserving fog guard")
     secret_guard = require(
         "\t\t\tif sealed and (_secret_hidden.has(tile) or _secret_opening_cover.has(tile) or secret_boundary.has(tile)):\n\t\t\t\tcontinue",
         "secret-cell guard",
@@ -39,6 +39,8 @@ def make_probe(source: str) -> str:
     stairs_block = snapshot[stairs_start:stairs_end]
     if "not _secret_hidden.has(_stairs_tile)" not in stairs_block or "not secret_boundary.has(_stairs_tile)" not in stairs_block:
         raise ValueError("Stairs guard does not preserve secret-room exclusions.")
+    if "_architecture_known(_stairs_tile) if _opening_floor else (" not in stairs_block:
+        raise ValueError("Stairs guard does not preserve tutorial-floor behavior.")
 
     header = '''extends SceneTree
 
@@ -47,6 +49,12 @@ var _secret_opening_cover: Dictionary = {}
 var _cracked_walls: Array = []
 var _tiles: Array = [["wall", "wall"], ["wall", "wall"]]
 var _stairs_tile: Vector2i = Vector2i.ZERO
+var _opening_floor: bool = false
+var fog_row: Array = []
+var fog_width: int = 0
+
+func _architecture_known(tile: Vector2i) -> bool:
+\treturn false
 
 func _is_wall_at(x: int, y: int) -> bool:
 \tif y < 0 or y >= _tiles.size():
