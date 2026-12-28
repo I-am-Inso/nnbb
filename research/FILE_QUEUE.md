@@ -1,144 +1,45 @@
-# Очередь исследования файлов
 
-Последнее обновление: 2026-12-26
 
-Статусы: **DONE** — содержимое прочитано и выводы записаны; **PARTIAL** — часть данных разобрана; **TODO** — требуется анализ; **BLOCKED** — нужен декомпилятор/доступ к runtime.
+---
 
-## P0 — мини-карта и видимость
+## Актуализация статусов после декомпиляции (2026-12-26)
 
-| Приоритет | Файл | Статус | Зачем изучать / следующий шаг |
-|---|---|---|---|
-| P0 | `assets/assets/shaders/dungeon_minimap.gdshader` | DONE | Прочитать каналы RGBA, uniforms и формулу отображения. Найти, как текстуры создаются и передаются. |
-| P0 | `assets/scenes/DungeonFloorView.gdc` | BLOCKED | Самый важный кандидат: найти реализацию `get_minimap_snapshot`, создание `map_tex`/`prev_tex`, координаты героя и лестницы. |
-| P0 | `assets/scenes/DungeonMinimap.gdc` | BLOCKED | Понять UI-обвязку мини-карты, масштаб, смещение, сигналы/обновление и связь с snapshot. |
-| P0 | `assets/scenes/DungeonFloorGenerator/Visibility.gdc` | BLOCKED | Понять правила видимости, explored/seen и предварительной разметки комнат/выходов. |
+Этот раздел имеет приоритет над более ранними строками таблиц выше, в которых некоторые уже исследованные файлы всё ещё помечены BLOCKED/TODO.
 
-## P1 — генерация геометрии уровня
+### Завершено
 
-| Приоритет | Файл | Статус | Зачем изучать / следующий шаг |
-|---|---|---|---|
-| P1 | `assets/scenes/DungeonFloorGenerator.gdc` | BLOCKED | Главный координатор генерации этажа; выяснить структуры данных и порядок этапов. |
-| P1 | `assets/scenes/DungeonFloorGenerator/AlgorithmRoomsAndMazes.gdc` | BLOCKED | Алгоритм построения комнат, коридоров и соединений. |
-| P1 | `assets/scenes/DungeonFloorGenerator/RoomBlueprints.gdc` | BLOCKED | Как выбираются/применяются шаблоны комнат и их координаты. |
-| P1 | `assets/scenes/DungeonFloorGenerator/PostProcess.gdc` | BLOCKED | Постобработка геометрии, проходы, двери и корректировки связности. |
-| P1 | `assets/ci/content_snapshot.json` | PARTIAL | Структура и поля dungeons рассмотрены; нужна сверка с реальной генерацией после декомпиляции. |
-| P1 | `assets/ci/room_templates.json` | PARTIAL | ASCII-шаблоны и легенда рассмотрены; проверить, используются ли они live-кодом. |
-
-## P2 — двери, сундуки и интерактивные объекты
-
-| Приоритет | Файл | Статус | Зачем изучать / следующий шаг |
-|---|---|---|---|
-| P2 | `assets/scenes/ChestPresentation.gdc` | TODO | Состояния сундука, зона взаимодействия, анимация/сигналы открытия. |
-| P2 | `assets/scenes/TreasureDoorPresentation.gdc` | TODO | Типы дверей, признаки запертой/обычной двери, взаимодействие и визуальные состояния. |
-| P2 | Ресурсы `door_open`, `stairs_down`, `stairs_descent`, `opening_chest_closed`, `opening_chest_opened` | TODO | Найти оригинальные текстуры и сопоставить с объектами/сценами. |
-
-## P3 — расширенный анализ игры
-
-| Приоритет | Материалы | Статус | Зачем изучать |
-|---|---|---|---|
-| P3 | Данные врагов, навыков, предметов, рецептов, экономики, наград и достижений | PARTIAL | Полезно для будущего анализа боевой системы и прогрессии; не блокирует навигацию. |
-| P3 | Остальные сцены `.scn`, импортированные ресурсы `.ctex` и UI | TODO | Исследовать по мере появления конкретных вопросов. |
-
-## Следующая последовательность
-
-1. Получить декомпилированный исходник `DungeonFloorView.gdc`.
-2. Найти и разобрать `get_minimap_snapshot`.
-3. Разобрать `DungeonMinimap.gdc` и `Visibility.gdc`.
-4. Составить спецификацию данных мини-карты: координаты, размеры, RGBA-состояния, обновление.
-5. Только затем разбирать генератор комнат, чтобы сопоставить snapshot с реальной геометрией.
-
-## Дополнительные находки: формат GDC и визуальные ресурсы
-
-| Приоритет | Файл/группа | Статус | Зачем изучать / следующий шаг |
-|---|---|---|---|
-| P0 | Заголовки `.gdc` | DONE (контейнер) | Подтверждены сигнатура GDSC и Zstandard frame; декомпиляция исходного кода всё ещё BLOCKED. |
-| P2 | `assets/scenes/*.gd.remap` | DONE | Remap-файлы подтверждают соответствие исходных имён .gd и скомпилированных .gdc. Использовать для восстановления дерева исходников. |
-| P2 | `assets/assets/textures/props/door_*.png.import` | PARTIAL | Есть import metadata и ссылки на CTEX; оригинальные PNG в ожидаемых путях не найдены. Извлечь/конвертировать CTEX. |
-| P2 | `assets/assets/textures/props/dungeon_*/door_*.png.import` | PARTIAL | Найдены тематические варианты закрытых/открытых/запертых дверей для разных подземелий; сравнить их после конвертации. |
-| P2 | `assets/.godot/exported/*ChestPresentation.scn` | TODO | Экспортированная сцена может раскрыть структуру UI/нод сундука, если удастся прочитать SCN. |
-
-### Уточнённая следующая последовательность
-
-1. Восстановить/декомпилировать `DungeonFloorView.gdc` через GDRETools; формат файла — бинарный GDSC с Zstandard-сжатием.
-2. Найти `get_minimap_snapshot` и структуру возвращаемых данных.
-3. Разобрать `DungeonMinimap.gdc` и `Visibility.gdc`.
-4. Конвертировать/извлечь CTEX дверей и сундуков для визуальной классификации состояний.
-5. Затем анализировать генератор комнат и сцены взаимодействия.
-
-## P0 — восстановление проекта / исходников
-
-| Приоритет | Материал | Статус | Следующий шаг |
-|---|---|---|---|
-| P0 | Весь каталог `assets/` из репозитория | PARTIAL | Попробовать GDRETools Recover project на этой директории; проверить, распознаёт ли её как extracted project. |
-| P0 | Исходный APK или PCK | MISSING FROM REPO | В GitHub-дереве не найден. Если recovery из каталога assets не сработает, нужен исходный APK/PCK. |
-| P0 | `project.godot` | MISSING FROM REPO | В дереве не найден; должен быть восстановлен GDRETools при успешном full recovery. |
-
-## Результаты текущей сессии (2026-12-26)
-
-| Материал | Статус | Вывод / действие |
+| Материал | Актуальный статус | Результат |
 |---|---|---|
-| assets/.godot/exported/133200997/export-d3fb65d1e958d3fc2ccd329a3eabfa9d-ChestPresentation.scn | PARTIAL | Бинарная PackedScene; извлечены строки и имена UI-нод. Это экранная презентация сундука, не сундук в мире. Полный разбор — после resource conversion. |
-| assets/scenes/ChestPresentation.tscn.remap | DONE | Подтверждает связь исходной сцены с экспортированным SCN. |
-| assets/scenes/DungeonFloorView.gd.remap | DONE | Подтверждён путь к DungeonFloorView.gdc. |
-| assets/scenes/DungeonMinimap.gd.remap | DONE | Подтверждён путь к DungeonMinimap.gdc. |
-| assets/scenes/DungeonFloorGenerator.gd.remap | DONE | Подтверждён путь к DungeonFloorGenerator.gdc. |
-| assets/scenes/DungeonFloorGenerator/Visibility.gd.remap | DONE | Подтверждён путь к Visibility.gdc. |
-| assets/scenes/TreasureDoorPresentation.gdc | TODO | Пока только бинарный скрипт; отдельная сцена TreasureDoorPresentation в дереве не найдена. Проверить, создаётся ли presentation программно/из общей сцены. |
-| assets/scenes/DungeonViewport.gdc | TODO | Изучить как возможную точку связи между этажом, камерой, UI и вводом. |
-| assets/scenes/DungeonDepthPass.gdc | TODO | Крупный сценарий перехода/прохождения глубины; исследовать после карты, если потребуется понять цикл этажа. |
+| `DungeonFloorView.gdc` | DONE | `get_minimap_snapshot()`, клеточная RGBA8-структура, sketch и маркеры разобраны. |
+| `DungeonMinimap.gdc` | DONE | Масштаб, view_origin, анимация, обработка нажатия и поиск пола в радиусе 2 разобраны. |
+| `Visibility.gdc` | DONE | Shadowcasting и удаление недостижимых видимых клеток разобраны. |
+| `Main.gdc` | DONE | Цепочка tile_clicked до запроса перемещения прослежена. |
+| `RunLifecycleService.gdc` | DONE | Промежуточный слой запроса перемещения разобран. |
+| `RunController.gdc` | DONE | BFS/AStar, двери, locked-door block, сундуки и auto-explore разобраны. |
+| `DungeonFloorGenerator.gdc` | DONE | Конвейер генерации из 10 этапов разобран. |
+| `AlgorithmRoomsAndMazes.gdc` | PARTIAL | Основная роль в генерации комнат/коридоров изучена; глубокий анализ топологий не блокирует CV-навигацию. |
+| `RoomBlueprints.gdc` | PARTIAL | Назначение blueprint и основные структуры изучены. |
+| `PostProcess.gdc` | PARTIAL | Основные операции постобработки изучены. |
+| `ChestPresentation.gdc` | PARTIAL | UI-презентация сундука идентифицирована; это не world-chest. |
+| `TreasureDoorPresentation.gdc` | PARTIAL | Скрипт декомпилирован; дальнейший анализ не блокирует навигацию. |
+| `DungeonViewport.gdc` | PARTIAL | Использован для прослеживания сигнала tile_clicked; дополнительные детали не блокируют навигацию. |
+| `DungeonDepthPass.gdc` | PARTIAL | Декомпилирован, полный разбор не нужен для первого CV-этапа. |
+
+### Следующий этап
+
+| Приоритет | Задача | Статус | Условие завершения |
+|---|---|---|---|
+| P0 | Получить и разобрать реальные скриншоты мини-карты | WAITING_FOR_FRAMES | Есть кадры с обычной картой, изменением карты/reveal и разными типами клеток. |
+| P0 | Оценить ROI и геометрию сетки | NOT_STARTED | Повторяемо определяются границы карты, шаг клетки и центры клеток. |
+| P0 | Откалибровать классификатор клеток | NOT_STARTED | known_floor / sketched_floor / known_wall / unknown распознаются с confidence; unknown не выбирается. |
+| P0 | Проверить экранные координаты клика | NOT_STARTED | Тап в вычисленный центр соответствует нужной клетке на разных масштабах карты. |
+| P1 | Распознавание дверей и лестницы | NOT_STARTED | Отличаются normal/locked door и stairs на нескольких кадрах. |
+| P1 | Контроль прогресса и no-progress recovery | SPECIFIED | Проверяется фактическое движение; блокированные цели не повторяются бесконечно. |
+| P2 | Сундуки и враги как отдельные маркеры | NOT_STARTED | Надёжно обнаруживаются после базовой классификации сетки. |
+| P3 | Секреты и 100% зачистка | DEFERRED | Не входит в первую цель бота. |
+
+Подробная реализационная спецификация: [BOT_CV_SPEC.md](BOT_CV_SPEC.md).
 
 ### Важное ограничение
 
-Строки, извлечённые из бинарной .scn, дают имена ресурсов и нод, но не являются полной декомпиляцией сцены. Не делать выводы о порядке сигналов, координатах, условиях видимости и логике кнопок только по этим строкам.
-
-## Новый этап: GDSC v101 и автоматизированная декомпиляция
-
-| Материал | Статус | Следующий шаг |
-|---|---|---|
-| GDSC header пяти приоритетных скриптов | DONE | Все проверенные скрипты version 101, Zstd payload; для GDRETools выбран --bytecode=4.5.0. |
-| .github/workflows/research-decompile.yml | CREATED | Автоматически запускается при push изменений workflow/GDC и вручную через workflow_dispatch. |
-| GitHub Actions run 51993498166 | QUEUED at last check | Проверить conclusion; если failed — изучить decompile-log artifact и исправить CLI invocation. |
-| Artifact nnbb-priority-gdscript-recovery | PENDING | После успешного запуска получить восстановленные исходники и начать с DungeonFloorView.gd. |
-
-Список в workflow: DungeonFloorView, DungeonMinimap, DungeonFloorGenerator, Visibility, AlgorithmRoomsAndMazes, RoomBlueprints, PostProcess, ChestPresentation, TreasureDoorPresentation, DungeonViewport, DungeonDepthPass.
-
-Решение по хранению: workflow пока публикует результат как временный Actions artifact на 14 дней и не коммитит декомпилированные скрипты в main. Это сохраняет оригинальные файлы нетронутыми и позволяет отдельно решить, где хранить восстановленный код.
-
-## Подтверждённые результаты по мини-карте
-
-| Материал | Статус | Вывод |
-|---|---|---|
-| DungeonFloorView.get_minimap_snapshot() | DONE | Возвращает структурированный RGBA8 snapshot с размером, identity, known rect, stairs и suppressed. |
-| Каналы RGBA | DONE | R=floor, G=wall, B=current sight, A=255 known / 110 sketch. |
-| Sketch rooms and exit stubs | DONE | Комната размечается после входа или при >= примерно 1/3 увиденных проходимых клеток; выходы распространяются до 3 клеток. |
-| Minimap tap snapping | DONE | Поиск ближайшего mapped floor в квадрате радиусом 2; фильтр принимает R>0.5,G<0.5 независимо от A/B. |
-| Door/chest/enemy markers | DONE | Получены точные условия отображения и кодировка normal/locked door. |
-| Visibility | DONE | Recursive shadowcasting по 8 октантам + BFS pruning по 4 сторонам. |
-| Tile click -> path handler | BLOCKED | Нужно декомпилировать RunController.gdc, RunLifecycleService.gdc и Main.gdc. Run 51993717358 выполняется. |
-
-### Важное для бота
-
-Неизвестные пиксели не являются допустимой целью. Sketched floor — отдельный класс с пониженной уверенностью; игра позволяет его выбрать, но это не равно фактически исследованному полу. Бот должен хранить как минимум четыре состояния: unknown, sketched_floor, known_floor, known_wall, а текущую видимость и двери/сундуки вести отдельными признаками.
-
-## Управляющий слой и маршрут героя
-
-| Материал | Статус | Вывод |
-|---|---|---|
-| Main.gdc / Main.gd | DONE | Подключает DungeonViewport.tile_clicked к _on_dungeon_tile_clicked и вызывает запрос движения. |
-| RunLifecycleService.gdc / .gd | DONE | Промежуточный сервис вызова request_move_to_tile. |
-| RunController.gdc / .gd | DONE | Полный путь, BFS/AStar, автоматическое открытие дверей, блокировка locked door, сбор сундуков. |
-| Door opening | DONE | Normal door auto-opens on stepping onto its tile; locked door needs key. |
-| Chest collection | DONE | Chest is consumed and reward applied on hero tile overlap. |
-| Auto explore | DONE | Встроенная логика есть, но флаг по умолчанию выключен. |
-| Реальное поведение на locked door | TODO | Проверить на игровом видео/логах; затем добавить recovery в бота. |
-| Визуальная классификация RGBA/shader | PARTIAL | Дискретная схема подтверждена; нужны реальные скриншоты для цветовых порогов. |
-
-## Генерация этажей
-
-| Материал | Статус | Вывод |
-|---|---|---|
-| DungeonFloorGenerator.gd | DONE | Конвейер из 10 этапов и итоговая структура floor metadata разобраны. |
-| AlgorithmRoomsAndMazes.gd | PARTIAL | Изучена роль в генерации rooms/corridors/branches; углублённый разбор отдельных топологий не нужен для первого этапа бота. |
-| RoomBlueprints.gd | PARTIAL | Наборы blueprint и методы floor/wall/validation обнаружены; полный каталог можно исследовать при необходимости. |
-| PostProcess.gd | PARTIAL | Найдены операции narrowing, dead-end pruning, orphan cleanup и pocket repair; пока достаточно для понимания назначения. |
-| research/GENERATION.md | CREATED | Зафиксированы pipeline, логика дверей, ключей и секретных ветвей. |
+Исследовательский репозиторий содержит игровые ресурсы и документацию, но не следует считать его репозиторием исходного Android-приложения/бота. CV-спецификация описывает интерфейс будущего модуля; переносить её в код бота нужно после сверки с актуальным репозиторием приложения.
